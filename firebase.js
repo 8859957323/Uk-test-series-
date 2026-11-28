@@ -1,13 +1,16 @@
 // Firebase Authentication + Realtime Database connection for UK Test Series
 const firebaseConfig = {
-  apiKey: "AIzaSyBojognGKdWAkeWwQlpQ-OMvvqaT5SG4a",
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBojognGkKdWAkeWwQlpQ-OMvvqaT5SGa4",
   authDomain: "uk-test-series-de95c.firebaseapp.com",
-  projectId: "uk-test-series-de95c",
   databaseURL: "https://uk-test-series-de95c-default-rtdb.firebaseio.com",
+  projectId: "uk-test-series-de95c",
   storageBucket: "uk-test-series-de95c.firebasestorage.app",
   messagingSenderId: "412802562581",
   appId: "1:412802562581:web:bfe8b572d1d7cec53a2c1c",
   measurementId: "G-RN8D2XW4XH"
+};
 };
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
