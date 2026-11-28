@@ -1,6 +1,6 @@
 // Firebase Authentication + Realtime Database connection for UK Test Series
 const firebaseConfig = {
-  apiKey: "API key 2",
+  apiKey: "YAHAN_ASLI_API_KEY",
   authDomain: "uk-test-series-de95c.firebaseapp.com",
   projectId: "uk-test-series-de95c",
   databaseURL: "https://uk-test-series-de95c-default-rtdb.firebaseio.com",
@@ -21,7 +21,8 @@ import {
 import {
   getDatabase,
   ref,
-  get
+  get,
+  set
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const app = initializeApp(firebaseConfig);
@@ -69,7 +70,13 @@ document.getElementById("signupBtn")?.addEventListener("click", async () => {
     return;
   }
   try {
-    await createUserWithEmailAndPassword(auth, email, password);
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    // Admin panel से access देने के लिए email सेव करें।
+    try {
+      await set(ref(db, "users/" + cred.user.uid), { email: email });
+    } catch (saveError) {
+      console.warn("User email save नहीं हुई:", saveError);
+    }
     if (authMessage) authMessage.innerText = "Registration सफल!";
   } catch (e) {
     if (authMessage) authMessage.innerText = e.message;
