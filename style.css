@@ -194,3 +194,18 @@ button:active,.btn:active{transform:translateY(1px)}
 #adminPanel [aria-live="polite"]{min-height:18px;color:#245b48;font-size:13px}
 #adminResultsList,#adminStudentList{display:grid;gap:10px;margin-top:12px}
 @media(max-width:600px){#adminPanel{margin:12px!important;padding:15px!important}#adminPanel h3{font-size:14px;padding:11px 12px}#adminPanel button{width:100%}}
+
+/* Public notices and exam updates */
+.updates-section{margin:26px 0;padding:24px;background:#f7fafc;border:1px solid #e4ecf2;border-radius:18px}
+.updates-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.update-card{padding:16px;background:#fff;border:1px solid #e1eaf1;border-radius:13px;box-shadow:0 4px 14px rgba(20,45,75,.035);min-width:0}
+.update-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.update-meta span{font-size:10px;font-weight:800;color:#176b50;background:#e8f5ef;padding:5px 8px;border-radius:20px}
+.update-meta time{font-size:10px;color:#64748b}
+.update-card h3{margin:0 0 7px;color:#17324d;font-size:15px}
+.update-card p{margin:0;color:#526579;font-size:13px;line-height:1.65;white-space:pre-wrap}
+.updates-footnote{margin:14px 0 0;color:#64748b;font-size:11px;line-height:1.6}
+.admin-update-tools{padding:15px;margin:16px 0;background:#f0f8f4;border:1px solid #d6eade;border-radius:13px}
+.admin-update-tools h3{margin-top:0!important}
+.admin-update-tools textarea{min-height:140px}
+@media(max-width:650px){.updates-section{padding:15px}.updates-list{grid-template-columns:1fr}.update-meta{align-items:flex-start}}
