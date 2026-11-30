@@ -50,7 +50,7 @@ async function getExamData(examId) {
   if (directSnapshot.exists()) return directSnapshot.val();
 
   // नहीं मिलने पर नए nested पाथ पर खोजें।
-  const match = examId.match(/^(.+)_test_(\\d+)$/);
+  const match = examId.match(/^(.+)_test_(\d+)$/);
   if (!match) return null;
 
   const nestedPath =
