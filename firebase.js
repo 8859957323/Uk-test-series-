@@ -114,6 +114,69 @@ document.getElementById("grantAccessBtn")?.addEventListener("click", async () =>
   }
 });
 
+
+ // Admin: विद्यार्थी सूची और उनके टेस्ट Access देखें/हटाएँ।
+async function loadAdminStudents() {
+  const user = auth.currentUser;
+  const list = document.getElementById("adminStudentList");
+  const status = document.getElementById("studentListStatus");
+  if (!user || !list) return;
+  list.replaceChildren();
+  if (status) status.innerText = "विद्यार्थियों की सूची लोड हो रही है...";
+  try {
+    const adminCheck = await get(ref(db, "admins/" + user.uid));
+    if (adminCheck.val() !== true) throw new Error("Admin अनुमति नहीं है।");
+    const usersSnapshot = await get(ref(db, "users"));
+    if (!usersSnapshot.exists()) {
+      if (status) status.innerText = "अभी कोई विद्यार्थी पंजीकृत नहीं है।";
+      return;
+    }
+    const students = usersSnapshot.val();
+    const entries = Object.entries(students);
+    for (const [uid, profile] of entries) {
+      const row = document.createElement("div");
+      row.style.cssText = "padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px;background:white";
+      const heading = document.createElement("b");
+      heading.textContent = profile?.email || "Email उपलब्ध नहीं";
+      row.appendChild(heading);
+      const uidLine = document.createElement("p");
+      uidLine.textContent = "UID: " + uid;
+      uidLine.style.cssText = "font-size:12px;overflow-wrap:anywhere";
+      row.appendChild(uidLine);
+      const accessSnapshot = await get(ref(db, "access/" + uid));
+      const access = accessSnapshot.exists() ? accessSnapshot.val() : {};
+      const testIds = Object.entries(access).filter(([id, allowed]) => id !== "all" && allowed === true).map(([id]) => id);
+      const accessLine = document.createElement("p");
+      accessLine.textContent = testIds.length ? "Access वाले टेस्ट: " + testIds.join(", ") : "कोई टेस्ट Access नहीं";
+      row.appendChild(accessLine);
+      for (const examId of testIds) {
+        const revoke = document.createElement("button");
+        revoke.type = "button";
+        revoke.textContent = examId + " का Access हटाएँ";
+        revoke.style.margin = "4px";
+        revoke.addEventListener("click", async () => {
+          try {
+            const check = await get(ref(db, "admins/" + auth.currentUser.uid));
+            if (check.val() !== true) throw new Error("Admin अनुमति नहीं है।");
+            await set(ref(db, "access/" + uid + "/" + examId), null);
+            if (status) status.innerText = examId + " का Access हटा दिया गया।";
+            await loadAdminStudents();
+          } catch (e) {
+            if (status) status.innerText = "Access नहीं हटाया गया: " + e.message;
+          }
+        });
+        row.appendChild(revoke);
+      }
+      list.appendChild(row);
+    }
+    if (status) status.innerText = "कुल विद्यार्थी: " + entries.length;
+  } catch (e) {
+    if (status) status.innerText = "सूची नहीं खुली: " + e.message;
+  }
+}
+
+document.getElementById("refreshStudentsBtn")?.addEventListener("click", loadAdminStudents);
+
 document.getElementById("signupBtn")?.addEventListener("click", async () => {
   const email = document.getElementById("loginEmail")?.value.trim();
   const password = document.getElementById("loginPassword")?.value || "";
