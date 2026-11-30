@@ -333,6 +333,12 @@ window.startTest = async function(id, testNo) {
       return;
     }
   }
+  // Paid tests must load their questions only from Firebase, never from the public bundled question bank.
+  if (selectedNo > 2) {
+    const paidExamId = id + "_test_" + selectedNo;
+    await window.startFirebaseExam(paidExamId);
+    return;
+  }
   currentFirebaseExamId = "";
   const test = tests.find(t => t.id === id) || {};
   const topics = testTopics[id] || testTopics.all;
