@@ -260,8 +260,12 @@ function render() {
   if (!cards) return;
   cards.innerHTML = tests.map(t => {
     const topics = testTopics[t.id] || testTopics.all;
-    const buttons = topics.map((topic, index) => '<button class="btn light" style="margin:4px;white-space:normal" onclick="startTest(\'' + t.id + '\',' + (index + 1) + ')">टेस्ट ' + (index + 1) + ': ' + topic + ' (100 प्रश्न)</button>').join('');
-    return '<article class="test"><h3>' + t.name + '</h3><p>परीक्षा: ' + t.exam + '</p><p>20 टेस्ट उपलब्ध • हर टेस्ट में 100 प्रश्न</p><p>स्तर: ' + t.level + '</p><p>कीमत: ₹' + t.price + '</p><button class="btn" onclick="document.getElementById(\'topic-' + t.id + '\').style.display=document.getElementById(\'topic-' + t.id + '\').style.display===\'block\'?\'none\':\'block\'">20 टेस्ट देखें</button><div id="topic-' + t.id + '" style="display:none;margin-top:12px">' + buttons + '</div><button class="btn light" onclick="buyTest(\'' + t.id + '\')">टेस्ट खरीदें</button></article>';
+    const buttons = topics.map((topic, index) => {
+      const testNo = index + 1;
+      const free = testNo <= 2;
+      return '<button class="btn light" style="margin:4px;white-space:normal" onclick="startTest(\\'' + t.id + '\\',' + testNo + ')">टेस्ट ' + testNo + ': ' + topic + ' (100 प्रश्न) — ' + (free ? 'मुफ्त' : 'पेड 🔒') + '</button>';
+    }).join('');
+    return '<article class="test"><h3>' + t.name + '</h3><p>परीक्षा: ' + t.exam + '</p><p>पहले 2 टेस्ट मुफ्त • बाकी 18 टेस्ट पेड</p><p>स्तर: ' + t.level + '</p><p>कीमत: ₹' + t.price + '</p><button class="btn" onclick="document.getElementById(\'topic-' + t.id + '\').style.display=document.getElementById(\'topic-' + t.id + '\').style.display===\'block\'?\'none\':\'block\'">20 टेस्ट देखें</button><div id="topic-' + t.id + '" style="display:none;margin-top:12px">' + buttons + '</div><button class="btn light" onclick="buyTest(\'' + t.id + '\')">टेस्ट खरीदें</button></article>';
   }).join('');
 };
 
@@ -309,7 +313,26 @@ window.saveAnswer = function(value) { answers[currentQuestion] = Number(value); 
 window.nextQuestion = function() { if (currentQuestion < current.length - 1) { currentQuestion++; renderQuestion(); } };
 window.previousQuestion = function() { if (currentQuestion > 0) { currentQuestion--; renderQuestion(); } };
 
-window.startTest = function(id, testNo) {
+window.startTest = async function(id, testNo) {
+  const selectedNo = Math.max(1, Math.min(20, Number(testNo) || 1));
+  if (selectedNo > 2) {
+    const accessId = id + "_test_" + selectedNo;
+    const fb = window.UKTS_FIREBASE;
+    if (!fb || !fb.hasTestAccess) {
+      alert("पेड टेस्ट खोलने के लिए Login करें।");
+      return;
+    }
+    try {
+      const allowed = await fb.hasTestAccess(accessId);
+      if (!allowed) {
+        alert("यह पेड टेस्ट है। भुगतान के बाद Admin से Access लें।");
+        return;
+      }
+    } catch (e) {
+      alert("Access जाँचा नहीं जा सका। कृपया Login करके दोबारा प्रयास करें।");
+      return;
+    }
+  }
   currentFirebaseExamId = "";
   const test = tests.find(t => t.id === id) || {};
   const topics = testTopics[id] || testTopics.all;
