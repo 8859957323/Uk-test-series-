@@ -35,7 +35,7 @@
 <header class="top">
   <div class="brand"><span class="logo">UK</span><div><b>UK TEST SERIES</b><small>Prepare • Practice • Succeed</small></div></div>
   <button class="menu" onclick="document.querySelector('nav').classList.toggle('show')">☰</button>
-  <nav><a href="#tests">Test Series</a><a href="syllabus.html">Syllabus</a><a href="#plans">Plans</a><a href="#features">Features</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#tests">Test Series</a><a href="syllabus.html">Syllabus</a><a href="learning-hub.html">Student Tools</a><a href="#plans">Plans</a><a href="#features">Features</a><a href="#contact">Contact</a></nav>
 </header>
 <section class="hero">
   <div><span class="tag">ALL COMPETITIVE EXAMS</span><h1>आपकी सरकारी नौकरी की तैयारी, अब एक ही जगह!</h1>
@@ -86,6 +86,7 @@
     <span class="dashboard-avatar">👤</span>
     <div><small>स्वागत है</small><h3 id="studentWelcomeName">विद्यार्थी</h3><p id="studentWelcomeEmail"></p></div>
   </div>
+  <div class="dashboard-panel" style="margin:16px 0"><h3>🎓 Student Learning Hub</h3><p class="panel-note">Current Affairs, Study Planner, Bookmarks, Performance Report और अन्य 10 learning tools खोलें।</p><a class="btn" href="learning-hub.html">सभी Student Tools खोलें</a></div>
   <div class="dashboard-grid">
     <section class="dashboard-panel"><h3>📚 आपके उपलब्ध टेस्ट</h3><p class="panel-note">Admin द्वारा दिए गए टेस्ट यहाँ दिखाई देंगे।</p><div id="availableFirebaseTests"></div></section>
     <section class="dashboard-panel"><h3>📊 आपके टेस्ट रिजल्ट</h3><p class="panel-note">आपके पूरे किए हुए टेस्ट का रिकॉर्ड।</p><button id="refreshMyResultsBtn" type="button">रिजल्ट Refresh करें</button><p id="myResultsStatus" class="panel-note" aria-live="polite"></p><div id="myResultsList"></div></section>
