@@ -546,7 +546,10 @@ window.submitTest = function(autoSubmit = false) {
   clearInterval(timerId);
   const score = current.reduce((total,q,i) => total + (answers[i] === q.answer ? 1 : 0), 0);
   const attempted = answers.filter(a => a !== null).length;
+  const wrong = answers.reduce((total,a,i) => total + (a !== null && a !== current[i].answer ? 1 : 0), 0);
+  const unanswered = current.length - attempted;
   const percent = Math.round((score / current.length) * 100);
+  const area = document.getElementById("testArea");
   if (currentFirebaseExamId && window.UKTS_FIREBASE?.saveStudentResult) {
     window.UKTS_FIREBASE.saveStudentResult({
       examId: currentFirebaseExamId,
@@ -554,39 +557,49 @@ window.submitTest = function(autoSubmit = false) {
       score,
       total: current.length,
       attempted,
+      wrong,
+      unanswered,
       percent
     }).then(() => {
       const note = document.createElement("p");
+      note.className = "result-save-note";
       note.textContent = "आपका रिजल्ट सेव हो गया है।";
-      note.style.color = "#16835d";
       area?.appendChild(note);
     }).catch(error => {
       const note = document.createElement("p");
+      note.className = "result-save-note result-save-error";
       note.textContent = "रिजल्ट सेव नहीं हो सका: " + (error.message || "Firebase Rules जाँचें।");
-      note.style.color = "#b45309";
       area?.appendChild(note);
     });
   }
-  const area = document.getElementById("testArea");
   if (!area) return;
   area.innerHTML = `
     <h2>आपका रिजल्ट</h2>
-    <div class="result">
-      <h3>स्कोर: ${score} / ${current.length}</h3>
-      <p>प्रतिशत: ${percent}%</p>
-      <p>प्रयास किए गए प्रश्न: ${attempted} / ${current.length}</p>
-      <p>सही उत्तर: ${score} | गलत / छोड़े गए: ${current.length-score}</p>
-      ${autoSubmit ? "<p>समय पूरा होने पर टेस्ट अपने आप जमा हुआ।</p>" : ""}
-    </div>
-    <h3>उत्तर जाँचें</h3>
-    ${current.map((q,i) => `
-      <div class="question" style="border:1px solid #e1e7ee;border-radius:10px;padding:12px;margin:10px 0">
-        <b>Q${i+1}. ${q.q}</b>
-        <p>आपका उत्तर: ${answers[i] === null ? "नहीं दिया" : q.options[answers[i]]}</p>
-        <p style="color:#16835d">सही उत्तर: ${q.options[q.answer]}</p>
-        <p><b>व्याख्या:</b> ${getExplanation(q)}</p>
+    <div class="result result-summary">
+      <div class="result-main"><small>आपका स्कोर</small><strong>${score} / ${current.length}</strong><b>${percent}%</b></div>
+      <div class="result-stats">
+        <div><small>सही उत्तर</small><strong>${score}</strong></div>
+        <div><small>गलत उत्तर</small><strong>${wrong}</strong></div>
+        <div><small>छोड़े गए</small><strong>${unanswered}</strong></div>
+        <div><small>कुल प्रयास</small><strong>${attempted} / ${current.length}</strong></div>
       </div>
-    `).join("")}
+      ${autoSubmit ? "<p class='result-auto-note'>समय पूरा होने पर टेस्ट अपने आप जमा हुआ।</p>" : ""}
+    </div>
+    <h3>उत्तर की विस्तृत जाँच</h3>
+    <p class="panel-note">हरे रंग में सही उत्तर और लाल रंग में आपका गलत उत्तर दिखाया गया है।</p>
+    ${current.map((q,i) => {
+      const isCorrect = answers[i] === q.answer;
+      const isSkipped = answers[i] === null;
+      const status = isSkipped ? "छोड़ा गया" : (isCorrect ? "सही" : "गलत");
+      const statusClass = isSkipped ? "answer-skipped" : (isCorrect ? "answer-correct" : "answer-wrong");
+      return `
+      <div class="question review-question ${statusClass}">
+        <div class="review-heading"><b>प्रश्न ${i+1}. ${q.q}</b><span>${status}</span></div>
+        <p>आपका उत्तर: <b>${isSkipped ? "नहीं दिया" : q.options[answers[i]]}</b></p>
+        <p>सही उत्तर: <b>${q.options[q.answer]}</b></p>
+        <p><b>व्याख्या:</b> ${getExplanation(q)}</p>
+      </div>`;
+    }).join("")}
     <button class="btn" onclick="closeTest()">बंद करें</button>
   `;
 };
