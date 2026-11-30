@@ -26,6 +26,7 @@ const tests = [
   {id:"uk_excise",name:"आबकारी सिपाही",exam:"UKSSSC",questions:100,price:99,level:"Practice"},
   {id:"uk_jail",name:"बंदी रक्षक",exam:"UKSSSC",questions:100,price:99,level:"Practice"},
   {id:"uksssc_steno",name:"आशुलिपिक / वैयक्तिक सहायक",exam:"UKSSSC",questions:100,price:99,level:"Practice"},
+  {id:"uksssc_scaler",name:"UKSSSC स्केलर (सामान्य विज्ञान + गणित)",exam:"UKSSSC",questions:100,price:99,level:"Practice"},
   {id:"uksssc_technical",name:"UKSSSC तकनीकी पद",exam:"UKSSSC",questions:100,price:99,level:"Practice"},
   {id:"uk_agri",name:"कृषि / उद्यान / पशुधन विभागीय भर्ती",exam:"Other UK Exams",questions:100,price:99,level:"Practice"},
   {id:"uk_utet",name:"UTET शिक्षक पात्रता परीक्षा",exam:"Teaching",questions:100,price:99,level:"Practice"},
@@ -137,6 +138,9 @@ const ukExamGroups = {"ukpsc":["ukpsc_upper","ukpsc_lower","ukpsc_roaro","ukpsc_
 for (const [group, groupIds] of Object.entries(ukExamGroups)) for (const id of groupIds) examQuestionSets[id] = examQuestionSets[id].concat(ukSpecialRows[group].map(([q, options, answer])=>({q,options:options.slice(),answer})));
 // कनिष्ठ सहायक के पहले दो मुफ्त टेस्ट के लिए अलग सार्वजनिक अभ्यास प्रश्न।
 // कनिष्ठ सहायक का सत्यापित 100-प्रश्न बैंक अलग फाइल से लोड होता है।
+if (Array.isArray(window.UKTS_SCALER_QUESTIONS) && window.UKTS_SCALER_QUESTIONS.length === 100) {
+  examQuestionSets.uksssc_scaler = window.UKTS_SCALER_QUESTIONS;
+}
 if (Array.isArray(window.UKTS_JUNIOR_ASSISTANT_QUESTIONS) && window.UKTS_JUNIOR_ASSISTANT_QUESTIONS.length === 100) {
   examQuestionSets.uksssc_junior_asst = window.UKTS_JUNIOR_ASSISTANT_QUESTIONS;
 }
@@ -242,6 +246,7 @@ const testTopics = {
   ukpsc_je: ["तकनीकी विषय 1","तकनीकी विषय 2","इंजीनियरिंग गणित","निर्माण सामग्री","सर्वेक्षण","मृदा यांत्रिकी","जल संसाधन","परिवहन अभियांत्रिकी","संरचनात्मक अभियांत्रिकी","विद्युत मूलभूत","यांत्रिकी मूलभूत","सामान्य हिंदी","उत्तराखंड GK","भारतीय संविधान","सामान्य विज्ञान","रीजनिंग","गणित","करंट अफेयर्स","मिश्रित अभ्यास","फुल मॉक टेस्ट"],
   uksssc_grad: ["उत्तराखंड GK","उत्तराखंड इतिहास","उत्तराखंड भूगोल","उत्तराखंड संस्कृति","भारतीय इतिहास","भारतीय संविधान","सामान्य विज्ञान","सामान्य हिंदी","गणित","रीजनिंग","कंप्यूटर ज्ञान","अर्थव्यवस्था","पर्यावरण","करंट अफेयर्स","उत्तराखंड प्रशासन","पंचायती राज","सामान्य ज्ञान","महत्वपूर्ण दिवस","मिश्रित अभ्यास","फुल मॉक टेस्ट"],
   uksssc_inter: ["उत्तराखंड GK","उत्तराखंड इतिहास","उत्तराखंड भूगोल","उत्तराखंड संस्कृति","सामान्य हिंदी","गणित","रीजनिंग","सामान्य विज्ञान","भारतीय संविधान","भारतीय इतिहास","कंप्यूटर ज्ञान","सामान्य ज्ञान","करंट अफेयर्स","अर्थव्यवस्था","पर्यावरण","महत्वपूर्ण दिवस","उत्तराखंड योजनाएँ","मिश्रित अभ्यास 1","मिश्रित अभ्यास 2","फुल मॉक टेस्ट"],
+  uksssc_scaler: ["सामान्य विज्ञान 01","सामान्य गणित 01","रसायन विज्ञान","भौतिक विज्ञान","जीव विज्ञान","पर्यावरण","प्रतिशत एवं अनुपात","लाभ-हानि एवं ब्याज","बीजगणित","ज्यामिति एवं क्षेत्रमिति","सांख्यिकी एवं प्रायिकता","समय-कार्य एवं चाल","मिश्रित अभ्यास 1","मिश्रित अभ्यास 2","मिश्रित अभ्यास 3","मिश्रित अभ्यास 4","मिश्रित अभ्यास 5","मिश्रित अभ्यास 6","मिश्रित अभ्यास 7","पूर्ण मॉक टेस्ट"],
   uksssc_junior_asst: ["पूर्ण मॉक टेस्ट 01","पूर्ण मॉक टेस्ट 02","पूर्ण मॉक टेस्ट 03","पूर्ण मॉक टेस्ट 04","पूर्ण मॉक टेस्ट 05","पूर्ण मॉक टेस्ट 06","पूर्ण मॉक टेस्ट 07","पूर्ण मॉक टेस्ट 08","पूर्ण मॉक टेस्ट 09","पूर्ण मॉक टेस्ट 10","पूर्ण मॉक टेस्ट 11","पूर्ण मॉक टेस्ट 12","पूर्ण मॉक टेस्ट 13","पूर्ण मॉक टेस्ट 14","पूर्ण मॉक टेस्ट 15","पूर्ण मॉक टेस्ट 16","पूर्ण मॉक टेस्ट 17","पूर्ण मॉक टेस्ट 18","पूर्ण मॉक टेस्ट 19","पूर्ण मॉक टेस्ट 20"],
   uksssc_patwari: ["उत्तराखंड GK","उत्तराखंड इतिहास","उत्तराखंड भूगोल","उत्तराखंड संस्कृति","राजस्व प्रशासन","भूमि अभिलेख","भू-अभिलेख शब्दावली","भारतीय संविधान","सामान्य हिंदी","गणित","रीजनिंग","सामान्य विज्ञान","कंप्यूटर","पंचायती राज","ग्रामीण विकास","करंट अफेयर्स","सामान्य ज्ञान","मिश्रित अभ्यास 1","मिश्रित अभ्यास 2","फुल मॉक टेस्ट"],
   uksssc_vdo: ["उत्तराखंड GK","उत्तराखंड इतिहास","उत्तराखंड भूगोल","उत्तराखंड संस्कृति","पंचायती राज","ग्राम पंचायत व्यवस्था","ग्रामीण विकास","सरकारी योजनाएँ","भारतीय संविधान","सामान्य हिंदी","गणित","रीजनिंग","सामान्य विज्ञान","कंप्यूटर","अर्थव्यवस्था","कृषि एवं ग्रामीण अर्थव्यवस्था","करंट अफेयर्स","मिश्रित अभ्यास 1","मिश्रित अभ्यास 2","फुल मॉक टेस्ट"],
@@ -398,7 +403,7 @@ window.startTest = async function(id, testNo) {
   const topic = topics[(Number(testNo) || 1) - 1] || 'मिश्रित अभ्यास';
   const baseQuestions = (examQuestionSets[id] || questions).slice();
   const setNumber = Math.max(1, Math.min(20, Number(testNo) || 1));
-  const extraSeed = ({ssc:1, rail:101, police:201, bank:301, teaching:401, all:501, ukpsc_upper:601, ukpsc_lower:701, ukpsc_roaro:801, ukpsc_lecturer:901, ukpsc_assistant_prof:1001, ukpsc_ae:1101, ukpsc_je:1201, uksssc_grad:1301, uksssc_inter:1401, uksssc_junior_asst:1501, uksssc_patwari:1601, uksssc_vdo:1701, uksssc_accountant:1801, uksssc_forest:1901, uk_police_constable:2001, uk_police_si:2101, uk_fireman:2201, uk_excise:2301, uk_jail:2401, uksssc_steno:2501, uksssc_technical:2601, uk_agri:2701, uk_utet:2801, uk_lt:2901}[id] || 3001) + setNumber * 83;
+  const extraSeed = ({ssc:1, rail:101, police:201, bank:301, teaching:401, all:501, ukpsc_upper:601, ukpsc_lower:701, ukpsc_roaro:801, ukpsc_lecturer:901, ukpsc_assistant_prof:1001, ukpsc_ae:1101, ukpsc_je:1201, uksssc_grad:1301, uksssc_inter:1401, uksssc_junior_asst:1501, uksssc_patwari:1601, uksssc_vdo:1701, uksssc_accountant:1801, uksssc_forest:1901, uk_police_constable:2001, uk_police_si:2101, uk_fireman:2201, uk_excise:2301, uk_jail:2401, uksssc_steno:2501, uksssc_scaler:2551, uksssc_technical:2601, uk_agri:2701, uk_utet:2801, uk_lt:2901}[id] || 3001) + setNumber * 83;
   const extraQuestions = makeExtraPracticeQuestions(extraSeed);
   const needed = Math.max(0, 100 - baseQuestions.length);
   current = baseQuestions.concat(extraQuestions.slice(0, needed)).slice(0, 100);
