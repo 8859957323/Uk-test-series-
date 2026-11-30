@@ -60,3 +60,66 @@ footer{text-align:center;padding:26px;color:var(--muted);font-size:13px;backgrou
 .faq-item[open] summary:after{content:"−"}
 .faq-item p{margin:0;padding:0 0 18px;color:#526579;line-height:1.8}
 .faq-item summary:focus-visible,.menu:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #f2b84b;outline-offset:3px}
+
+
+/* UKTS Professional visual polish — presentation only; existing app logic untouched */
+:root{
+  --navy:#102947;--blue:#245d88;--green:#12815f;--ink:#172b42;
+  --muted:#64748b;--line:#e3eaf2;--paper:#f5f8fc;
+  --shadow:0 14px 38px rgba(16,41,71,.075)
+}
+body{background:linear-gradient(180deg,#f7faff 0,#f4f7fb 48%,#f8fafc 100%);letter-spacing:.005em}
+.top{min-height:82px;padding-top:14px;padding-bottom:14px}
+.brand{gap:13px}.brand b{font-size:15px;letter-spacing:1.25px}
+.logo{width:49px;height:49px;border-radius:15px}
+nav{gap:clamp(12px,2vw,25px)}
+nav a{font-size:13px}
+nav a:hover{color:var(--green)}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding-top:86px;padding-bottom:86px;min-height:430px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;z-index:-1}
+.hero:before{width:390px;height:390px;right:7%;top:-190px}
+.hero:after{width:520px;height:520px;right:-5%;bottom:-390px}
+.hero h1{max-width:720px;font-weight:850;letter-spacing:-1.2px}
+.hero p{font-size:16px;max-width:650px}
+.hero .btn{padding:14px 24px;border-radius:12px}
+.hero-card{border-radius:28px;background:linear-gradient(145deg,#ffffff20,#ffffff0b);padding:38px 28px}
+.big{font-size:96px;text-shadow:0 10px 25px #061a3040}
+main{padding-top:62px}
+.seo-intro{padding:28px 30px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.seo-intro p{max-width:940px;color:#52647a;line-height:1.9}
+.section-head{margin-bottom:14px}
+.section-head h2,h2{font-weight:820}
+.test,.plan{border-radius:20px;padding:25px;box-shadow:0 8px 26px rgba(16,43,78,.055)}
+.test{position:relative;overflow:hidden}
+.test:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#168866,#73c9a7);opacity:.8}
+.test h3{font-size:18px;line-height:1.45}
+.test p{font-size:14px}
+.test .btn,.plan .btn{border-radius:11px}
+.pill{letter-spacing:.02em}
+.plans{padding:40px;border-radius:26px;background:linear-gradient(145deg,#edf4fa,#f8fbff);box-shadow:inset 0 1px #fff}
+.plan{box-shadow:0 10px 28px rgba(16,43,78,.07)}
+.featured{border:2px solid #15966d;box-shadow:0 12px 32px rgba(21,150,109,.10)}
+.features div{border-radius:18px;transition:transform .2s,box-shadow .2s}
+.features div:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(16,43,78,.09)}
+.contact{border-radius:24px;padding:42px;background:radial-gradient(circle at 90% 0,#2b7592 0,transparent 35%),linear-gradient(120deg,#102b4e,#1c557c)}
+.contact .btn{border-radius:11px}
+#loginBox{padding:32px!important}
+#loginBox h2{margin-bottom:8px}
+#loginBox:before{content:"STUDENT PORTAL";display:inline-block;margin-bottom:10px;padding:6px 11px;border-radius:30px;background:#e8f6ef;color:#11734f;font-size:10px;font-weight:850;letter-spacing:1.2px}
+#loginBox input{min-height:48px;border-radius:11px;background:#fbfdff}
+#loginBox button{min-width:120px;min-height:44px;border-radius:11px}
+#studentDashboard,#adminPanel{border-radius:22px!important;box-shadow:0 14px 36px rgba(16,43,78,.07)}
+footer{padding:30px 18px;line-height:1.8}
+button:active,.btn:active{transform:translateY(1px)}
+@media(max-width:760px){
+ .hero{padding:58px 22px}
+ .hero h1{font-size:clamp(29px,8vw,40px)}
+ main{padding-top:38px}
+ .seo-intro{padding:22px}
+ .plans{padding:25px 18px}
+ .contact{padding:28px 20px}
+ #loginBox{padding:24px 18px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
