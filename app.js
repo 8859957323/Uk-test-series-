@@ -433,7 +433,7 @@ window.startFirebaseExam = async function(examId) {
       throw new Error("यह टेस्ट नहीं मिला या इसमें प्रश्न नहीं हैं।");
     }
     const valid = data.questions.every(q =>
-      q && typeof q.q === "string" &&
+      q && typeof (q.q|| q.question) === "string" &&
       Array.isArray(q.options) && q.options.length >= 2 &&
       Number.isInteger(Number(q.answer)) &&
       Number(q.answer) >= 0 && Number(q.answer) < q.options.length
