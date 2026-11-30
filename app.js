@@ -553,13 +553,19 @@ function getExplanation(q) {
 
 window.submitTest = function(autoSubmit = false) {
   if (testFinished) return;
-  if (!autoSubmit && !confirm("क्या आप टेस्ट जमा करना चाहते हैं?")) return;
+  const attempted = answers.filter(a => a !== null && a !== undefined).length;
+  const unanswered = current.length - attempted;
+  const markedCount = markedQuestions.filter(Boolean).length;
+  if (!autoSubmit) {
+    const message = "टेस्ट जमा करने से पहले जाँच लें:\\n\\nउत्तर दिए: " + attempted +
+      "\\nबिना उत्तर: " + unanswered + "\\nReview में: " + markedCount +
+      "\\n\\nक्या आप टेस्ट जमा करना चाहते हैं?";
+    if (!confirm(message)) return;
+  }
   testFinished = true;
   clearInterval(timerId);
   const correct = answers.reduce((total,a,i) => total + (a === current[i].answer ? 1 : 0), 0);
-  const attempted = answers.filter(a => a !== null).length;
-  const wrong = answers.reduce((total,a,i) => total + (a !== null && a !== current[i].answer ? 1 : 0), 0);
-  const unanswered = current.length - attempted;
+  const wrong = answers.reduce((total,a,i) => total + (a !== null && a !== undefined && a !== current[i].answer ? 1 : 0), 0);
   const isJuniorAssistant = /^uksssc_junior_asst(?:_test_\d+)?$/.test(currentFirebaseExamId) || /कनिष्ठ सहायक/.test(activeExamName);
   const score = Math.round((correct - (isJuniorAssistant ? wrong * 0.25 : 0)) * 100) / 100;
   const percent = Math.round((score / current.length) * 10000) / 100;
