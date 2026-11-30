@@ -255,19 +255,22 @@ document.getElementById("grantAccessBtn")?.addEventListener("click", async () =>
   const user = auth.currentUser;
   const status = document.getElementById("adminStatus");
   const studentUid = document.getElementById("studentUid")?.value.trim();
-  const examId = document.getElementById("accessExamId")?.value.trim();
-  if (!user || !studentUid || !examId || !/^[a-zA-Z0-9_-]+$/.test(examId)) {
-    if (status) status.innerText = "Student UID और सही Test ID भरें।";
+  const rawTestIds = document.getElementById("accessExamId")?.value || "";
+  const examIds = [...new Set(rawTestIds.split(/[\\n,;]+/).map(id => id.trim()).filter(Boolean))];
+  if (!user || !studentUid || !examIds.length || examIds.some(id => !/^[a-zA-Z0-9_-]+$/.test(id))) {
+    if (status) status.innerText = "Student UID और एक या अधिक सही Test ID भरें।";
     return;
   }
   try {
     const adminCheck = await get(ref(db, "admins/" + user.uid));
     if (adminCheck.val() !== true) throw new Error("Admin अनुमति नहीं है।");
-    await set(ref(db, "access/" + studentUid + "/" + examId), true);
-    if (status) status.innerText = "इस विद्यार्थी को टेस्ट की अनुमति मिल गई।";
+    for (const examId of examIds) {
+      await set(ref(db, "access/" + studentUid + "/" + examId), true);
+    }
+    if (status) status.innerText = examIds.length + " टेस्ट का Access इस विद्यार्थी को दे दिया गया।";
     await loadAdminStudents();
   } catch (e) {
-    if (status) status.innerText = "Access नहीं दिया गया: " + e.message;
+    if (status) status.innerText = "Access पूरा नहीं दिया जा सका: " + e.message + "। सूची Refresh करके जाँचें।";
   }
 });
 
