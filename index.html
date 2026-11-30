@@ -155,6 +155,12 @@
 <label>Test ID</label><input id="adminExamId" type="text" placeholder="ssc_mock_1" style="display:block;width:95%;padding:10px;margin:8px 0">
 <label>Questions JSON</label><textarea id="adminExamJson" rows="8" placeholder='{"questions":[{"q":"प्रश्न?","options":["विकल्प A","विकल्प B"],"answer":0}]}' style="display:block;width:95%;padding:10px;margin:8px 0"></textarea>
 <button id="saveExamBtn" type="button">टेस्ट सेव करें</button>
+<div class="admin-update-tools" style="margin-top:16px">
+<h3>कनिष्ठ सहायक: पेड मॉक टेस्ट 03–20 प्रकाशित करें</h3>
+<p class="panel-note">यह सुविधा 18 Firebase टेस्ट ID बनाएगी। अभी उपलब्ध 100 प्रश्नों का वही प्रश्न-बैंक हर टेस्ट में अलग क्रम से रहेगा; यह 18 अलग प्रश्न-बैंक नहीं हैं। पहले से मौजूद टेस्ट को यह सुविधा नहीं बदलेगी।</p>
+<button id="publishJuniorMocksBtn" type="button">18 टेस्ट Firebase में प्रकाशित करें</button>
+<p id="juniorMocksPublishStatus" aria-live="polite"></p>
+</div>
 <h3>सेव किया हुआ टेस्ट खोलें</h3>
 <label>Test ID</label><input id="adminOpenExamId" type="text" value="sample1" placeholder="sample1" style="display:block;width:95%;padding:10px;margin:8px 0">
 <button type="button" onclick="startFirebaseExam(document.getElementById('adminOpenExamId').value)">टेस्ट खोलें</button>
