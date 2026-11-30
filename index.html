@@ -163,6 +163,13 @@
 <button id="publishNoticesBtn" type="button">सूचनाएँ प्रकाशित करें</button>
 <p id="noticeAdminStatus" aria-live="polite"></p>
 </div>
+<div class="admin-update-tools" style="margin:16px 0">
+<h3>🚩 विद्यार्थियों की Question Reports</h3>
+<p class="panel-note">विद्यार्थियों द्वारा रिपोर्ट किए गए गलत प्रश्न यहाँ देखें और सुधार के बाद हल हुआ चिह्नित करें।</p>
+<button id="refreshQuestionReportsBtn" type="button">Question Reports देखें / Refresh</button>
+<p id="questionReportsAdminStatus" aria-live="polite"></p>
+<div id="questionReportsAdminList"></div>
+</div>
 <h3>नया टेस्ट Firebase में जोड़ें</h3>
 <label>Test ID</label><input id="adminExamId" type="text" placeholder="ssc_mock_1" style="display:block;width:95%;padding:10px;margin:8px 0">
 <label>Questions JSON</label><textarea id="adminExamJson" rows="8" placeholder='{"questions":[{"q":"प्रश्न?","options":["विकल्प A","विकल्प B"],"answer":0}]}' style="display:block;width:95%;padding:10px;margin:8px 0"></textarea>
