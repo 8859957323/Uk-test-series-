@@ -265,6 +265,7 @@ document.getElementById("grantAccessBtn")?.addEventListener("click", async () =>
     if (adminCheck.val() !== true) throw new Error("Admin अनुमति नहीं है।");
     await set(ref(db, "access/" + studentUid + "/" + examId), true);
     if (status) status.innerText = "इस विद्यार्थी को टेस्ट की अनुमति मिल गई।";
+    await loadAdminStudents();
   } catch (e) {
     if (status) status.innerText = "Access नहीं दिया गया: " + e.message;
   }
@@ -293,8 +294,11 @@ async function loadAdminStudents() {
       const row = document.createElement("div");
       row.style.cssText = "padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px;background:white";
       const heading = document.createElement("b");
-      heading.textContent = profile?.email || "Email उपलब्ध नहीं";
+      heading.textContent = profile?.name || "नाम उपलब्ध नहीं";
       row.appendChild(heading);
+      const emailLine = document.createElement("p");
+      emailLine.textContent = "Email: " + (profile?.email || "उपलब्ध नहीं");
+      row.appendChild(emailLine);
       const uidLine = document.createElement("p");
       uidLine.textContent = "UID: " + uid;
       uidLine.style.cssText = "font-size:12px;overflow-wrap:anywhere";
@@ -302,9 +306,30 @@ async function loadAdminStudents() {
       const accessSnapshot = await get(ref(db, "access/" + uid));
       const access = accessSnapshot.exists() ? accessSnapshot.val() : {};
       const testIds = Object.entries(access).filter(([id, allowed]) => id !== "all" && allowed === true).map(([id]) => id);
+      const hasAllAccess = access?.all === true;
       const accessLine = document.createElement("p");
-      accessLine.textContent = testIds.length ? "Access वाले टेस्ट: " + testIds.join(", ") : "कोई टेस्ट Access नहीं";
+      accessLine.textContent = hasAllAccess
+        ? "Access: सभी टेस्ट (All Access)" + (testIds.length ? " | अतिरिक्त टेस्ट: " + testIds.join(", ") : "")
+        : testIds.length ? "Access वाले टेस्ट: " + testIds.join(", ") : "कोई टेस्ट Access नहीं";
       row.appendChild(accessLine);
+      if (hasAllAccess) {
+        const revokeAll = document.createElement("button");
+        revokeAll.type = "button";
+        revokeAll.textContent = "सभी टेस्ट का Access हटाएँ";
+        revokeAll.style.margin = "4px";
+        revokeAll.addEventListener("click", async () => {
+          try {
+            const check = await get(ref(db, "admins/" + auth.currentUser.uid));
+            if (check.val() !== true) throw new Error("Admin अनुमति नहीं है।");
+            await set(ref(db, "access/" + uid + "/all"), null);
+            if (status) status.innerText = "सभी टेस्ट का Access हटा दिया गया।";
+            await loadAdminStudents();
+          } catch (e) {
+            if (status) status.innerText = "Access नहीं हटाया गया: " + e.message;
+          }
+        });
+        row.appendChild(revokeAll);
+      }
       for (const examId of testIds) {
         const revoke = document.createElement("button");
         revoke.type = "button";
