@@ -265,6 +265,49 @@ document.getElementById("publishNoticesBtn")?.addEventListener("click", async ()
   }
 });
 
+let latestStudentResults = [];
+
+function escapePrintText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+
+function openStudentPrintPage(title, bodyHtml) {
+  const win = window.open("", "_blank");
+  if (!win) {
+    const status = document.getElementById("myResultsStatus");
+    if (status) status.textContent = "प्रिंट पेज नहीं खुला। Browser में Pop-ups की अनुमति दें और फिर प्रयास करें।";
+    return;
+  }
+  win.document.open();
+  win.document.write(`<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapePrintText(title)}</title><style>
+  *{box-sizing:border-box}body{font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#18324d;margin:0;padding:28px;background:#f3f6fa}.sheet{max-width:850px;margin:0 auto;background:white;border:8px double #1c6480;padding:38px;text-align:center;min-height:520px}.brand{font-size:13px;letter-spacing:3px;color:#16765a;font-weight:bold}.title{font-size:30px;margin:24px 0 8px}.subtitle{color:#64748b}.student{font-size:27px;font-weight:bold;margin:25px 0 12px;color:#123b60}.exam{font-size:20px;font-weight:bold;margin:12px}.score{font-size:19px;margin:18px}.meta{color:#526579;line-height:1.8}.foot{margin-top:36px;border-top:1px solid #d9e2eb;padding-top:16px;font-size:11px;color:#64748b}.report{text-align:left;min-height:0}.report h1{text-align:center}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.stat{padding:15px;border:1px solid #dbe5ee;border-radius:10px;text-align:center}.stat b{display:block;font-size:23px;margin-top:7px}.report table{width:100%;border-collapse:collapse;margin-top:18px}.report th,.report td{border:1px solid #dbe5ee;padding:9px;text-align:left;font-size:13px}.report th{background:#edf4f8}@media print{body{background:white;padding:0}.sheet{max-width:none;margin:0;min-height:0;break-inside:avoid}@page{size:A4;margin:12mm}}@media(max-width:600px){.sheet{padding:20px}.stats{grid-template-columns:1fr}.title{font-size:24px}}
+  </style></head><body>${bodyHtml}<script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>`);
+  win.document.close();
+}
+
+function printStudentCertificate(result) {
+  const user = auth.currentUser;
+  const name = document.getElementById("studentProfileName")?.textContent || user?.displayName || "विद्यार्थी";
+  const exam = result.examName || result.examId || "अभ्यास टेस्ट";
+  const date = result.completedAt ? new Date(result.completedAt).toLocaleDateString("hi-IN") : new Date().toLocaleDateString("hi-IN");
+  const html = `<main class="sheet"><div class="brand">UK TEST SERIES</div><h1 class="title">अभ्यास सहभागिता प्रमाणपत्र</h1><p class="subtitle">CERTIFICATE OF PRACTICE PARTICIPATION</p><p>यह प्रमाणित किया जाता है कि</p><div class="student">${escapePrintText(name)}</div><p>ने निम्नलिखित ऑनलाइन अभ्यास टेस्ट पूरा किया है:</p><div class="exam">${escapePrintText(exam)}</div><div class="score">प्राप्त अंक: <b>${escapePrintText(result.score)} / ${escapePrintText(result.total)}</b> &nbsp; | &nbsp; स्कोर: <b>${escapePrintText(Number(result.percent ?? 0).toFixed(2))}%</b></div><p class="meta">टेस्ट पूरा करने की तारीख: ${escapePrintText(date)}</p><div class="foot">यह UK Test Series द्वारा जारी अभ्यास सहभागिता प्रमाणपत्र है। यह सरकारी प्रमाणपत्र, परीक्षा उत्तीर्ण होने का प्रमाण या किसी भर्ती/पात्रता का दस्तावेज़ नहीं है।</div></main>`;
+  openStudentPrintPage("Practice Certificate - " + exam, html);
+}
+
+function printStudentPerformanceReport() {
+  const records = latestStudentResults;
+  if (!records.length) return;
+  const user = auth.currentUser;
+  const name = document.getElementById("studentProfileName")?.textContent || user?.displayName || "विद्यार्थी";
+  const valid = records.map(r => Number(r.percent)).filter(n => Number.isFinite(n) && n >= 0);
+  const average = valid.length ? valid.reduce((a,b)=>a+b,0)/valid.length : 0;
+  const best = valid.length ? Math.max(...valid) : 0;
+  const attempted = records.reduce((s,r)=>s+Math.max(0,Number(r.attempted)||0),0);
+  const rows = records.map(r => `<tr><td>${escapePrintText(r.examName || r.examId || "टेस्ट")}</td><td>${escapePrintText(r.score)} / ${escapePrintText(r.total)}</td><td>${escapePrintText(Number(r.percent ?? 0).toFixed(2))}%</td><td>${escapePrintText(r.completedAt ? new Date(r.completedAt).toLocaleDateString("hi-IN") : "—")}</td></tr>`).join("");
+  const html = `<main class="sheet report"><div class="brand" style="text-align:center">UK TEST SERIES</div><h1>Student Performance Report</h1><p><b>विद्यार्थी:</b> ${escapePrintText(name)}<br><b>तैयार करने की तारीख:</b> ${new Date().toLocaleDateString("hi-IN")}</p><div class="stats"><div class="stat">कुल टेस्ट<b>${records.length}</b></div><div class="stat">औसत स्कोर<b>${average.toFixed(1)}%</b></div><div class="stat">सर्वश्रेष्ठ स्कोर<b>${best.toFixed(1)}%</b></div></div><p><b>कुल हल किए गए प्रश्न:</b> ${attempted}</p><table><thead><tr><th>टेस्ट</th><th>अंक</th><th>प्रतिशत</th><th>तारीख</th></tr></thead><tbody>${rows}</tbody></table><div class="foot">यह रिपोर्ट Student Dashboard में सेव किए गए टेस्ट परिणामों पर आधारित है। यह केवल व्यक्तिगत प्रगति रिपोर्ट है, आधिकारिक शैक्षिक/भर्ती प्रमाणपत्र नहीं।</div></main>`;
+  openStudentPrintPage("Student Performance Report", html);
+}
+
 function renderPerformanceAnalytics(records) {
   const ids = {
     tests: document.getElementById("analyticsTests"),
@@ -275,6 +318,9 @@ function renderPerformanceAnalytics(records) {
   };
   if (!ids.progress) return;
   const safe = Array.isArray(records) ? records : [];
+  latestStudentResults = safe.slice();
+  const reportButton = document.getElementById("downloadPerformanceReportBtn");
+  if (reportButton) reportButton.disabled = safe.length === 0;
   const percentages = safe.map(r => Number(r.percent)).filter(n => Number.isFinite(n) && n >= 0);
   const average = percentages.length ? percentages.reduce((a,b) => a+b, 0) / percentages.length : null;
   const best = percentages.length ? Math.max(...percentages) : null;
@@ -319,6 +365,8 @@ function renderPerformanceAnalytics(records) {
   });
 }
 
+document.getElementById("downloadPerformanceReportBtn")?.addEventListener("click", printStudentPerformanceReport);
+
 async function loadMyResults() {
   const user = auth.currentUser;
   const list = document.getElementById("myResultsList");
@@ -350,7 +398,12 @@ async function loadMyResults() {
       const detail = document.createElement("p");
       const date = result.completedAt ? new Date(result.completedAt).toLocaleString("hi-IN") : "समय उपलब्ध नहीं";
       detail.textContent = "स्कोर: " + String(result.percent ?? 0) + "% • प्रयास: " + String(result.attempted ?? 0) + " • " + date;
-      card.append(title, score, detail);
+      const certificate = document.createElement("button");
+      certificate.type = "button";
+      certificate.className = "certificate-button";
+      certificate.textContent = "प्रमाणपत्र प्रिंट करें";
+      certificate.addEventListener("click", () => printStudentCertificate(result));
+      card.append(title, score, detail, certificate);
       list.appendChild(card);
     });
     if (status) status.textContent = "कुल रिजल्ट: " + records.length;
