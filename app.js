@@ -136,28 +136,10 @@ const ukSpecialRows = {"ukpsc":[["संविधान का अनुच्�
 const ukExamGroups = {"ukpsc":["ukpsc_upper","ukpsc_lower","ukpsc_roaro","ukpsc_lecturer","ukpsc_assistant_prof","ukpsc_ae","ukpsc_je"],"clerical":["uksssc_grad","uksssc_inter","uksssc_junior_asst","uksssc_steno"],"patwari":["uksssc_patwari","uksssc_vdo"],"police":["uk_police_constable","uk_police_si","uk_fireman","uk_excise","uk_jail"],"forest":["uksssc_forest"],"teaching":["uk_utet","uk_lt"],"technical":["uksssc_technical"],"accounts":["uksssc_accountant","uk_agri"]};
 for (const [group, groupIds] of Object.entries(ukExamGroups)) for (const id of groupIds) examQuestionSets[id] = examQuestionSets[id].concat(ukSpecialRows[group].map(([q, options, answer])=>({q,options:options.slice(),answer})));
 // कनिष्ठ सहायक के पहले दो मुफ्त टेस्ट के लिए अलग सार्वजनिक अभ्यास प्रश्न।
-examQuestionSets.uksssc_junior_asst = [
-  {q:"‘सूर्य’ का पर्यायवाची शब्द कौन-सा है?",options:["रवि","रात्रि","पवन","जल"],answer:0},
-  {q:"‘उन्नति’ का विलोम शब्द क्या है?",options:["प्रगति","अवनति","विकास","समृद्धि"],answer:1},
-  {q:"‘अग्नि’ का तद्भव शब्द कौन-सा है?",options:["आग","अनल","ज्वाला","पावक"],answer:0},
-  {q:"‘नीलकमल’ में कौन-सा समास है?",options:["द्वंद्व","कर्मधारय","बहुव्रीहि","अव्ययीभाव"],answer:1},
-  {q:"‘माता-पिता’ में कौन-सा समास है?",options:["द्विगु","तत्पुरुष","द्वंद्व","कर्मधारय"],answer:2},
-  {q:"‘विद्यालय’ का सही संधि-विच्छेद क्या है?",options:["विद्या + आलय","विद् + यालय","विद्या + लय","वि + द्यालय"],answer:0},
-  {q:"‘सुंदरता’ शब्द में प्रत्यय कौन-सा है?",options:["सु","दर","ता","रता"],answer:2},
-  {q:"‘कवि’ का स्त्रीलिंग रूप कौन-सा है?",options:["कविका","कवयित्री","कविनी","कवित्री"],answer:1},
-  {q:"‘जो सब कुछ जानता हो’ उसके लिए एक शब्द क्या है?",options:["अल्पज्ञ","सर्वज्ञ","अज्ञानी","वाचाल"],answer:1},
-  {q:"वीर रस का स्थायी भाव क्या है?",options:["शोक","रति","उत्साह","भय"],answer:2},
-  {q:"भारतीय संविधान कब लागू हुआ?",options:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],answer:1},
-  {q:"मौलिक अधिकार संविधान के किस भाग में हैं?",options:["भाग II","भाग III","भाग IV","भाग IVA"],answer:1},
-  {q:"भारत के राष्ट्रपति का कार्यकाल कितने वर्ष का होता है?",options:["4","5","6","7"],answer:1},
-  {q:"भारत के प्रथम प्रधानमंत्री कौन थे?",options:["सरदार पटेल","जवाहरलाल नेहरू","डॉ. राजेंद्र प्रसाद","लाल बहादुर शास्त्री"],answer:1},
-  {q:"1857 के विद्रोह की शुरुआत कहाँ से हुई थी?",options:["दिल्ली","कानपुर","मेरठ","झाँसी"],answer:2},
-  {q:"जल का रासायनिक सूत्र क्या है?",options:["CO₂","H₂O","O₂","NaCl"],answer:1},
-  {q:"मानव शरीर में रक्त पंप करने वाला अंग कौन-सा है?",options:["फेफड़ा","यकृत","हृदय","गुर्दा"],answer:2},
-  {q:"बल की SI इकाई क्या है?",options:["जूल","वाट","न्यूटन","पास्कल"],answer:2},
-  {q:"उत्तराखंड राज्य का गठन कब हुआ?",options:["9 नवंबर 2000","1 नवंबर 2000","15 अगस्त 2000","26 जनवरी 2001"],answer:0},
-  {q:"उत्तराखंड में कुल कितने जिले हैं?",options:["11","12","13","14"],answer:2}
-];
+// कनिष्ठ सहायक का सत्यापित 100-प्रश्न बैंक अलग फाइल से लोड होता है।
+if (Array.isArray(window.UKTS_JUNIOR_ASSISTANT_QUESTIONS) && window.UKTS_JUNIOR_ASSISTANT_QUESTIONS.length === 100) {
+  examQuestionSets.uksssc_junior_asst = window.UKTS_JUNIOR_ASSISTANT_QUESTIONS;
+}
 
 function makeExtraPracticeQuestions(seed) {
   const out = [];
