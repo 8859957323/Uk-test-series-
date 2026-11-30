@@ -333,6 +333,22 @@ async function loadAdminStudents() {
 
 document.getElementById("refreshStudentsBtn")?.addEventListener("click", loadAdminStudents);
 
+// Admin search: loaded student and result cards can be filtered by name or email.
+function filterAdminList(inputId, listId) {
+  const input = document.getElementById(inputId);
+  const list = document.getElementById(listId);
+  if (!input || !list) return;
+  input.addEventListener("input", () => {
+    const query = input.value.trim().toLocaleLowerCase();
+    Array.from(list.children).forEach(row => {
+      row.style.display = row.textContent.toLocaleLowerCase().includes(query) ? "" : "none";
+    });
+  });
+}
+filterAdminList("adminStudentSearch", "adminStudentList");
+filterAdminList("adminResultsSearch", "adminResultsList");
+
+
 document.getElementById("signupBtn")?.addEventListener("click", async () => {
   const name = document.getElementById("loginName")?.value.trim();
   const email = document.getElementById("loginEmail")?.value.trim();
