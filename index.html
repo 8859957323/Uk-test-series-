@@ -43,7 +43,7 @@
 <div id="modal" class="modal" aria-hidden="true"><div class="modal-box"><button class="close" onclick="closeTest()">✕</button><div id="testArea"></div></div></div>
   
 <script src="config.js"></script><script src="app.js?v=20261130-firebase-exams"></script>
-  <script type="module" src="firebase.js?v=20261130-admin1"></script>
+  <script type="module" src="firebase.js?v=20261130-student-manager1"></script>
   <script type="module" src="student-tests.js?v=20261130-list1"></script>
   <div id="studentDashboard" style="display:none;padding:20px;background:#f1f5f9;border-radius:12px;margin:15px">
   <h2>Student Dashboard</h2>
@@ -83,6 +83,10 @@
 <label>Test ID</label><input id="accessExamId" type="text" placeholder="ऊपर वाला test_id" style="display:block;width:95%;padding:10px;margin:8px 0">
 <button id="grantAccessBtn" type="button">Access दें</button><p id="adminStatus" aria-live="polite"></p>
 <small>भुगतान की जाँच Admin स्वयं करे। यह बटन भुगतान सत्यापित नहीं करता, केवल Access देता है।</small>
+<hr><h3>विद्यार्थी और उनके टेस्ट Access</h3>
+<button id="refreshStudentsBtn" type="button">विद्यार्थियों की सूची देखें / Refresh</button>
+<p id="studentListStatus" aria-live="polite"></p>
+<div id="adminStudentList"></div>
 </section>
 
 <div id="loginBox" style="padding:20px;text-align:center;background:white;margin:20px;border-radius:12px">
