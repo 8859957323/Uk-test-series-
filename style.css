@@ -176,3 +176,21 @@ button:active,.btn:active{transform:translateY(1px)}
 .exam-progress-track{height:8px;border-radius:20px;background:#eaf0f4;overflow:hidden}
 .exam-progress-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#16835f,#48b58a);min-width:0}
 @media(max-width:620px){#studentDashboard .performance-panel{padding:15px}.performance-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.performance-stats strong{font-size:20px}.performance-heading{align-items:center}.exam-progress-top{align-items:flex-start;flex-direction:column;gap:4px}.exam-progress-top span{text-align:left}}
+
+/* Admin workspace visual refresh — keeps existing control IDs and actions */
+#adminPanel{background:#f5f8fc!important;border:1px solid #dce6ef!important;border-radius:18px!important;padding:clamp(16px,3vw,28px)!important;box-shadow:0 12px 34px rgba(20,45,75,.07)}
+#adminPanel h2{display:flex;align-items:center;gap:10px;margin:0 0 6px;color:#17324d;font-size:clamp(22px,3vw,29px)}
+#adminPanel h2:before{content:"🛡️";display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#e5f1ec;font-size:20px}
+#adminPanel .admin-intro{margin:0 0 22px;color:#64748b;font-size:13px;line-height:1.6}
+#adminPanel h3{margin:22px 0 12px;padding:13px 15px;background:#fff;border:1px solid #e2eaf2;border-left:4px solid #19845f;border-radius:10px;color:#17324d;font-size:15px}
+#adminPanel label{display:block;margin:12px 0 5px;color:#334155;font-size:12px;font-weight:700}
+#adminPanel input,#adminPanel textarea{box-sizing:border-box!important;width:100%!important;max-width:100%!important;padding:12px 13px!important;margin:6px 0 12px!important;border:1px solid #d5e0e9!important;border-radius:10px!important;background:#fff!important;color:#1e293b;font:inherit;line-height:1.5;outline:none;transition:border-color .15s,box-shadow .15s}
+#adminPanel input:focus,#adminPanel textarea:focus{border-color:#278b6b!important;box-shadow:0 0 0 3px rgba(39,139,107,.12)}
+#adminPanel textarea{min-height:110px;resize:vertical}
+#adminPanel button{min-height:42px;padding:10px 16px;border:0;border-radius:10px;background:#176b50;color:#fff;font-weight:700;cursor:pointer}
+#adminPanel button:hover{background:#10563f}
+#adminPanel hr{border:0;border-top:1px solid #dce5ed;margin:24px 0}
+#adminPanel small{display:block;margin-top:9px;color:#64748b;line-height:1.6}
+#adminPanel [aria-live="polite"]{min-height:18px;color:#245b48;font-size:13px}
+#adminResultsList,#adminStudentList{display:grid;gap:10px;margin-top:12px}
+@media(max-width:600px){#adminPanel{margin:12px!important;padding:15px!important}#adminPanel h3{font-size:14px;padding:11px 12px}#adminPanel button{width:100%}}
