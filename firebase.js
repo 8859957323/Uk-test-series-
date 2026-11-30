@@ -176,6 +176,75 @@ window.UKTS_FIREBASE = {
   }
 };
 
+// Public student notices and exam updates.
+function renderStudentUpdates(items) {
+  const list = document.getElementById("studentUpdatesList");
+  if (!list) return;
+  list.replaceChildren();
+  const rows = Array.isArray(items) ? items.filter(item => item && typeof item === "object") : [];
+  if (!rows.length) {
+    const empty = document.createElement("p");
+    empty.className = "panel-note";
+    empty.textContent = "अभी कोई नई सूचना प्रकाशित नहीं है।";
+    list.appendChild(empty);
+    return;
+  }
+  rows.slice().reverse().forEach(item => {
+    const card = document.createElement("article");
+    card.className = "update-card";
+    const meta = document.createElement("div");
+    meta.className = "update-meta";
+    const category = document.createElement("span");
+    category.textContent = String(item.category || "महत्वपूर्ण सूचना");
+    const date = document.createElement("time");
+    date.textContent = String(item.date || "");
+    meta.append(category, date);
+    const title = document.createElement("h3");
+    title.textContent = String(item.title || "सूचना");
+    const message = document.createElement("p");
+    message.textContent = String(item.message || "");
+    card.append(meta, title, message);
+    list.appendChild(card);
+  });
+}
+async function loadStudentUpdates() {
+  const list = document.getElementById("studentUpdatesList");
+  if (!list) return;
+  try {
+    const items = await getPublicContent("notices");
+    renderStudentUpdates(items);
+  } catch (error) {
+    list.replaceChildren();
+    const message = document.createElement("p");
+    message.className = "panel-note";
+    message.textContent = "सूचनाएँ अभी लोड नहीं हो सकीं। कृपया बाद में प्रयास करें।";
+    list.appendChild(message);
+    console.warn("Student notices load error:", error);
+  }
+}
+loadStudentUpdates();
+
+document.getElementById("publishNoticesBtn")?.addEventListener("click", async () => {
+  const status = document.getElementById("noticeAdminStatus");
+  const raw = document.getElementById("adminNoticeJson")?.value.trim() || "";
+  try {
+    const items = JSON.parse(raw);
+    if (!Array.isArray(items)) throw new Error("JSON में सूची (array) होनी चाहिए।");
+    if (items.length > 50) throw new Error("एक बार में अधिकतम 50 सूचनाएँ प्रकाशित करें।");
+    const valid = items.every(item =>
+      item && typeof item === "object" &&
+      typeof item.title === "string" && item.title.trim() &&
+      typeof item.message === "string" && item.message.trim()
+    );
+    if (!valid) throw new Error("हर सूचना में title और message लिखना जरूरी है।");
+    await saveAdminContent("notices", items);
+    if (status) status.textContent = "सूचनाएँ सफलतापूर्वक प्रकाशित हो गईं।";
+    renderStudentUpdates(items);
+  } catch (error) {
+    if (status) status.textContent = "प्रकाशित नहीं हुआ: " + error.message;
+  }
+});
+
 function renderPerformanceAnalytics(records) {
   const ids = {
     tests: document.getElementById("analyticsTests"),
