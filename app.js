@@ -279,12 +279,20 @@ function render() {
   const cards = document.getElementById('testCards');
   if (!cards) return;
   const groupOrder = ["UKPSC","UKSSSC","Police","SSC","Railway","Banking","Teaching","Other UK Exams","All Exams"];
+  const query = (document.getElementById("examSearch")?.value || "").trim().toLocaleLowerCase();
   const grouped = new Map();
   tests.forEach(t => {
+    const topics = testTopics[t.id] || testTopics.all;
+    const haystack = [t.exam, t.name, t.level, ...(topics || [])].join(" ").toLocaleLowerCase();
+    if (query && !haystack.includes(query)) return;
     const key = t.exam || "अन्य परीक्षाएँ";
     if (!grouped.has(key)) grouped.set(key, []);
     grouped.get(key).push(t);
   });
+  if (!grouped.size) {
+    cards.innerHTML = '<p class="notice">इस विषय से मेल खाती टेस्ट सीरीज नहीं मिली। दूसरा शब्द खोजें।</p>';
+    return;
+  }
   const keys = [...grouped.keys()].sort((a,b) => {
     const ai = groupOrder.indexOf(a), bi = groupOrder.indexOf(b);
     return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
@@ -707,4 +715,5 @@ const n = String(cfg.whatsappNumber || "918449291875").replace(/\D/g, "");
 const contact = document.getElementById("contactLink");
 if (contact && n.length >= 10) contact.href = `https://wa.me/${n}`;
 
+document.getElementById("examSearch")?.addEventListener("input", render);
 render();
