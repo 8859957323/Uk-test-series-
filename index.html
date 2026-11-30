@@ -63,6 +63,19 @@
   <button onclick="alert('आपकी प्रोफाइल')">My Profile</button>
   </div>
   
+<section id="adminPanel" style="display:none;padding:20px;margin:20px;background:#fff7e6;border:1px solid #e5c98a;border-radius:12px">
+<h2>Admin Panel</h2>
+<h3>नया टेस्ट Firebase में जोड़ें</h3>
+<label>Test ID</label><input id="adminExamId" type="text" placeholder="ssc_mock_1" style="display:block;width:95%;padding:10px;margin:8px 0">
+<label>Questions JSON</label><textarea id="adminExamJson" rows="8" placeholder='{"questions":[{"q":"प्रश्न?","options":["विकल्प A","विकल्प B"],"answer":0}]}' style="display:block;width:95%;padding:10px;margin:8px 0"></textarea>
+<button id="saveExamBtn" type="button">टेस्ट सेव करें</button>
+<hr><h3>खरीदार को टेस्ट Access दें</h3>
+<label>Student UID</label><input id="studentUid" type="text" placeholder="विद्यार्थी की Firebase UID" style="display:block;width:95%;padding:10px;margin:8px 0">
+<label>Test ID</label><input id="accessExamId" type="text" placeholder="ऊपर वाला test_id" style="display:block;width:95%;padding:10px;margin:8px 0">
+<button id="grantAccessBtn" type="button">Access दें</button><p id="adminStatus" aria-live="polite"></p>
+<small>भुगतान की जाँच Admin स्वयं करे। यह बटन भुगतान सत्यापित नहीं करता, केवल Access देता है।</small>
+</section>
+
 <div id="loginBox" style="padding:20px;text-align:center;background:white;margin:20px;border-radius:12px">
   <h2>Student Login / Register</h2>
   <input id="loginEmail" type="email" placeholder="Email डालें" style="padding:12px;width:90%;margin:8px">
