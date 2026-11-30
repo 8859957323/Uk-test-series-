@@ -48,3 +48,15 @@ footer{text-align:center;padding:26px;color:var(--muted);font-size:13px;backgrou
 #adminResultsList p,#adminStudentList p{line-height:1.65;color:#526579}
 #adminPanel small{background:#f4f7fb;padding:10px 12px;border-radius:9px}
 @media(max-width:650px){#adminPanel{padding:18px!important}#adminPanel>h2{margin:-18px -18px 20px;padding:19px;font-size:22px}#adminPanel>h3{font-size:15px;padding:13px}#adminPanel button{max-width:100%;white-space:normal}}
+
+/* Help center and accessible FAQ */
+.faq-section{max-width:900px;margin-left:auto;margin-right:auto}
+.faq-intro{color:var(--muted);max-width:680px;line-height:1.8}
+.faq-list{display:grid;gap:12px;margin-top:22px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:13px;padding:0 18px;box-shadow:0 5px 18px rgba(16,43,78,.045)}
+.faq-item summary{cursor:pointer;list-style:none;padding:17px 32px 17px 0;color:var(--navy);font-weight:750;position:relative}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"+";position:absolute;right:2px;top:12px;font-size:24px;color:var(--green)}
+.faq-item[open] summary:after{content:"−"}
+.faq-item p{margin:0;padding:0 0 18px;color:#526579;line-height:1.8}
+.faq-item summary:focus-visible,.menu:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #f2b84b;outline-offset:3px}
