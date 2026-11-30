@@ -271,3 +271,19 @@ button,.btn,.quick-start-card{touch-action:manipulation}
 .study-day small{font-size:10px;color:#64748b}
 .study-day.is-active small{color:#176b50;font-weight:800}
 @media(max-width:430px){.study-activity-panel{padding:15px}.study-activity-stats strong{font-size:21px}.study-week-activity{gap:4px;padding-left:5px;padding-right:5px}}
+
+
+/* Mock test question palette and review markers */
+.test-answer-summary{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0;color:#475569;font-size:12px}
+.test-answer-summary b{color:#176b50}
+.mark-review-btn{margin-top:14px;padding:10px 14px;border:1px solid #d7a83b;border-radius:10px;background:#fff8df;color:#79520b;font-weight:700;cursor:pointer}
+.mark-review-btn.is-marked{background:#fff0bd;border-color:#c58a14}
+.question-palette{margin-top:14px;padding:12px;border:1px solid #e1e8ef;border-radius:12px;background:#f9fbfd}
+.question-palette summary{cursor:pointer;font-weight:700;color:#334155;font-size:13px}
+.question-palette-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:7px;margin-top:12px}
+.question-palette-btn{min-height:36px;border:1px solid #d7e0e8;border-radius:8px;background:#fff;color:#334155;font-weight:700;cursor:pointer}
+.question-palette-btn.answered{background:#dff5e9;border-color:#79c69b;color:#176b50}
+.question-palette-btn.marked{background:#fff0bd;border-color:#d5a32f;color:#79520b}
+.question-palette-btn.current{outline:3px solid #2563eb;outline-offset:1px}
+.question-palette-legend{display:flex;flex-wrap:wrap;gap:8px 15px;margin-top:12px;color:#64748b;font-size:11px}
+@media(max-width:480px){.question-palette-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.question-palette-btn{min-height:40px}}
