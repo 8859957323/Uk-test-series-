@@ -123,3 +123,17 @@ button:active,.btn:active{transform:translateY(1px)}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* Homepage quick-start navigation */
+.quick-start{margin:0 0 42px;padding:28px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.quick-start-heading p{margin:0;color:var(--muted);line-height:1.7}
+.quick-start-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:22px}
+.quick-start-card{display:flex;align-items:center;gap:12px;min-width:0;padding:16px 14px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#fff,#f8fbff);color:var(--ink);text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.quick-start-card:hover{transform:translateY(-3px);border-color:#9acdb9;box-shadow:0 10px 22px rgba(16,43,78,.07)}
+.quick-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:#eaf5f0;font-size:21px}
+.quick-start-card b,.quick-start-card small{display:block}
+.quick-start-card b{font-size:14px;color:var(--navy)}
+.quick-start-card small{margin-top:3px;font-size:11px;line-height:1.45;color:var(--muted)}
+.quick-arrow{margin-left:auto;color:var(--green);font-size:18px}
+@media(max-width:850px){.quick-start-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.quick-start{padding:20px 15px}.quick-start-grid{grid-template-columns:1fr}.quick-start-card{padding:13px}}
