@@ -53,6 +53,11 @@
     <a class="quick-start-card" href="#plans"><span class="quick-icon">⭐</span><span><b>Plans & Access</b><small>Free और Paid विकल्प देखें</small></span><span class="quick-arrow">↗</span></a>
   </div>
 </section>
+<section id="studentUpdates" class="updates-section" aria-labelledby="updatesHeading">
+  <div class="section-head"><div><span class="tag">LATEST UPDATES</span><h2 id="updatesHeading">महत्वपूर्ण सूचनाएँ और Exam Updates</h2></div><span class="muted">Official updates check करें</span></div>
+  <div id="studentUpdatesList" class="updates-list" aria-live="polite"><p class="panel-note">सूचनाएँ लोड हो रही हैं...</p></div>
+  <p class="updates-footnote">परीक्षा की तिथि, आवेदन और पात्रता की अंतिम पुष्टि संबंधित आधिकारिक वेबसाइट से अवश्य करें।</p>
+</section>
 <section class="seo-intro" aria-labelledby="seo-heading">
   <span class="tag">ONLINE EXAM PRACTICE</span>
   <h2 id="seo-heading">उत्तराखंड और सभी प्रतियोगी परीक्षाओं की ऑनलाइन तैयारी</h2>
@@ -91,7 +96,7 @@
 <div id="modal" class="modal" aria-hidden="true"><div class="modal-box"><button class="close" onclick="closeTest()">✕</button><div id="testArea"></div></div></div>
   
 <script src="config.js"></script><script src="app.js?v=20261130-result1"></script>
-  <script type="module" src="firebase.js?v=20261130-multitest1"></script>
+  <script type="module" src="firebase.js?v=20261130-notices1"></script>
   <script type="module" src="student-tests.js?v=20261130-list1"></script>
   <div id="studentDashboard" style="display:none;padding:20px;background:#f1f5f9;border-radius:12px;margin:15px">
   <div class="dashboard-heading">
@@ -136,6 +141,14 @@
 <section id="adminPanel" style="display:none;padding:20px;margin:20px;background:#fff7e6;border:1px solid #e5c98a;border-radius:12px">
 <h2>Admin Panel</h2>
 <p class="admin-intro">यहाँ से टेस्ट प्रकाशित करें, विद्यार्थियों को सत्यापित भुगतान के बाद Access दें और रिजल्ट देखें।</p>
+<div class="admin-update-tools">
+<h3>📢 विद्यार्थी सूचनाएँ प्रकाशित करें</h3>
+<p class="panel-note">JSON सूची में title, message, category और date लिखें। केवल Admin प्रकाशित कर सकता है।</p>
+<label for="adminNoticeJson">Notice / Exam Updates JSON</label>
+<textarea id="adminNoticeJson" rows="7" placeholder='[{"title":"परीक्षा सूचना","message":"यहाँ सूचना लिखें","category":"Exam Update","date":"2026-11-30"}]'></textarea>
+<button id="publishNoticesBtn" type="button">सूचनाएँ प्रकाशित करें</button>
+<p id="noticeAdminStatus" aria-live="polite"></p>
+</div>
 <h3>नया टेस्ट Firebase में जोड़ें</h3>
 <label>Test ID</label><input id="adminExamId" type="text" placeholder="ssc_mock_1" style="display:block;width:95%;padding:10px;margin:8px 0">
 <label>Questions JSON</label><textarea id="adminExamJson" rows="8" placeholder='{"questions":[{"q":"प्रश्न?","options":["विकल्प A","विकल्प B"],"answer":0}]}' style="display:block;width:95%;padding:10px;margin:8px 0"></textarea>
