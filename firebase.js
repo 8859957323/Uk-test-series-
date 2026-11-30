@@ -267,13 +267,13 @@ document.getElementById("loginBtn")?.addEventListener("click", async () => {
   const name = document.getElementById("loginName")?.value.trim();
   const email = document.getElementById("loginEmail")?.value.trim();
   const password = document.getElementById("loginPassword")?.value || "";
-  if (!name || !email || !password) {
-    if (authMessage) authMessage.innerText = "नाम, Email और Password तीनों भरें।";
+  if (!email || !password) {
+    if (authMessage) authMessage.innerText = "Email और Password भरें।";
     return;
   }
   try {
     await signInWithEmailAndPassword(auth, email, password);
-    await set(ref(db, "users/" + auth.currentUser.uid), { name: name, email: email });
+    if (name) await set(ref(db, "users/" + auth.currentUser.uid), { name: name, email: email });
     if (authMessage) authMessage.innerText = "Login सफल!";
   } catch (e) {
     if (authMessage) authMessage.innerText = e.message;
