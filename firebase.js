@@ -175,6 +175,37 @@ function watchAuth(callback) {
   return onAuthStateChanged(auth, callback);
 }
 
+async function submitQuestionReport(data) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("रिपोर्ट भेजने के लिए पहले Login करें।");
+  if (!data || typeof data.question !== "string" || !data.question.trim()) throw new Error("प्रश्न की जानकारी अधूरी है।");
+  const reportRef = push(ref(db, "questionReports/" + user.uid));
+  await set(reportRef, {studentUid:user.uid,studentEmail:String(user.email || "").slice(0,160),examId:String(data.examId || "practice").slice(0,100),examName:String(data.examName || "Practice").slice(0,160),question:data.question.trim().slice(0,1000),options:Array.isArray(data.options)?data.options.slice(0,4).map(x=>String(x).slice(0,300)):[],answer:Number.isInteger(Number(data.answer))?Number(data.answer):null,questionNumber:Math.max(1,Number(data.questionNumber)||1),reason:String(data.reason||"अन्य").slice(0,120),details:String(data.details||"").slice(0,500),status:"open",createdAt:Date.now()});
+  return true;
+}
+
+async function loadAdminQuestionReports() {
+  const user=auth.currentUser, list=document.getElementById("questionReportsAdminList"), status=document.getElementById("questionReportsAdminStatus");
+  if(!user||!list)return; list.replaceChildren(); if(status)status.textContent="Reports लोड हो रही हैं...";
+  try {
+    const admin=await get(ref(db,"admins/"+user.uid)); if(admin.val()!==true)throw new Error("केवल Admin reports देख सकता है।");
+    const snap=await get(ref(db,"questionReports")), rows=[];
+    if(snap.exists()) for(const [uid,reports] of Object.entries(snap.val()||{})) for(const [id,report] of Object.entries(reports||{})) rows.push({uid,id,...report});
+    rows.sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0));
+    if(!rows.length){if(status)status.textContent="अभी कोई Question Report नहीं आई है।";return;}
+    rows.forEach(report=>{
+      const card=document.createElement("article");card.style.cssText="padding:14px;margin:10px 0;border:1px solid #d5dee8;border-radius:10px;background:#fff";
+      const heading=document.createElement("b");heading.textContent=report.examName+" · प्रश्न "+report.questionNumber;
+      const question=document.createElement("p");question.textContent=report.question;
+      const meta=document.createElement("p");meta.textContent="कारण: "+report.reason+" | विद्यार्थी: "+(report.studentEmail||report.uid)+" | स्थिति: "+(report.status==="resolved"?"हल हुआ":"लंबित");
+      const details=document.createElement("p");details.textContent=report.details||"अतिरिक्त विवरण नहीं दिया गया।";card.append(heading,question,meta,details);
+      if(report.status!=="resolved"){const done=document.createElement("button");done.type="button";done.textContent="हल हुआ चिह्नित करें";done.addEventListener("click",async()=>{try{const a=await get(ref(db,"admins/"+auth.currentUser.uid));if(a.val()!==true)throw new Error("Admin अनुमति नहीं है।");await set(ref(db,"questionReports/"+report.uid+"/"+report.id+"/status"),"resolved");loadAdminQuestionReports();}catch(e){if(status)status.textContent="स्थिति अपडेट नहीं हुई: "+e.message;}});card.appendChild(done);}
+      list.appendChild(card);
+    });
+    if(status)status.textContent="कुल रिपोर्ट: "+rows.length+" | लंबित: "+rows.filter(x=>x.status!=="resolved").length;
+  } catch(error){if(status)status.textContent="Reports नहीं खुलीं: "+error.message+" (Firebase Rules अनुमति जाँचें)";}
+}
+document.getElementById("refreshQuestionReportsBtn")?.addEventListener("click",loadAdminQuestionReports);
 window.UKTS_FIREBASE = {
   auth,
   db,
@@ -187,6 +218,7 @@ window.UKTS_FIREBASE = {
   getMyProfile,
   getPublicContent,
   saveAdminContent,
+  submitQuestionReport,
   watchAuth,
   async isAdmin() {
     const user = auth.currentUser;
