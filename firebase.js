@@ -308,6 +308,44 @@ function printStudentPerformanceReport() {
   openStudentPrintPage("Student Performance Report", html);
 }
 
+function renderStudentAchievements(records) {
+  const panel = document.getElementById("studentAchievementsList");
+  const summary = document.getElementById("achievementSummary");
+  if (!panel) return;
+  const safe = Array.isArray(records) ? records : [];
+  const percentages = safe.map(r => Number(r.percent)).filter(n => Number.isFinite(n));
+  const count = safe.length;
+  const best = percentages.length ? Math.max(...percentages) : null;
+  const badges = [
+    { id: "first", icon: "🌱", title: "पहला कदम", detail: "अपना पहला टेस्ट पूरा किया", earned: count >= 1 },
+    { id: "five", icon: "⭐", title: "नियमित अभ्यास", detail: "5 टेस्ट पूरे किए", earned: count >= 5 },
+    { id: "ten", icon: "🏅", title: "लगातार सीखना", detail: "10 टेस्ट पूरे किए", earned: count >= 10 },
+    { id: "twenty", icon: "🏆", title: "समर्पित अभ्यासी", detail: "20 टेस्ट पूरे किए", earned: count >= 20 },
+    { id: "eighty", icon: "🎯", title: "मजबूत प्रदर्शन", detail: "किसी टेस्ट में 80% या अधिक", earned: best !== null && best >= 80 },
+    { id: "perfect", icon: "💯", title: "पूर्ण अंक", detail: "किसी टेस्ट में 100% प्राप्त किए", earned: best !== null && best >= 100 }
+  ];
+  const earned = badges.filter(b => b.earned).length;
+  if (summary) summary.textContent = earned + " / " + badges.length + " उपलब्धियाँ हासिल";
+  panel.replaceChildren();
+  badges.forEach(badge => {
+    const card = document.createElement("article");
+    card.className = "achievement-card" + (badge.earned ? " is-earned" : " is-locked");
+    const icon = document.createElement("span");
+    icon.className = "achievement-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = badge.icon;
+    const title = document.createElement("b");
+    title.textContent = badge.title;
+    const detail = document.createElement("small");
+    detail.textContent = badge.detail;
+    const state = document.createElement("span");
+    state.className = "achievement-state";
+    state.textContent = badge.earned ? "✓ हासिल" : "अभी बाकी";
+    card.append(icon, title, detail, state);
+    panel.appendChild(card);
+  });
+}
+
 function renderPerformanceAnalytics(records) {
   const ids = {
     tests: document.getElementById("analyticsTests"),
@@ -319,6 +357,7 @@ function renderPerformanceAnalytics(records) {
   if (!ids.progress) return;
   const safe = Array.isArray(records) ? records : [];
   latestStudentResults = safe.slice();
+  renderStudentAchievements(safe);
   const reportButton = document.getElementById("downloadPerformanceReportBtn");
   if (reportButton) reportButton.disabled = safe.length === 0;
   const percentages = safe.map(r => Number(r.percent)).filter(n => Number.isFinite(n) && n >= 0);
