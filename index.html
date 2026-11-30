@@ -43,7 +43,7 @@
 <div id="modal" class="modal" aria-hidden="true"><div class="modal-box"><button class="close" onclick="closeTest()">✕</button><div id="testArea"></div></div></div>
   
 <script src="config.js"></script><script src="app.js?v=20261130-result1"></script>
-  <script type="module" src="firebase.js?v=20261130-result1"></script>
+  <script type="module" src="firebase.js?v=20261130-adminsearch1"></script>
   <script type="module" src="student-tests.js?v=20261130-list1"></script>
   <div id="studentDashboard" style="display:none;padding:20px;background:#f1f5f9;border-radius:12px;margin:15px">
   <div class="dashboard-heading">
@@ -82,10 +82,12 @@
 <button id="grantAccessBtn" type="button">Access दें</button><p id="adminStatus" aria-live="polite"></p>
 <small>भुगतान की जाँच Admin स्वयं करे। यह बटन भुगतान सत्यापित नहीं करता, केवल Access देता है।</small>
 <hr><h3>विद्यार्थियों के टेस्ट रिजल्ट</h3>
+<input id="adminResultsSearch" type="search" placeholder="नाम या Email से रिजल्ट खोजें" aria-label="नाम या Email से रिजल्ट खोजें" style="display:block;width:95%;max-width:520px;padding:11px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px">
 <button id="refreshResultsBtn" type="button">रिजल्ट देखें / Refresh</button>
 <p id="adminResultsStatus" aria-live="polite"></p>
 <div id="adminResultsList"></div>
 <hr><h3>विद्यार्थी और उनके टेस्ट Access</h3>
+<input id="adminStudentSearch" type="search" placeholder="नाम या Email से विद्यार्थी खोजें" aria-label="नाम या Email से विद्यार्थी खोजें" style="display:block;width:95%;max-width:520px;padding:11px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px">
 <button id="refreshStudentsBtn" type="button">विद्यार्थियों की सूची देखें / Refresh</button>
 <p id="studentListStatus" aria-live="polite"></p>
 <div id="adminStudentList"></div>
