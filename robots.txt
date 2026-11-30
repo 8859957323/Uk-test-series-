@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://8859957323.github.io/Uk-test-series-/sitemap.xml
