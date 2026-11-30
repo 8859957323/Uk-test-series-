@@ -1,3 +1,24 @@
+window.printSavedQuestions = function(kind) {
+  if (kind !== "bookmarks" && kind !== "wrong") return;
+  const rows = readLocal(kind);
+  if (!rows.length) { alert("अभी इस सूची में कोई प्रश्न सेव नहीं है।"); return; }
+  const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const title = kind === "bookmarks" ? "मेरे बुकमार्क प्रश्न" : "मेरे गलत प्रश्न";
+  const content = rows.map((row, index) => {
+    const options = Array.isArray(row.options) ? row.options : [];
+    const selected = Number.isInteger(Number(row.selected)) ? options[Number(row.selected)] : "";
+    return "<article><h3>" + (index+1) + ". " + safe(row.question || "प्रश्न") + "</h3>" +
+      "<p><b>टेस्ट:</b> " + safe(row.examName || "टेस्ट") + "</p>" +
+      (selected ? "<p><b>आपका उत्तर:</b> " + safe(selected) + "</p>" : "") +
+      "<p><b>सही उत्तर:</b> " + safe(options[Number(row.answer)] || "—") + "</p>" +
+      "<p><b>व्याख्या:</b> " + safe(row.explanation || "उपलब्ध नहीं") + "</p></article>";
+  }).join("");
+  const win = window.open("", "_blank");
+  if (!win) { alert("PDF बनाने के लिए Popup की अनुमति दें।"); return; }
+  win.document.write("<!doctype html><html lang='hi'><meta charset='utf-8'><title>" + safe(title) + "</title><style>body{font-family:Arial,sans-serif;max-width:850px;margin:28px auto;padding:0 18px;color:#172b3a;line-height:1.6}h1{color:#174e68}article{border:1px solid #d9e2e9;border-radius:10px;padding:14px;margin:14px 0;break-inside:avoid}h3{margin-top:0}button{padding:10px 16px}@media print{button{display:none}body{margin:0 auto}}</style><h1>UK Test Series — " + safe(title) + "</h1><p>कुल प्रश्न: " + rows.length + "</p>" + content + "<button onclick='window.print()'>Print / Save PDF</button></html>");
+  win.document.close();
+};
+
 const byId = id => document.getElementById(id);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const asArray = value => Array.isArray(value) ? value : (value && typeof value === "object" ? Object.values(value) : []);
