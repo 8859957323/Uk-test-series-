@@ -73,6 +73,9 @@
 <label>Test ID</label><input id="adminExamId" type="text" placeholder="ssc_mock_1" style="display:block;width:95%;padding:10px;margin:8px 0">
 <label>Questions JSON</label><textarea id="adminExamJson" rows="8" placeholder='{"questions":[{"q":"प्रश्न?","options":["विकल्प A","विकल्प B"],"answer":0}]}' style="display:block;width:95%;padding:10px;margin:8px 0"></textarea>
 <button id="saveExamBtn" type="button">टेस्ट सेव करें</button>
+<h3>सेव किया हुआ टेस्ट खोलें</h3>
+<label>Test ID</label><input id="adminOpenExamId" type="text" value="sample1" placeholder="sample1" style="display:block;width:95%;padding:10px;margin:8px 0">
+<button type="button" onclick="startFirebaseExam(document.getElementById('adminOpenExamId').value)">टेस्ट खोलें</button>
 <hr><h3>खरीदार को टेस्ट Access दें</h3>
 <label>Student UID</label><input id="studentUid" type="text" placeholder="विद्यार्थी की Firebase UID" style="display:block;width:95%;padding:10px;margin:8px 0">
 <label>Test ID</label><input id="accessExamId" type="text" placeholder="ऊपर वाला test_id" style="display:block;width:95%;padding:10px;margin:8px 0">
