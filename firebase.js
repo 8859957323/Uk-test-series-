@@ -100,6 +100,67 @@ window.UKTS_FIREBASE = {
   saveStudentResult
 };
 
+async function loadMyResults() {
+  const user = auth.currentUser;
+  const list = document.getElementById("myResultsList");
+  const status = document.getElementById("myResultsStatus");
+  if (!user || !list) return;
+  list.replaceChildren();
+  if (status) status.textContent = "आपके रिजल्ट लोड हो रहे हैं...";
+  try {
+    const snapshot = await get(ref(db, "results/" + user.uid));
+    if (!snapshot.exists()) {
+      if (status) status.textContent = "अभी कोई टेस्ट रिजल्ट सेव नहीं है।";
+      return;
+    }
+    const records = Object.values(snapshot.val() || {}).filter(Boolean).sort((a,b) => Number(b.completedAt || 0) - Number(a.completedAt || 0));
+    if (!records.length) {
+      if (status) status.textContent = "अभी कोई टेस्ट रिजल्ट सेव नहीं है।";
+      return;
+    }
+    records.forEach(result => {
+      const card = document.createElement("article");
+      card.className = "my-result-card";
+      const title = document.createElement("b");
+      title.textContent = result.examName || result.examId || "टेस्ट";
+      const score = document.createElement("strong");
+      score.textContent = String(result.score ?? 0) + " / " + String(result.total ?? 0);
+      const detail = document.createElement("p");
+      const date = result.completedAt ? new Date(result.completedAt).toLocaleString("hi-IN") : "समय उपलब्ध नहीं";
+      detail.textContent = "स्कोर: " + String(result.percent ?? 0) + "% • प्रयास: " + String(result.attempted ?? 0) + " • " + date;
+      card.append(title, score, detail);
+      list.appendChild(card);
+    });
+    if (status) status.textContent = "कुल रिजल्ट: " + records.length;
+  } catch (e) {
+    if (status) status.textContent = "रिजल्ट नहीं खुल पाए: " + e.message + " (Firebase Rules जाँचें)";
+  }
+}
+
+async function loadMyProfile(user) {
+  const fields = {
+    name: document.getElementById("studentProfileName"),
+    email: document.getElementById("studentProfileEmail"),
+    uid: document.getElementById("studentProfileUid"),
+    welcome: document.getElementById("studentWelcomeName"),
+    welcomeEmail: document.getElementById("studentWelcomeEmail")
+  };
+  let profile = {};
+  try {
+    const snapshot = await get(ref(db, "users/" + user.uid));
+    if (snapshot.exists()) profile = snapshot.val() || {};
+  } catch (e) {
+    console.warn("Student profile read नहीं हो सकी:", e);
+  }
+  const name = profile.name || user.displayName || "विद्यार्थी";
+  const email = profile.email || user.email || "—";
+  if (fields.name) fields.name.textContent = name;
+  if (fields.email) fields.email.textContent = email;
+  if (fields.uid) fields.uid.textContent = user.uid;
+  if (fields.welcome) fields.welcome.textContent = name;
+  if (fields.welcomeEmail) fields.welcomeEmail.textContent = email;
+}
+
 async function showUser(user) {
   if (dashboard) dashboard.style.display = user ? "block" : "none";
   if (loginBox) loginBox.style.display = user ? "none" : "block";
@@ -107,6 +168,8 @@ async function showUser(user) {
   if (adminPanel) adminPanel.style.display = "none";
   if (!user) return;
   if (authMessage) authMessage.innerText = "Login सफल!";
+  await loadMyProfile(user);
+  await loadMyResults();
   try {
     const adminSnapshot = await get(ref(db, "admins/" + user.uid));
     if (adminPanel && adminSnapshot.val() === true) adminPanel.style.display = "block";
