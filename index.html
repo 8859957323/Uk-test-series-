@@ -113,7 +113,8 @@
 <footer>© <span id="year"></span> UK Test Series. All rights reserved. <a href="about.html" style="color:inherit;margin-left:10px">About Us</a><a href="terms.html" style="color:inherit;margin-left:10px">Terms & Conditions</a><a href="help.html" style="color:inherit;margin-left:10px">Help Centre & Feedback</a><a href="privacy.html" style="color:inherit;margin-left:10px">Privacy & Safety</a></footer>
 <div id="modal" class="modal" aria-hidden="true"><div class="modal-box"><button class="close" onclick="closeTest()">✕</button><div id="testArea"></div></div></div>
   
-<script src="config.js"></script><script src="junior-assistant-questions.js?v=20261130-ukja100"></script><script src="app.js?v=20261201-reports1"></script>
+<script src="config.js"></script><script src="junior-assistant-questions.js?v=20261130-ukja100"></script>
+  <script src="uksssc-scaler-questions.js?v=20261201-scaler100"></script><script src="app.js?v=20261201-reports1"></script>
   <script type="module" src="firebase.js?v=20261201-reports1"></script>
   <script type="module" src="student-tests.js?v=20261130-list1"></script>
   <div id="studentDashboard" style="display:none;padding:20px;background:#f1f5f9;border-radius:12px;margin:15px">
@@ -195,6 +196,12 @@
 <p class="panel-note">यह सुविधा 18 Firebase टेस्ट ID बनाएगी। अभी उपलब्ध 100 प्रश्नों का वही प्रश्न-बैंक हर टेस्ट में अलग क्रम से रहेगा; यह 18 अलग प्रश्न-बैंक नहीं हैं। पहले से मौजूद टेस्ट को यह सुविधा नहीं बदलेगी।</p>
 <button id="publishJuniorMocksBtn" type="button">18 टेस्ट Firebase में प्रकाशित करें</button>
 <p id="juniorMocksPublishStatus" aria-live="polite"></p>
+</div>
+<div class="admin-update-tools" style="margin-top:16px">
+<h3>UKSSSC स्केलर: पेड मॉक टेस्ट 03–20 प्रकाशित करें</h3>
+<p class="panel-note">100 प्रश्नों का बैंक: सामान्य विज्ञान 50 + सामान्य गणित 50। पहले से मौजूद टेस्ट नहीं बदले जाएँगे।</p>
+<button id="publishScalerMocksBtn" type="button">स्केलर के 18 टेस्ट प्रकाशित करें</button>
+<p id="scalerMocksPublishStatus" aria-live="polite"></p>
 </div>
 <h3>सेव किया हुआ टेस्ट खोलें</h3>
 <label>Test ID</label><input id="adminOpenExamId" type="text" value="sample1" placeholder="sample1" style="display:block;width:95%;padding:10px;margin:8px 0">
