@@ -48,6 +48,17 @@ async function getExamData(examId) {
   return snapshot.exists() ? snapshot.val() : null;
 }
 
+// Check access for a paid catalogue test.
+async function hasTestAccess(testId) {
+  const user = auth.currentUser;
+  if (!user) return false;
+  const adminSnapshot = await get(ref(db, "admins/" + user.uid));
+  if (adminSnapshot.val() === true) return true;
+  const accessSnapshot = await get(ref(db, "access/" + user.uid));
+  const access = accessSnapshot.exists() ? accessSnapshot.val() : {};
+  return access?.all === true || access?.[testId] === true;
+}
+
 
 // Save a student's completed Firebase test result under their own UID.
 async function saveStudentResult(result) {
@@ -71,6 +82,7 @@ window.UKTS_FIREBASE = {
   db,
   getDemoQuestions,
   getExamData,
+  hasTestAccess,
   saveStudentResult
 };
 
