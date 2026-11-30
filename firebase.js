@@ -44,6 +44,33 @@ async function getExamData(examId) {
   if (!examId || typeof examId !== "string") {
     throw new Error("मान्य exam ID नहीं मिला।");
   }
+
+  // पहले पुराने सीधे पाथ पर टेस्ट खोजें।
+  const directSnapshot = await get(ref(db, "exams/" + examId));
+  if (directSnapshot.exists()) return directSnapshot.val();
+
+  // नहीं मिलने पर नए nested पाथ पर खोजें।
+  const match = examId.match(/^(.+)_test_(\d+)$/);
+  if (!match) return null;
+
+  const nestedPath =
+    "exams/" + match[1] + "/tests/test_" + match[2];
+
+  const nestedSnapshot = await get(ref(db, nestedPath));
+  if (!nestedSnapshot.exists()) return null;
+
+  const data = nestedSnapshot.val();
+
+  if (!Array.isArray(data.questions)) return data;
+
+  return {
+    ...data,
+    questions: data.questions.map(q => ({
+      ...q,
+      q: q.q  q.question  ""
+    }))
+  };
+}
   const snapshot = await get(ref(db, "exams/" + examId));
   return snapshot.exists() ? snapshot.val() : null;
 }
