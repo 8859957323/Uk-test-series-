@@ -209,3 +209,10 @@ button:active,.btn:active{transform:translateY(1px)}
 .admin-update-tools h3{margin-top:0!important}
 .admin-update-tools textarea{min-height:140px}
 @media(max-width:650px){.updates-section{padding:15px}.updates-list{grid-template-columns:1fr}.update-meta{align-items:flex-start}}
+
+
+/* Help Centre page */
+.help-hero,.help-contact,.help-card{scroll-margin-top:100px}
+.help-card h3{font-size:17px}
+.help-card li+li{margin-top:5px}
+.help-actions .btn{min-height:44px}
