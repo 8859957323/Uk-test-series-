@@ -216,3 +216,13 @@ button:active,.btn:active{transform:translateY(1px)}
 .help-card h3{font-size:17px}
 .help-card li+li{margin-top:5px}
 .help-actions .btn{min-height:44px}
+
+
+/* Tenth upgrade: accessibility, keyboard navigation and motion preferences */
+.skip-link{position:fixed;left:12px;top:10px;z-index:1000;transform:translateY(-160%);padding:11px 15px;border-radius:9px;background:#fff;color:#102b4e;border:2px solid #12815f;font-weight:800;box-shadow:0 5px 18px #102b4e25}
+.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:3px solid #d18a00!important;outline-offset:3px}
+.auth-label{display:block;width:min(460px,100%);margin:10px auto 2px;text-align:left;color:#34465c;font-size:13px;font-weight:750}
+button,.btn,.quick-start-card{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.btn,.logo{border:1px solid ButtonText}.skip-link{border:2px solid LinkText}}
