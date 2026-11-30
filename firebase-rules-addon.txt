@@ -1,0 +1,17 @@
+Firebase Realtime Database Rules add-on
+IMPORTANT: Do NOT replace your existing rules with this snippet. Merge these three entries inside the existing top-level "rules" object. Keep all existing admins, exams, access, users and results rules.
+
+"currentAffairs": {
+  ".read": true,
+  ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+},
+"notices": {
+  ".read": true,
+  ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+},
+"publicLeaderboard": {
+  ".read": true,
+  ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+}
+
+After merging, validate the complete JSON and test it in Firebase Rules Playground before publishing. These paths are public-read, so publish only public notices, study material and leaderboard display names/scores. Never store UID, email, phone, payment details or other private student data in publicLeaderboard.
