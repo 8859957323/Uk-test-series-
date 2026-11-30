@@ -140,7 +140,8 @@ const juniorAssistantQuestionRows = [["‘सूर्य’ का पर्य
 examQuestionSets.uksssc_junior_asst = juniorAssistantQuestionRows.map(([q, options, answer]) => ({q, options, answer}));
 
 // Admin-only one-time migration for UKSSSC Junior Assistant Test 3.
-document.getElementById("migrateJuniorAssistantTest3Btn")?.addEventListener("click", async () => {
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("migrateJuniorAssistantTest3Btn")?.addEventListener("click", async () => {
   const status = document.getElementById("migrateJuniorAssistantStatus");
   const fb = window.UKTS_FIREBASE;
   try {
@@ -157,6 +158,7 @@ document.getElementById("migrateJuniorAssistantTest3Btn")?.addEventListener("cli
   } catch (e) {
     if (status) status.innerText = "सेव नहीं हुआ: " + (e.message || e);
   }
+  });
 });
 
 function makeExtraPracticeQuestions(seed) {
