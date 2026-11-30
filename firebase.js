@@ -144,7 +144,13 @@ window.UKTS_FIREBASE = {
   getMyProfile,
   getPublicContent,
   saveAdminContent,
-  watchAuth
+  watchAuth,
+  async isAdmin() {
+    const user = auth.currentUser;
+    if (!user) return false;
+    const snapshot = await get(ref(db, "admins/" + user.uid));
+    return snapshot.val() === true;
+  }
 };
 
 async function loadMyResults() {
