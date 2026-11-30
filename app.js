@@ -541,11 +541,13 @@ window.submitTest = function(autoSubmit = false) {
   if (!autoSubmit && !confirm("क्या आप टेस्ट जमा करना चाहते हैं?")) return;
   testFinished = true;
   clearInterval(timerId);
-  const score = current.reduce((total,q,i) => total + (answers[i] === q.answer ? 1 : 0), 0);
+  const correct = answers.reduce((total,a,i) => total + (a === current[i].answer ? 1 : 0), 0);
   const attempted = answers.filter(a => a !== null).length;
   const wrong = answers.reduce((total,a,i) => total + (a !== null && a !== current[i].answer ? 1 : 0), 0);
   const unanswered = current.length - attempted;
-  const percent = Math.round((score / current.length) * 100);
+  const isJuniorAssistant = /^uksssc_junior_asst(?:_test_\\d+)?$/.test(currentFirebaseExamId) || /कनिष्ठ सहायक/.test(activeExamName);
+  const score = Math.round((correct - (isJuniorAssistant ? wrong * 0.25 : 0)) * 100) / 100;
+  const percent = Math.round((score / current.length) * 10000) / 100;
   const area = document.getElementById("testArea");
   if (window.UKTS_FIREBASE?.saveStudentResult && window.UKTS_FIREBASE.auth?.currentUser) {
     const practiceId = "practice_" + String(activeExamName || "test").toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 50);
@@ -574,9 +576,9 @@ window.submitTest = function(autoSubmit = false) {
   area.innerHTML = `
     <h2>आपका रिजल्ट</h2>
     <div class="result result-summary">
-      <div class="result-main"><small>आपका स्कोर</small><strong>${score} / ${current.length}</strong><b>${percent}%</b></div>
+      <div class="result-main"><small>आपका स्कोर</small><strong>${score.toFixed(2).replace(/\\.00$/, "")} / ${current.length}</strong><b>${percent}%</b></div>
       <div class="result-stats">
-        <div><small>सही उत्तर</small><strong>${score}</strong></div>
+        <div><small>सही उत्तर</small><strong>${correct}</strong></div>
         <div><small>गलत उत्तर</small><strong>${wrong}</strong></div>
         <div><small>छोड़े गए</small><strong>${unanswered}</strong></div>
         <div><small>कुल प्रयास</small><strong>${attempted} / ${current.length}</strong></div>
