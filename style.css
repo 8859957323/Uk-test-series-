@@ -226,3 +226,11 @@ button:active,.btn:active{transform:translateY(1px)}
 button,.btn,.quick-start-card{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.btn,.logo{border:1px solid ButtonText}.skip-link{border:2px solid LinkText}}
+
+
+/* Student certificates and printable performance report */
+.certificate-button,.report-download-button{border:0;border-radius:9px;padding:9px 12px;background:#176b50;color:#fff;font-weight:700;cursor:pointer;min-height:38px}
+.certificate-button{grid-column:1/-1;justify-self:start;font-size:12px}
+.report-download-button{margin:6px 0 16px;background:#eaf5f0;color:#176b50;border:1px solid #cce7da}
+.report-download-button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:520px){.report-download-button{width:100%}.certificate-button{width:100%}}
