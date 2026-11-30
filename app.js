@@ -440,7 +440,7 @@ window.startFirebaseExam = async function(examId) {
     );
     if (!valid) throw new Error("टेस्ट के प्रश्नों का प्रारूप सही नहीं है।");
     current = data.questions.map(q => ({
-      q: q.q,
+      q: q.q || q.question,
       options: q.options.map(String),
       answer: Number(q.answer),
       explanation: typeof q.explanation === "string" ? q.explanation : ""
