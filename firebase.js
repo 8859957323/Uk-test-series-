@@ -118,7 +118,9 @@ async function loadAdminResults() {
         row.appendChild(title);
         const detail = document.createElement("p");
         const date = result.completedAt ? new Date(result.completedAt).toLocaleString("hi-IN") : "समय उपलब्ध नहीं";
-        detail.textContent = "UID: " + studentUid + " | स्कोर: " + (result.percent ?? 0) + "% | प्रयास: " + (result.attempted ?? 0) + " | " + date;
+        const profileSnapshot = await get(ref(db, "users/" + studentUid));
+        const profile = profileSnapshot.exists() ? profileSnapshot.val() : {};
+        detail.textContent = "नाम: " + (profile.name || "नाम उपलब्ध नहीं") + " | Email: " + (profile.email || "Email उपलब्ध नहीं") + " | UID: " + studentUid + " | स्कोर: " + (result.percent ?? 0) + "% | प्रयास: " + (result.attempted ?? 0) + " | " + date;
         detail.style.cssText = "font-size:13px;overflow-wrap:anywhere";
         row.appendChild(detail);
         list.appendChild(row);
@@ -250,7 +252,7 @@ document.getElementById("signupBtn")?.addEventListener("click", async () => {
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     // Admin panel से access देने के लिए email सेव करें।
     try {
-      await set(ref(db, "users/" + cred.user.uid), { email: email });
+      await set(ref(db, "users/" + cred.user.uid), { name: document.getElementById("loginName")?.value.trim() || "", email: email });
     } catch (saveError) {
       console.warn("User email save नहीं हुई:", saveError);
     }
@@ -269,6 +271,8 @@ document.getElementById("loginBtn")?.addEventListener("click", async () => {
   }
   try {
     await signInWithEmailAndPassword(auth, email, password);
+    const name = document.getElementById("loginName")?.value.trim();
+    if (name) await set(ref(db, "users/" + auth.currentUser.uid), { name: name, email: email });
     if (authMessage) authMessage.innerText = "Login सफल!";
   } catch (e) {
     if (authMessage) authMessage.innerText = e.message;
