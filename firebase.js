@@ -256,7 +256,7 @@ document.getElementById("grantAccessBtn")?.addEventListener("click", async () =>
   const status = document.getElementById("adminStatus");
   const studentUid = document.getElementById("studentUid")?.value.trim();
   const rawTestIds = document.getElementById("accessExamId")?.value || "";
-  const examIds = [...new Set(rawTestIds.split(/[\\n,;]+/).map(id => id.trim()).filter(Boolean))];
+  const examIds = [...new Set(rawTestIds.split(/[\n,;]+/).map(id => id.trim()).filter(Boolean))];
   if (!user || !studentUid || !examIds.length || examIds.some(id => !/^[a-zA-Z0-9_-]+$/.test(id))) {
     if (status) status.innerText = "Student UID और एक या अधिक सही Test ID भरें।";
     return;
