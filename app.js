@@ -215,6 +215,7 @@ let timeLeft = 60 * 60;
 let timerId = null;
 let testFinished = false;
 let activeExamName = "General";
+let currentFirebaseExamId = "";
 
 const closeButton = `<button onclick="closeTest()">Close</button>`;
 
@@ -343,6 +344,7 @@ window.startTest = function(id, testNo) {
 
 
 window.startFirebaseExam = async function(examId) {
+  currentFirebaseExamId = String(examId || "").trim();
   examId = String(examId || "").trim();
   if (!examId) { alert("Test ID डालें।"); return; }
   if (!window.UKTS_FIREBASE || !window.UKTS_FIREBASE.auth.currentUser) {
@@ -476,6 +478,26 @@ window.submitTest = function(autoSubmit = false) {
   const score = current.reduce((total,q,i) => total + (answers[i] === q.answer ? 1 : 0), 0);
   const attempted = answers.filter(a => a !== null).length;
   const percent = Math.round((score / current.length) * 100);
+  if (currentFirebaseExamId && window.UKTS_FIREBASE?.saveStudentResult) {
+    window.UKTS_FIREBASE.saveStudentResult({
+      examId: currentFirebaseExamId,
+      examName: activeExamName,
+      score,
+      total: current.length,
+      attempted,
+      percent
+    }).then(() => {
+      const note = document.createElement("p");
+      note.textContent = "आपका रिजल्ट सेव हो गया है।";
+      note.style.color = "#16835d";
+      area?.appendChild(note);
+    }).catch(error => {
+      const note = document.createElement("p");
+      note.textContent = "रिजल्ट सेव नहीं हो सका: " + (error.message || "Firebase Rules जाँचें।");
+      note.style.color = "#b45309";
+      area?.appendChild(note);
+    });
+  }
   const area = document.getElementById("testArea");
   if (!area) return;
   area.innerHTML = `
