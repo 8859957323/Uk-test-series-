@@ -545,7 +545,7 @@ window.submitTest = function(autoSubmit = false) {
   const attempted = answers.filter(a => a !== null).length;
   const wrong = answers.reduce((total,a,i) => total + (a !== null && a !== current[i].answer ? 1 : 0), 0);
   const unanswered = current.length - attempted;
-  const isJuniorAssistant = /^uksssc_junior_asst(?:_test_\\d+)?$/.test(currentFirebaseExamId) || /कनिष्ठ सहायक/.test(activeExamName);
+  const isJuniorAssistant = /^uksssc_junior_asst(?:_test_\d+)?$/.test(currentFirebaseExamId) || /कनिष्ठ सहायक/.test(activeExamName);
   const score = Math.round((correct - (isJuniorAssistant ? wrong * 0.25 : 0)) * 100) / 100;
   const percent = Math.round((score / current.length) * 10000) / 100;
   const area = document.getElementById("testArea");
