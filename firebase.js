@@ -84,6 +84,8 @@ async function saveStudentResult(result) {
     score: Number(result.score || 0),
     total: Number(result.total || 0),
     attempted: Number(result.attempted || 0),
+    wrong: Number(result.wrong || 0),
+    unanswered: Number(result.unanswered || 0),
     percent: Number(result.percent || 0),
     completedAt: Date.now()
   });
