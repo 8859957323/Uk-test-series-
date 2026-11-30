@@ -41,7 +41,7 @@ async function getDemoQuestions() {
 }
 
 async function getExamData(examId) {
-  if (!examId || typeof examId !== "string") {
+  if (typeof examId !== "string" || !/^[a-zA-Z0-9_-]{1,100}$/.test(examId)) {
     throw new Error("मान्य exam ID नहीं मिला।");
   }
 
@@ -74,7 +74,7 @@ async function getExamData(examId) {
 // Check access for a paid catalogue test.
 async function hasTestAccess(testId) {
   const user = auth.currentUser;
-  if (!user) return false;
+  if (!user || typeof testId !== "string" || !/^[a-zA-Z0-9_-]{1,100}$/.test(testId)) return false;
   const adminSnapshot = await get(ref(db, "admins/" + user.uid));
   if (adminSnapshot.val() === true) return true;
   const accessSnapshot = await get(ref(db, "access/" + user.uid));
@@ -100,16 +100,35 @@ async function saveExamData(examId, data) {
 async function saveStudentResult(result) {
   const user = auth.currentUser;
   if (!user) throw new Error("रिजल्ट सेव करने के लिए Login जरूरी है।");
+  if (!result || typeof result !== "object") throw new Error("रिजल्ट डेटा मान्य नहीं है।");
+  const examId = String(result.examId || "");
+  const examName = String(result.examName || "");
+  const score = Number(result.score);
+  const total = Number(result.total);
+  const attempted = Number(result.attempted);
+  const wrong = Number(result.wrong);
+  const unanswered = Number(result.unanswered);
+  const percent = Number(result.percent);
+  const whole = n => Number.isInteger(n) && n >= 0;
+  if (!/^[a-zA-Z0-9_-]{1,100}$/.test(examId) || !examName.trim() || examName.length > 160) {
+    throw new Error("परीक्षा की जानकारी सही नहीं है।");
+  }
+  if (![score, total, attempted, wrong, unanswered].every(whole) ||
+      total < 1 || score > total || attempted > total ||
+      wrong > attempted || unanswered > total || attempted + unanswered !== total ||
+      !Number.isFinite(percent) || percent < 0 || percent > 100) {
+    throw new Error("रिजल्ट के अंक या प्रश्नों की संख्या सही नहीं है।");
+  }
   const resultRef = push(ref(db, "results/" + user.uid));
   await set(resultRef, {
-    examId: String(result.examId || ""),
-    examName: String(result.examName || ""),
-    score: Number(result.score || 0),
-    total: Number(result.total || 0),
-    attempted: Number(result.attempted || 0),
-    wrong: Number(result.wrong || 0),
-    unanswered: Number(result.unanswered || 0),
-    percent: Number(result.percent || 0),
+    examId,
+    examName: examName.trim(),
+    score,
+    total,
+    attempted,
+    wrong,
+    unanswered,
+    percent,
     completedAt: Date.now()
   });
   return resultRef.key;
