@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Learning Hub | UK Test Series</title>
+<meta name="description" content="UK Test Series Student Learning Hub: current affairs, performance report, subject practice, study planner, previous papers, bookmarks and notices.">
+<link rel="canonical" href="https://8859957323.github.io/Uk-test-series-/learning-hub.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.hub-hero{background:linear-gradient(125deg,#102b4e,#236b79);color:white;padding:34px;border-radius:22px;margin:26px 0}
+.hub-hero h1{color:white;margin:8px 0}.hub-hero p{color:#e0edf5;line-height:1.7}
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hub-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.hub-card h2{font-size:20px;margin-top:0}.hub-card p{line-height:1.65;color:var(--muted)}
+.hub-card.wide{grid-column:1/-1}
+.hub-list{display:grid;gap:10px}.hub-item{border:1px solid var(--line);padding:12px;border-radius:11px;background:#fbfdff;overflow-wrap:anywhere}
+.hub-item h3{font-size:16px;margin:0 0 6px;color:var(--navy)}.hub-item p{margin:5px 0;font-size:13px}
+.hub-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.hub-stat{background:#f1f6fa;border-radius:12px;padding:14px}.hub-stat b{display:block;font-size:23px;color:var(--navy)}
+.hub-stat small{font-size:12px}
+.hub-bar{height:10px;border-radius:10px;background:#e7edf3;overflow:hidden;margin-top:7px}.hub-bar span{display:block;height:100%;background:#15966d}
+.hub-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hub-actions a,.hub-actions button{display:inline-block;padding:9px 13px;border-radius:9px;border:0;background:#e7f5ef;color:#11734f;font-weight:700;text-decoration:none;cursor:pointer}
+.hub-card input,.hub-card textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;margin:6px 0 12px}
+.hub-card button.primary{background:var(--navy);color:white;border:0;padding:11px 15px;border-radius:9px;font-weight:700}
+.hub-note{font-size:12px;color:var(--muted)}
+@media(max-width:700px){.hub-grid{grid-template-columns:1fr}.hub-card.wide{grid-column:auto}.hub-hero{padding:24px 18px}.hub-stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" style="text-decoration:none;color:inherit"><span class="logo">UK</span><div><b>UK TEST SERIES</b><small>Student Learning Hub</small></div></a>
+  <nav><a href="index.html#tests">Test Series</a><a href="syllabus.html">Syllabus</a><a href="index.html">Home</a></nav>
+</header>
+<main>
+  <section class="hub-hero">
+    <span class="tag">STUDENT LEARNING HUB</span>
+    <h1>पढ़ाई, अभ्यास और प्रगति — एक जगह</h1>
+    <p id="hubWelcome">अपने खाते से Login करके अपनी प्रगति देखें। Planner और saved questions इसी डिवाइस पर सुरक्षित रखे जाते हैं।</p>
+    <div class="hub-actions"><a href="index.html#loginBox">Login / Register</a><a href="index.html#tests">टेस्ट शुरू करें</a></div>
+    <p id="hubAuthStatus" class="hub-note" style="color:#e0edf5" aria-live="polite">Login स्थिति जाँची जा रही है...</p>
+  </section>
+
+  <div class="hub-grid">
+    <section class="hub-card" id="daily-current-affairs">
+      <h2>1. Daily Current Affairs</h2>
+      <p>Admin द्वारा प्रकाशित दैनिक करंट अफेयर्स और अभ्यास प्रश्न।</p>
+      <div id="currentAffairsList" class="hub-list">लोड हो रहा है...</div>
+    </section>
+
+    <section class="hub-card" id="performance-report">
+      <h2>2. Student Performance Report</h2>
+      <p>आपके सेव किए गए टेस्ट परिणामों का सारांश।</p>
+      <div id="performanceSummary" class="hub-stats"></div>
+      <div id="performanceList" class="hub-list">Login के बाद परिणाम दिखेंगे।</div>
+    </section>
+
+    <section class="hub-card" id="rank-list">
+      <h2>3. All India Rank List</h2>
+      <p>यहाँ Admin द्वारा प्रकाशित गोपनीयता-सुरक्षित नाम/उपनाम और स्कोर दिखेंगे। UID या Email सार्वजनिक नहीं दिखाए जाते।</p>
+      <div id="leaderboardList" class="hub-list">रैंक सूची लोड हो रही है...</div>
+    </section>
+
+    <section class="hub-card" id="subject-practice">
+      <h2>4. Subject-wise Practice</h2>
+      <p>विषय या परीक्षा का नाम खोजकर उपलब्ध टेस्ट के टॉपिक चुनें।</p>
+      <div class="hub-actions">
+        <a href="index.html#tests">विषयवार टेस्ट खोजें</a>
+        <a href="syllabus.html">सिलेबस देखें</a>
+      </div>
+      <p class="hub-note">टेस्ट सूची में हिंदी, गणित, रीजनिंग, सामान्य अध्ययन, कंप्यूटर और उत्तराखंड GK जैसे टॉपिक खोजें। उपलब्ध प्रश्नों की संख्या और विषय परीक्षा के अनुसार अलग हो सकते हैं।</p>
+    </section>
+
+    <section class="hub-card" id="study-planner">
+      <h2>5. Study Planner</h2>
+      <p>अपना दैनिक लक्ष्य बनाएँ। यह योजना इसी डिवाइस के ब्राउज़र में सेव होगी।</p>
+      <form id="plannerForm">
+        <label for="plannerTask">पढ़ाई का लक्ष्य</label>
+        <input id="plannerTask" maxlength="120" required placeholder="जैसे: हिंदी के 2 टॉपिक दोहराना">
+        <label for="plannerDate">तारीख</label>
+        <input id="plannerDate" type="date" required>
+        <button class="primary" type="submit">लक्ष्य जोड़ें</button>
+      </form>
+      <div id="plannerList" class="hub-list"></div>
+    </section>
+
+    <section class="hub-card" id="answer-explanations">
+      <h2>6. Detailed Answer Explanation</h2>
+      <p>टेस्ट जमा करने के बाद उत्तर-जाँच में सही उत्तर और उपलब्ध व्याख्या दिखाई जाती है। Firebase में प्रश्न जोड़ते समय हर प्रश्न के साथ <b>explanation</b> लिखने पर वही व्याख्या दिखाई जाएगी।</p>
+      <div class="hub-actions"><a href="index.html#tests">टेस्ट देकर उत्तर-जाँच देखें</a></div>
+    </section>
+
+    <section class="hub-card" id="previous-papers">
+      <h2>7. Previous Year Papers</h2>
+      <p>पुराने प्रश्नपत्र और आधिकारिक भर्ती अपडेट के लिए संबंधित आयोग/परीक्षा पोर्टल देखें। उपलब्धता हर परीक्षा में अलग हो सकती है।</p>
+      <div class="hub-list">
+        <div class="hub-item"><h3>UKSSSC</h3><a href="https://sssc.uk.gov.in/" target="_blank" rel="noopener">आधिकारिक वेबसाइट</a></div>
+        <div class="hub-item"><h3>UKPSC</h3><a href="https://psc.uk.gov.in/" target="_blank" rel="noopener">आधिकारिक वेबसाइट</a></div>
+        <div class="hub-item"><h3>SSC</h3><a href="https://ssc.gov.in/" target="_blank" rel="noopener">आधिकारिक वेबसाइट</a></div>
+        <div class="hub-item"><h3>Railway Recruitment</h3><a href="https://www.rrbcdg.gov.in/" target="_blank" rel="noopener">RRB Chandigarh</a></div>
+        <div class="hub-item"><h3>IBPS</h3><a href="https://www.ibps.in/" target="_blank" rel="noopener">आधिकारिक वेबसाइट</a></div>
+        <div class="hub-item"><h3>CTET</h3><a href="https://ctet.nic.in/" target="_blank" rel="noopener">आधिकारिक वेबसाइट</a></div>
+      </div>
+    </section>
+
+    <section class="hub-card" id="saved-questions">
+      <h2>8. Bookmarks और गलत प्रश्न</h2>
+      <p>टेस्ट के उत्तर-जाँच पेज पर प्रश्न बुकमार्क करें या गलत प्रश्न सेव करें। सेव सूची इसी डिवाइस पर रहेगी।</p>
+      <h3>बुकमार्क</h3><div id="bookmarkList" class="hub-list"></div>
+      <h3 style="margin-top:18px">गलत प्रश्न</h3><div id="wrongList" class="hub-list"></div>
+    </section>
+
+    <section class="hub-card" id="notice-board">
+      <h2>9. Notice Board</h2>
+      <p>Admin द्वारा प्रकाशित वेबसाइट और परीक्षा संबंधी सूचनाएँ। आधिकारिक तारीखों के लिए मूल नोटिस जरूर देखें।</p>
+      <div id="noticeList" class="hub-list">नोटिस लोड हो रहे हैं...</div>
+    </section>
+
+    <section class="hub-card wide" id="certificate">
+      <h2>10. Test Completion Certificate</h2>
+      <p>टेस्ट पूरा होने पर परिणाम स्क्रीन में <b>प्रैक्टिस प्रमाणपत्र प्रिंट करें</b> विकल्प मिलेगा। इसे Print या Save as PDF किया जा सकता है। यह केवल अभ्यास पूर्णता प्रमाणपत्र है, सरकारी या शैक्षिक योग्यता का प्रमाणपत्र नहीं।</p>
+      <div class="hub-actions"><a href="index.html#tests">अभी टेस्ट दें</a></div>
+    </section>
+
+    <section class="hub-card wide" id="admin-publisher" style="display:none">
+      <h2>Admin Content Publisher</h2>
+      <p>नीचे JSON सूची भरकर करंट अफेयर्स, नोटिस और सार्वजनिक रैंक सूची प्रकाशित करें। रैंक सूची में केवल उपनाम/प्रदर्शित नाम रखें; UID, Email या फोन नंबर न डालें।</p>
+      <label for="affairsJson">Daily Current Affairs JSON</label>
+      <textarea id="affairsJson" rows="5" placeholder='[{"date":"2026-11-30","title":"आज का विषय","summary":"संक्षिप्त जानकारी","questions":[{"q":"प्रश्न?","options":["A","B","C","D"],"answer":0,"explanation":"कारण"}]}]'></textarea>
+      <button class="primary" data-save-content="currentAffairs">Current Affairs प्रकाशित करें</button>
+      <label for="noticesJson">Notice Board JSON</label>
+      <textarea id="noticesJson" rows="5" placeholder='[{"date":"2026-11-30","title":"नई सूचना","description":"संक्षिप्त विवरण","url":"https://official-site.gov.in/"}]'></textarea>
+      <button class="primary" data-save-content="notices">Notices प्रकाशित करें</button>
+      <label for="leaderboardJson">Public Leaderboard JSON</label>
+      <textarea id="leaderboardJson" rows="5" placeholder='[{"displayName":"विद्यार्थी 01","examName":"Mock Test","percent":90,"completedAt":1795996800000}]'></textarea>
+      <button class="primary" data-save-content="publicLeaderboard">Rank List प्रकाशित करें</button>
+      <p id="publisherStatus" class="hub-note" aria-live="polite"></p>
+      <p class="hub-note">इन तीन सार्वजनिक डेटा पथों के लिए Firebase Realtime Database Rules में Public Read और केवल Admin Write की अनुमति अलग से सेट करनी होगी। अभी नियम न होने पर प्रकाशित/लोड करने में Permission Denied आ सकता है।</p>
+    </section>
+  </div>
+</main>
+<footer>© <span id="year"></span> UK Test Series. <a href="index.html">Home</a></footer>
+<script type="module" src="firebase.js?v=20261130-hub1"></script>
+<script type="module" src="learning-hub.js?v=20261130-hub1"></script>
+</body>
+</html>
