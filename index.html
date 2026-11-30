@@ -47,6 +47,10 @@
   <div id="studentDashboard" style="display:none;padding:20px;background:#f1f5f9;border-radius:12px;margin:15px">
   <h2>Student Dashboard</h2>
   <h3>UK Test Series</h3>
+  <label for="firebaseTestId">Firebase Test ID</label>
+  <input id="firebaseTestId" type="text" placeholder="जैसे sample1" style="padding:10px;width:90%;margin:8px 0">
+  <button type="button" onclick="startFirebaseExam(document.getElementById('firebaseTestId').value)">Firebase Test खोलें</button>
+  <p style="font-size:13px;color:#64748b">यहाँ वही Test ID डालें जो Admin ने दी है। टेस्ट खोलने के लिए Admin द्वारा access देना जरूरी है।</p>
   <button id="logoutBtn" type="button">Logout</button>
   <button onclick="document.getElementById('testList').style.display='block'">Available Tests</button>
 
