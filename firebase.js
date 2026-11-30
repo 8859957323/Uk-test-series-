@@ -677,6 +677,61 @@ document.getElementById("publishJuniorMocksBtn")?.addEventListener("click", asyn
     if (status) status.textContent = "प्रकाशित नहीं हो सके: " + (error.message || "Firebase अनुमति/Rules जाँचें।");
   }
 });
+document.getElementById("publishScalerMocksBtn")?.addEventListener("click", async () => {
+  const status = document.getElementById("scalerMocksPublishStatus");
+  const user = auth.currentUser;
+  if (!user) {
+    if (status) status.textContent = "पहले Admin Login करें।";
+    return;
+  }
+  try {
+    const adminCheck = await get(ref(db, "admins/" + user.uid));
+    if (adminCheck.val() !== true) throw new Error("केवल Admin यह काम कर सकता है।");
+    const source = window.UKTS_SCALER_QUESTIONS;
+    if (!Array.isArray(source) || source.length !== 100) {
+      throw new Error("100 प्रश्नों वाला Scaler प्रश्न-बैंक लोड नहीं हुआ।");
+    }
+    const valid = source.every(q =>
+      q && typeof q.q === "string" && q.q.trim() &&
+      Array.isArray(q.options) && q.options.length === 4 &&
+      Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4 &&
+      typeof q.explanation === "string" && q.explanation.trim()
+    );
+    if (!valid) throw new Error("Scaler प्रश्न-बैंक की जाँच सफल नहीं हुई।");
+    if (!window.confirm("UKSSSC Scaler के टेस्ट 03 से 20 तक Firebase में प्रकाशित करें? पहले से मौजूद टेस्ट नहीं बदले जाएँगे।")) return;
+    if (status) status.textContent = "Scaler टेस्ट प्रकाशित हो रहे हैं...";
+    let created = 0, skipped = 0;
+    for (let n = 3; n <= 20; n++) {
+      const examId = "uksssc_scaler_test_" + n;
+      const examRef = ref(db, "exams/" + examId);
+      const existing = await get(examRef);
+      if (existing.exists()) { skipped++; continue; }
+      const questions = source.map(q => ({
+        q: q.q, options: q.options.slice(), answer: q.answer,
+        explanation: q.explanation, section: q.section
+      }));
+      let seed = 20261201 + n * 991;
+      for (let i = questions.length - 1; i > 0; i--) {
+        seed = (seed * 9301 + 49297) % 233280;
+        const j = seed % (i + 1);
+        [questions[i], questions[j]] = [questions[j], questions[i]];
+      }
+      await set(examRef, {
+        examName: "UKSSSC Scaler — पूर्ण मॉक टेस्ट " + String(n).padStart(2, "0"),
+        durationMinutes: 120, totalQuestions: 100, totalMarks: 100,
+        syllabusPattern: {generalScience:50, mathematics:50},
+        questions, publishedAt: Date.now(),
+        questionPoolNote: "100 प्रश्नों के साझा Scaler अभ्यास-बैंक का अलग क्रम; 18 अलग प्रश्न-बैंक नहीं।"
+      });
+      created++;
+      if (status) status.textContent = "प्रगति: " + created + " प्रकाशित, " + skipped + " पहले से मौजूद छोड़े गए...";
+    }
+    if (status) status.textContent = "काम पूरा: " + created + " नए Scaler टेस्ट प्रकाशित, " + skipped + " पहले से मौजूद टेस्ट नहीं बदले। प्रत्येक टेस्ट में 100 प्रश्न और 120 मिनट हैं।";
+  } catch (error) {
+    if (status) status.textContent = "प्रकाशित नहीं हो सके: " + (error.message || "Firebase अनुमति/Rules जाँचें।");
+  }
+});
+
 document.getElementById("saveExamBtn")?.addEventListener("click", async () => {
   const user = auth.currentUser;
   const status = document.getElementById("adminStatus");
