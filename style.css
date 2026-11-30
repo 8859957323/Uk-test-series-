@@ -253,3 +253,21 @@ button,.btn,.quick-start-card{touch-action:manipulation}
 .achievement-note{margin:13px 0 0;color:#64748b;font-size:11px;line-height:1.6}
 @media(max-width:700px){.achievements-panel{padding:15px}.achievements-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:430px){.achievements-heading{align-items:flex-start;flex-direction:column}.achievements-grid{grid-template-columns:1fr}.achievement-card{padding:12px}}
+
+
+/* Study streak and weekly activity */
+.study-activity-panel{margin:18px 0;padding:20px}
+.study-activity-heading h3{margin:0 0 5px}
+.study-activity-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0 20px}
+.study-activity-stats article{padding:15px;border:1px solid #e2eaf1;border-radius:13px;background:linear-gradient(145deg,#fff,#f7fafc)}
+.study-activity-stats small{display:block;color:#64748b;font-size:11px}
+.study-activity-stats strong{display:block;margin-top:7px;color:#176b50;font-size:25px}
+.study-activity-panel h4{margin:0 0 10px;font-size:13px;color:#334155}
+.study-week-activity{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;padding:14px 10px 8px;border:1px solid #e5edf3;border-radius:13px;background:#fbfdff;min-height:105px}
+.study-day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-width:0}
+.study-day-bar{display:block;width:min(24px,70%);min-height:8px;border-radius:7px 7px 3px 3px;background:#e2e8f0}
+.study-day.is-active .study-day-bar{background:linear-gradient(180deg,#48b58a,#176b50)}
+.study-day b{font-size:10px;color:#475569}
+.study-day small{font-size:10px;color:#64748b}
+.study-day.is-active small{color:#176b50;font-weight:800}
+@media(max-width:430px){.study-activity-panel{padding:15px}.study-activity-stats strong{font-size:21px}.study-week-activity{gap:4px;padding-left:5px;padding-right:5px}}
