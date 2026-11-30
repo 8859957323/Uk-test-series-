@@ -122,6 +122,11 @@
     ["उत्तराखंड का कौन-सा जिला चारधाम यात्रा के दो प्रमुख धाम बद्रीनाथ और हेमकुंड क्षेत्र से जुड़ा है?",["चमोली","नैनीताल","चंपावत","ऊधम सिंह नगर"],0,"बद्रीनाथ और हेमकुंड साहिब दोनों चमोली जिले में हैं।"],
     ["‘रम्माण’ लोकनाट्य परंपरा उत्तराखंड के किस क्षेत्र से जुड़ी है?",["सलूर-डुंगरा, चमोली","हरिद्वार शहर","टनकपुर","रुद्रपुर"],0,"रम्माण चमोली के सलूर-डुंगरा क्षेत्र की विशिष्ट धार्मिक-लोकनाट्य परंपरा है।"]
   ];
-  const bank = rows.map(([q, options, answer, explanation]) => ({q, options, answer, explanation}));
+  // परीक्षा-विभाजन: हिंदी 20 + सामान्य अध्ययन/तर्कशक्ति 40 + उत्तराखंड GK 40 = 100।
+  const selectedRows = rows.slice(0, 20).concat(rows.slice(20, 60), rows.slice(66, 106));
+  const bank = selectedRows.map(([q, options, answer, explanation]) => ({q, options, answer, explanation}));
+  if (bank.length !== 100 || bank.some(x => !x.q || x.options.length !== 4 || !Number.isInteger(x.answer) || x.answer < 0 || x.answer > 3)) {
+    throw new Error("UKSSSC कनिष्ठ सहायक प्रश्न बैंक की जाँच विफल हुई।");
+  }
   window.UKTS_JUNIOR_ASSISTANT_QUESTIONS = bank;
 })();
