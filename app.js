@@ -414,13 +414,18 @@ window.startFirebaseExam = async function(examId) {
     if (!data || !Array.isArray(data.questions) || data.questions.length === 0) {
       throw new Error("यह टेस्ट नहीं मिला या इसमें प्रश्न नहीं हैं।");
     }
+    const isJuniorAssistantPaid = /^uksssc_junior_asst_test_(?:[3-9]|1[0-9]|20)$/.test(examId);
+    if (isJuniorAssistantPaid && data.questions.length !== 100) {
+      throw new Error("कनिष्ठ सहायक के प्रत्येक मॉक टेस्ट में नए पैटर्न के अनुसार ठीक 100 प्रश्न होने चाहिए।");
+    }
     const valid = data.questions.every(q =>
-      q && typeof (q.q|| q.question) === "string" &&
-      Array.isArray(q.options) && q.options.length >= 2 &&
+      q && typeof (q.q || q.question) === "string" &&
+      Array.isArray(q.options) &&
+      (isJuniorAssistantPaid ? q.options.length === 4 : q.options.length >= 2) &&
       Number.isInteger(Number(q.answer)) &&
       Number(q.answer) >= 0 && Number(q.answer) < q.options.length
     );
-    if (!valid) throw new Error("टेस्ट के प्रश्नों का प्रारूप सही नहीं है।");
+    if (!valid) throw new Error("टेस्ट के प्रश्नों का प्रारूप सही नहीं है। कनिष्ठ सहायक में चार विकल्प और सही उत्तर क्रमांक आवश्यक हैं।");
     current = data.questions.map(q => ({
       q: q.q || q.question,
       options: q.options.map(String),
@@ -430,7 +435,7 @@ window.startFirebaseExam = async function(examId) {
     activeExamName = "Firebase Test - " + examId;
     answers = new Array(current.length).fill(null);
     currentQuestion = 0;
-    timeLeft = Math.max(1, Number(data.durationMinutes) || 60) * 60;
+    timeLeft = isJuniorAssistantPaid ? 120 * 60 : Math.max(1, Number(data.durationMinutes) || 60) * 60;
     testFinished = false;
     const modal = document.getElementById("modal");
     if (!modal || !document.getElementById("testArea")) throw new Error("Test area नहीं मिला।");
