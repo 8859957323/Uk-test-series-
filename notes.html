@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .notes-wrap{max-width:980px;margin:28px auto;padding:0 16px}.notes-hero,.notes-card{background:#fff;border:1px solid #dbe3ee;border-radius:16px;padding:22px;margin:16px 0}.notes-hero{background:linear-gradient(135deg,#eff6ff,#f8fafc)}.notes-card h2{margin-top:0;color:#12315a}.notes-card h3{margin:18px 0 6px}.notes-card li{margin:7px 0;line-height:1.65}.notes-meta{color:#526174;font-size:.94rem}.notes-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.notes-actions button,.notes-actions a{border:0;border-radius:10px;padding:12px 16px;text-decoration:none;cursor:pointer;font-weight:700;background:#12315a;color:white}.notes-actions a.secondary{background:#e8eef7;color:#12315a}.note-warning{background:#fff7ed;border-left:4px solid #f59e0b;padding:12px;border-radius:8px}.subject-tag{display:inline-block;padding:5px 10px;border-radius:20px;background:#e8eef7;color:#12315a;font-size:.85rem;font-weight:700}
-@media print{header,footer,.notes-actions,.no-print{display:none!important}.notes-wrap{max-width:none;margin:0;padding:0}.notes-hero,.notes-card{break-inside:avoid;border:0;box-shadow:none;margin:0 0 12px;padding:12px}.notes-card{break-inside:auto}body{background:white;color:#111;font-size:11pt}h1,h2,h3{break-after:avoid}a{color:#111;text-decoration:none}}
+@media print{header,footer,.notes-actions,.no-print{display:none!important}body.print-hindi #general-notes,body.print-hindi #uk-notes,body.print-gs #hindi-notes,body.print-gs #uk-notes,body.print-uk #hindi-notes,body.print-uk #general-notes{display:none!important}.notes-wrap{max-width:none;margin:0;padding:0}.notes-hero,.notes-card{break-inside:avoid;border:0;box-shadow:none;margin:0 0 12px;padding:12px}.notes-card{break-inside:auto}body{background:white;color:#111;font-size:11pt}h1,h2,h3{break-after:avoid}a{color:#111;text-decoration:none}}
 </style>
 </head>
 <body>
@@ -27,7 +27,8 @@
 <ul><li>सामान्य हिंदी – 20 अंक</li><li>सामान्य ज्ञान एवं सामान्य अध्ययन – 40 अंक</li><li>उत्तराखंड सामान्य ज्ञान – 40 अंक</li><li>कुल – 100 प्रश्न, 100 अंक, समय – 2 घंटे</li><li>गलत उत्तर पर एक-चौथाई अंक की कटौती; अनुत्तरित प्रश्न पर कटौती नहीं।</li></ul>
 <p>टंकण परीक्षा और पद-विशिष्ट मानकों के लिए नवीनतम आधिकारिक विज्ञापन देखें।</p>
 </section>
-<section class="notes-card">
+<section class="notes-card" id="hindi-notes">
+<div class="notes-actions no-print"><button type="button" onclick="printSubject(&quot;hindi&quot;)">हिन्दी PDF सेव करें</button></div>
 <h2>भाग 1 – सामान्य हिंदी (20 अंक)</h2>
 <h3>भाषा, लिपि और व्याकरण</h3>
 <ul><li><b>भाषा:</b> विचारों के आदान-प्रदान का माध्यम। हिंदी की प्रमुख बोलियों में उत्तराखंड की कुमाऊँनी और गढ़वाली का अध्ययन करें।</li><li><b>देवनागरी:</b> हिंदी की मानक लिपि; स्वर, व्यंजन, मात्रा, अनुस्वार, अनुनासिक और विसर्ग का अभ्यास करें।</li><li><b>संज्ञा:</b> व्यक्ति, वस्तु, स्थान, भाव या समूह के नाम का बोध कराने वाला शब्द।</li><li><b>सर्वनाम:</b> संज्ञा के स्थान पर प्रयुक्त शब्द।</li><li><b>विशेषण:</b> संज्ञा/सर्वनाम की विशेषता बताने वाला शब्द।</li><li><b>क्रिया:</b> कार्य या अवस्था का बोध कराने वाला शब्द।</li><li><b>लिंग-वचन-कारक:</b> शब्द के रूप और वाक्य में उसके संबंध को समझें।</li></ul>
@@ -36,7 +37,8 @@
 <h3>वाक्य, शुद्धि और कार्यालयी हिंदी</h3>
 <ul><li>वाक्य-शुद्धि में कर्ता-क्रिया का मेल, लिंग, वचन, कारक और उचित शब्द-क्रम देखें।</li><li>मुहावरा वाक्यांश के रूप में विशेष अर्थ देता है; लोकोक्ति अनुभव-आधारित पूर्ण कथन होती है।</li><li>विराम चिह्न: पूर्ण विराम, अल्पविराम, प्रश्नवाचक, विस्मयादिबोधक, उद्धरण चिह्न।</li><li>कार्यालयी लेखन: टिप्पणी, प्रारूपण, विज्ञप्ति, सरकारी और अर्धसरकारी पत्र की भाषा स्पष्ट, संक्षिप्त और औपचारिक रखें।</li><li>हिंदी कंप्यूटर अनुप्रयोग में यूनिकोड, हिंदी टाइपिंग और सामान्य दस्तावेज़ संपादन की जानकारी रखें।</li></ul>
 </section>
-<section class="notes-card">
+<section class="notes-card" id="general-notes">
+<div class="notes-actions no-print"><button type="button" onclick="printSubject(&quot;gs&quot;)">सामान्य अध्ययन PDF सेव करें</button></div>
 <h2>भाग 2 – सामान्य ज्ञान एवं सामान्य अध्ययन (40 अंक)</h2>
 <h3>तर्कशक्ति और सामान्य बुद्धि</h3>
 <ul><li><b>श्रृंखला:</b> अक्षर/संख्या के बीच अंतर या क्रम का नियम पहचानें।</li><li><b>सादृश्य:</b> पहले जोड़े का संबंध समझकर वैसा ही संबंध दूसरे जोड़े में खोजें।</li><li><b>कोडिंग-डिकोडिंग:</b> अक्षर, संख्या या स्थान बदलने का नियम पहचानें।</li><li><b>रक्त संबंध:</b> परिवार के संबंधों को क्रमवार लिखकर हल करें।</li><li><b>दिशा-दूरी:</b> उत्तर, दक्षिण, पूर्व, पश्चिम और मोड़ के आधार पर स्थिति बनाएं।</li><li><b>वेन आरेख:</b> वर्गों के बीच समानता और उपसमूह दर्शाता है।</li><li>कैलेंडर, वर्गीकरण, आकृति गणना, दर्पण/जल प्रतिबिंब, घन और पासा का नियमित अभ्यास करें।</li></ul>
@@ -53,7 +55,8 @@
 <h3>समसामयिक घटनाएँ</h3>
 <ul><li>राष्ट्रीय/अंतरराष्ट्रीय संगठन, महत्वपूर्ण सम्मेलन, पुरस्कार, खेल, विज्ञान-तकनीक और सरकारी योजनाओं का अध्ययन करें।</li><li>समसामयिकी समय के साथ बदलती है; परीक्षा से पहले के नवीनतम महीनों की जानकारी विश्वसनीय और आधिकारिक स्रोतों से अपडेट करें।</li></ul>
 </section>
-<section class="notes-card">
+<section class="notes-card" id="uk-notes">
+<div class="notes-actions no-print"><button type="button" onclick="printSubject(&quot;uk&quot;)">उत्तराखण्ड GK PDF सेव करें</button></div>
 <h2>भाग 3 – उत्तराखंड सामान्य ज्ञान (40 अंक)</h2>
 <h3>भूगोल और पर्यावरण</h3>
 <ul><li>उत्तराखंड की स्थिति, सीमाएँ, मंडल, जिले और प्रमुख भौगोलिक क्षेत्र।</li><li>हिमालयी पर्वत श्रेणियाँ, प्रमुख चोटियाँ, हिमनद, नदियाँ, झीलें और जलविद्युत परियोजनाओं की सामान्य जानकारी।</li><li>वन, राष्ट्रीय उद्यान, वन्यजीव अभयारण्य, जैव-विविधता और प्रमुख संरक्षित क्षेत्र।</li><li>भूस्खलन, बाढ़, भूकंप, वनाग्नि और हिमस्खलन जैसे प्राकृतिक जोखिमों तथा आपदा-प्रबंधन की मूल बातें।</li></ul>
@@ -71,5 +74,6 @@
 </section>
 </main>
 <footer>© UK Test Series</footer>
+<script>function printSubject(subject){document.body.classList.remove("print-hindi","print-gs","print-uk");document.body.classList.add("print-"+subject);window.print();setTimeout(function(){document.body.classList.remove("print-"+subject);},500);}</script>
 </body>
 </html>
