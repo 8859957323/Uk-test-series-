@@ -306,6 +306,7 @@ window.nextQuestion = function() { if (currentQuestion < current.length - 1) { c
 window.previousQuestion = function() { if (currentQuestion > 0) { currentQuestion--; renderQuestion(); } };
 
 window.startTest = function(id, testNo) {
+  currentFirebaseExamId = "";
   const test = tests.find(t => t.id === id) || {};
   const topics = testTopics[id] || testTopics.all;
   const topic = topics[(Number(testNo) || 1) - 1] || 'मिश्रित अभ्यास';
