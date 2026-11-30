@@ -614,7 +614,7 @@ window.submitTest = function(autoSubmit = false) {
     }).join("")}
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
       <button class="btn light" onclick="window.UKTS_TOOLS.saveWrongQuestions()">गलत प्रश्न सेव करें</button>
-      <button class="btn" onclick="window.UKTS_TOOLS.printCertificate(${score},${current.length},${percent},${JSON.stringify(activeExamName)})">प्रैक्टिस प्रमाणपत्र प्रिंट करें</button>
+      <button class="btn" onclick="window.UKTS_TOOLS.printCertificate(${score},${current.length},${percent})">प्रैक्टिस प्रमाणपत्र प्रिंट करें</button>
       <button class="btn light" onclick="closeTest()">बंद करें</button>
     </div>
   `;
@@ -660,7 +660,8 @@ window.UKTS_TOOLS = {
     this._write("wrong", rows);
     alert(added ? added + " गलत प्रश्न सेव हुए।" : "कोई नया गलत प्रश्न नहीं मिला।");
   },
-  async printCertificate(score, total, percent, examName) {
+  async printCertificate(score, total, percent) {
+    const examName = activeExamName;
     const win = window.open("", "_blank");
     if (!win) { alert("प्रमाणपत्र खोलने के लिए Popup की अनुमति दें।"); return; }
     let name = "विद्यार्थी";
