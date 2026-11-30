@@ -263,7 +263,7 @@ function render() {
     const buttons = topics.map((topic, index) => {
       const testNo = index + 1;
       const free = testNo <= 2;
-      return '<button class="btn light" style="margin:4px;white-space:normal" onclick="startTest(\\'' + t.id + '\\',' + testNo + ')">टेस्ट ' + testNo + ': ' + topic + ' (100 प्रश्न) — ' + (free ? 'मुफ्त' : 'पेड 🔒') + '</button>';
+      return '<button class="btn light" style="margin:4px;white-space:normal" onclick="startTest(&quot;' + t.id + '&quot;,' + testNo + ')">टेस्ट ' + testNo + ': ' + topic + ' (100 प्रश्न) — ' + (free ? 'मुफ्त' : 'पेड 🔒') + '</button>';
     }).join('');
     return '<article class="test"><h3>' + t.name + '</h3><p>परीक्षा: ' + t.exam + '</p><p>पहले 2 टेस्ट मुफ्त • बाकी 18 टेस्ट पेड</p><p>स्तर: ' + t.level + '</p><p>कीमत: ₹' + t.price + '</p><button class="btn" onclick="document.getElementById(\'topic-' + t.id + '\').style.display=document.getElementById(\'topic-' + t.id + '\').style.display===\'block\'?\'none\':\'block\'">20 टेस्ट देखें</button><div id="topic-' + t.id + '" style="display:none;margin-top:12px">' + buttons + '</div><button class="btn light" onclick="buyTest(\'' + t.id + '\')">टेस्ट खरीदें</button></article>';
   }).join('');
