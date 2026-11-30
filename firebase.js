@@ -22,7 +22,8 @@ import {
   getDatabase,
   ref,
   get,
-  set
+  set,
+  push
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const app = initializeApp(firebaseConfig);
@@ -47,11 +48,30 @@ async function getExamData(examId) {
   return snapshot.exists() ? snapshot.val() : null;
 }
 
+
+// Save a student's completed Firebase test result under their own UID.
+async function saveStudentResult(result) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("रिजल्ट सेव करने के लिए Login जरूरी है।");
+  const resultRef = push(ref(db, "results/" + user.uid));
+  await set(resultRef, {
+    examId: String(result.examId || ""),
+    examName: String(result.examName || ""),
+    score: Number(result.score || 0),
+    total: Number(result.total || 0),
+    attempted: Number(result.attempted || 0),
+    percent: Number(result.percent || 0),
+    completedAt: Date.now()
+  });
+  return resultRef.key;
+}
+
 window.UKTS_FIREBASE = {
   auth,
   db,
   getDemoQuestions,
-  getExamData
+  getExamData,
+  saveStudentResult
 };
 
 async function showUser(user) {
@@ -70,6 +90,48 @@ async function showUser(user) {
 }
 
 onAuthStateChanged(auth, showUser);
+
+
+// Admin: सभी विद्यार्थियों के सेव किए गए टेस्ट रिजल्ट देखें।
+async function loadAdminResults() {
+  const user = auth.currentUser;
+  const list = document.getElementById("adminResultsList");
+  const status = document.getElementById("adminResultsStatus");
+  if (!user || !list) return;
+  list.replaceChildren();
+  if (status) status.innerText = "रिजल्ट लोड हो रहे हैं...";
+  try {
+    const adminCheck = await get(ref(db, "admins/" + user.uid));
+    if (adminCheck.val() !== true) throw new Error("Admin अनुमति नहीं है।");
+    const snapshot = await get(ref(db, "results"));
+    if (!snapshot.exists()) {
+      if (status) status.innerText = "अभी कोई टेस्ट रिजल्ट सेव नहीं है।";
+      return;
+    }
+    let count = 0;
+    for (const [studentUid, records] of Object.entries(snapshot.val())) {
+      for (const [resultId, result] of Object.entries(records || {})) {
+        const row = document.createElement("div");
+        row.style.cssText = "padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px;background:white";
+        const title = document.createElement("b");
+        title.textContent = (result.examName || result.examId || "टेस्ट") + " — " + (result.score ?? 0) + "/" + (result.total ?? 0);
+        row.appendChild(title);
+        const detail = document.createElement("p");
+        const date = result.completedAt ? new Date(result.completedAt).toLocaleString("hi-IN") : "समय उपलब्ध नहीं";
+        detail.textContent = "UID: " + studentUid + " | स्कोर: " + (result.percent ?? 0) + "% | प्रयास: " + (result.attempted ?? 0) + " | " + date;
+        detail.style.cssText = "font-size:13px;overflow-wrap:anywhere";
+        row.appendChild(detail);
+        list.appendChild(row);
+        count++;
+      }
+    }
+    if (status) status.innerText = "कुल सेव रिजल्ट: " + count;
+  } catch (e) {
+    if (status) status.innerText = "रिजल्ट नहीं खुले: " + e.message + " (Firebase Rules जाँचें)";
+  }
+}
+document.getElementById("refreshResultsBtn")?.addEventListener("click", loadAdminResults);
+
 
 // Admin-only tools. Firebase Rules must enforce admin permissions on the server.
 document.getElementById("saveExamBtn")?.addEventListener("click", async () => {
