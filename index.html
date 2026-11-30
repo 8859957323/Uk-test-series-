@@ -32,10 +32,11 @@
 <meta name="google-site-verification" content="WQZLhB_Txagcqfl2fJfeyl8c9XESPlwjs1WmoBXGS6o" />
 </head>
 <body>
+<a class="skip-link" href="#main-content">मुख्य सामग्री पर जाएँ</a>
 <header class="top">
   <div class="brand"><span class="logo">UK</span><div><b>UK TEST SERIES</b><small>Prepare • Practice • Succeed</small></div></div>
   <button class="menu" type="button" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="mainNav" onclick="const nav=document.getElementById('mainNav');const opened=nav.classList.toggle('show');this.setAttribute('aria-expanded',String(opened));this.setAttribute('aria-label',opened?'मेन्यू बंद करें':'मेन्यू खोलें')">☰</button>
-  <nav id="mainNav"><a href="#tests">Test Series</a><a href="syllabus.html">Syllabus</a><a href="learning-hub.html">Student Tools</a><a href="#plans">Plans</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="help.html">Help Centre</a><a href="#contact">Contact</a></nav>
+  <nav id="mainNav" aria-label="मुख्य नेविगेशन"><a href="#tests">Test Series</a><a href="syllabus.html">Syllabus</a><a href="learning-hub.html">Student Tools</a><a href="#plans">Plans</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="help.html">Help Centre</a><a href="#contact">Contact</a></nav>
 </header>
 <section class="hero">
   <div><span class="tag">ALL COMPETITIVE EXAMS</span><h1>आपकी सरकारी नौकरी की तैयारी, अब एक ही जगह!</h1>
@@ -43,7 +44,7 @@
   <a class="btn" href="#tests">टेस्ट देखें</a></div>
   <div class="hero-card"><div class="big">UK</div><b>Practice. Improve. Succeed.</b><p>अपनी तैयारी को दें नई दिशा।</p></div>
 </section>
-<main>
+<main id="main-content" tabindex="-1">
 <section class="quick-start" aria-labelledby="quick-start-title">
   <div class="quick-start-heading"><span class="tag">GET STARTED</span><h2 id="quick-start-title">अपनी तैयारी यहाँ से शुरू करें</h2><p>अपनी जरूरत के अनुसार सही सेक्शन चुनें और अभ्यास शुरू करें।</p></div>
   <div class="quick-start-grid">
@@ -66,7 +67,7 @@
   <p>नियमित मॉक टेस्ट से आप प्रश्नों के अभ्यास, समय प्रबंधन और अपनी तैयारी का मूल्यांकन कर सकते हैं। टेस्ट शुरू करने के लिए <a href="#tests">उपलब्ध टेस्ट सीरीज देखें</a> और अपनी आवश्यकता के अनुसार अभ्यास करें।</p>
 </section>
 <section id="tests"><div class="section-head"><div><span class="tag">PRACTICE ZONE</span><h2>Popular Test Series</h2></div><span class="muted">Demo catalogue</span></div>
-<label for="examSearch" class="muted">विषय या परीक्षा खोजें</label><input id="examSearch" type="search" placeholder="जैसे हिंदी, गणित, रीजनिंग, उत्तराखंड GK, SSC..." style="display:block;width:100%;max-width:560px;padding:13px;margin:12px 0;border:1px solid #cbd5e1;border-radius:10px"><div class="cards" id="testCards"></div></section>
+<label for="examSearch" class="muted">विषय या परीक्षा खोजें</label><input id="examSearch" type="search" aria-label="विषय या परीक्षा खोजें" placeholder="जैसे हिंदी, गणित, रीजनिंग, उत्तराखंड GK, SSC..." style="display:block;width:100%;max-width:560px;padding:13px;margin:12px 0;border:1px solid #cbd5e1;border-radius:10px"><div class="cards" id="testCards"></div></section>
 <section id="plans" class="plans"><span class="tag">SIMPLE PRICING</span><h2>अपनी तैयारी का प्लान चुनें</h2>
 <div class="cards">
  <article class="plan"><h3>Free Practice</h3><div class="price">₹0</div><p>शुरुआती अभ्यास के लिए</p><ul><li>Free sample tests</li><li>Instant demo result</li></ul><button class="btn light" onclick="startTest('free')">Free Test दें</button></article>
@@ -176,9 +177,12 @@
 
 <div id="loginBox" style="padding:20px;text-align:center;background:white;margin:20px;border-radius:12px">
   <h2>Student Login / Register</h2>
-  <input id="loginName" type="text" placeholder="विद्यार्थी का पूरा नाम (अनिवार्य)" required style="padding:12px;width:90%;margin:8px">
-  <input id="loginEmail" type="email" placeholder="Email डालें" style="padding:12px;width:90%;margin:8px">
-  <input id="loginPassword" type="password" placeholder="Password डालें" style="padding:12px;width:90%;margin:8px">
+  <label class="auth-label" for="loginName">पूरा नाम (Registration के लिए)</label>
+  <input id="loginName" type="text" autocomplete="name" aria-label="पूरा नाम" placeholder="विद्यार्थी का पूरा नाम (अनिवार्य)" required style="padding:12px;width:90%;margin:8px">
+  <label class="auth-label" for="loginEmail">Email</label>
+  <input id="loginEmail" type="email" autocomplete="email" aria-label="Email" placeholder="Email डालें" style="padding:12px;width:90%;margin:8px">
+  <label class="auth-label" for="loginPassword">Password</label>
+  <input id="loginPassword" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password डालें" style="padding:12px;width:90%;margin:8px">
   <button id="loginBtn">Login</button>
   <button id="signupBtn">Register</button>
   <p id="authMessage"></p>
