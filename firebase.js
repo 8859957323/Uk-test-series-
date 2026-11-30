@@ -92,6 +92,46 @@ async function saveStudentResult(result) {
   return resultRef.key;
 }
 
+async function getMyResults() {
+  const user = auth.currentUser;
+  if (!user) throw new Error("पहले Login करें।");
+  const snapshot = await get(ref(db, "results/" + user.uid));
+  if (!snapshot.exists()) return [];
+  return Object.entries(snapshot.val() || {}).map(([id, value]) => ({ id, ...value }))
+    .filter(item => item && typeof item === "object")
+    .sort((a,b) => Number(b.completedAt || 0) - Number(a.completedAt || 0));
+}
+
+async function getMyProfile() {
+  const user = auth.currentUser;
+  if (!user) throw new Error("पहले Login करें।");
+  const snapshot = await get(ref(db, "users/" + user.uid));
+  return snapshot.exists() ? (snapshot.val() || {}) : { name: user.displayName || "", email: user.email || "" };
+}
+
+async function getPublicContent(path) {
+  const allowed = ["currentAffairs", "notices", "publicLeaderboard"];
+  if (!allowed.includes(path)) throw new Error("यह सार्वजनिक सामग्री पथ मान्य नहीं है।");
+  const snapshot = await get(ref(db, path));
+  return snapshot.exists() ? snapshot.val() : null;
+}
+
+async function saveAdminContent(path, value) {
+  const allowed = ["currentAffairs", "notices", "publicLeaderboard"];
+  const user = auth.currentUser;
+  if (!user) throw new Error("पहले Admin Login करें।");
+  if (!allowed.includes(path)) throw new Error("यह सामग्री पथ मान्य नहीं है।");
+  const adminSnapshot = await get(ref(db, "admins/" + user.uid));
+  if (adminSnapshot.val() !== true) throw new Error("केवल Admin सामग्री प्रकाशित कर सकता है।");
+  if (!Array.isArray(value)) throw new Error("सामग्री JSON में सूची (array) होनी चाहिए।");
+  await set(ref(db, path), value);
+  return true;
+}
+
+function watchAuth(callback) {
+  return onAuthStateChanged(auth, callback);
+}
+
 window.UKTS_FIREBASE = {
   auth,
   db,
@@ -99,7 +139,12 @@ window.UKTS_FIREBASE = {
   getExamData,
   hasTestAccess,
   saveExamData,
-  saveStudentResult
+  saveStudentResult,
+  getMyResults,
+  getMyProfile,
+  getPublicContent,
+  saveAdminContent,
+  watchAuth
 };
 
 async function loadMyResults() {
