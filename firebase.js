@@ -54,13 +54,65 @@ window.UKTS_FIREBASE = {
   getExamData
 };
 
-function showUser(user) {
+async function showUser(user) {
   if (dashboard) dashboard.style.display = user ? "block" : "none";
   if (loginBox) loginBox.style.display = user ? "none" : "block";
-  if (authMessage && user) authMessage.innerText = "Login सफल!";
+  const adminPanel = document.getElementById("adminPanel");
+  if (adminPanel) adminPanel.style.display = "none";
+  if (!user) return;
+  if (authMessage) authMessage.innerText = "Login सफल!";
+  try {
+    const adminSnapshot = await get(ref(db, "admins/" + user.uid));
+    if (adminPanel && adminSnapshot.val() === true) adminPanel.style.display = "block";
+  } catch (e) {
+    console.warn("Admin status जाँचा नहीं जा सका:", e);
+  }
 }
 
 onAuthStateChanged(auth, showUser);
+
+// Admin-only tools. Firebase Rules must enforce admin permissions on the server.
+document.getElementById("saveExamBtn")?.addEventListener("click", async () => {
+  const user = auth.currentUser;
+  const status = document.getElementById("adminStatus");
+  const examId = document.getElementById("adminExamId")?.value.trim();
+  const raw = document.getElementById("adminExamJson")?.value.trim();
+  if (!user || !examId || !/^[a-zA-Z0-9_-]+$/.test(examId) || !raw) {
+    if (status) status.innerText = "Login करें और सही Test ID तथा प्रश्न JSON भरें।";
+    return;
+  }
+  try {
+    const adminCheck = await get(ref(db, "admins/" + user.uid));
+    if (adminCheck.val() !== true) throw new Error("Admin अनुमति नहीं है।");
+    const data = JSON.parse(raw);
+    if (!Array.isArray(data.questions) || data.questions.length === 0) {
+      throw new Error("JSON में questions की non-empty सूची जरूरी है।");
+    }
+    await set(ref(db, "exams/" + examId), data);
+    if (status) status.innerText = "टेस्ट Firebase में सेव हो गया।";
+  } catch (e) {
+    if (status) status.innerText = "सेव नहीं हुआ: " + e.message;
+  }
+});
+
+document.getElementById("grantAccessBtn")?.addEventListener("click", async () => {
+  const user = auth.currentUser;
+  const status = document.getElementById("adminStatus");
+  const studentUid = document.getElementById("studentUid")?.value.trim();
+  const examId = document.getElementById("accessExamId")?.value.trim();
+  if (!user || !studentUid || !examId || !/^[a-zA-Z0-9_-]+$/.test(examId)) {
+    if (status) status.innerText = "Student UID और सही Test ID भरें।";
+    return;
+  }
+  try {
+    const adminCheck = await get(ref(db, "admins/" + user.uid));
+    if (adminCheck.val() !== true) throw new Error("Admin अनुमति नहीं है।");
+    await set(ref(db, "access/" + studentUid + "/" + examId), true);
+    if (status) status.innerText = "इस विद्यार्थी को टेस्ट की अनुमति मिल गई।";
+  } catch (e) {
+    if (status) status.innerText = "Access नहीं दिया गया: " + e.message;
+  }
+});
 
 document.getElementById("signupBtn")?.addEventListener("click", async () => {
   const email = document.getElementById("loginEmail")?.value.trim();
