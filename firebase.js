@@ -308,6 +308,52 @@ function printStudentPerformanceReport() {
   openStudentPrintPage("Student Performance Report", html);
 }
 
+function renderStudentStudyActivity(records) {
+  const streakValue = document.getElementById("studyStreakValue");
+  const activeValue = document.getElementById("studyActiveDays");
+  const weekList = document.getElementById("studyWeekActivity");
+  if (!weekList) return;
+  const dayKey = date => [date.getFullYear(), String(date.getMonth()+1).padStart(2,"0"), String(date.getDate()).padStart(2,"0")].join("-");
+  const counts = new Map();
+  (Array.isArray(records) ? records : []).forEach(record => {
+    const time = Number(record.completedAt);
+    if (!Number.isFinite(time) || time <= 0) return;
+    const key = dayKey(new Date(time));
+    counts.set(key, (counts.get(key) || 0) + 1);
+  });
+  const today = new Date();
+  const todayKey = dayKey(today);
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate()-1);
+  let cursor = counts.has(todayKey) ? new Date(today) : yesterday;
+  let streak = 0;
+  while (counts.has(dayKey(cursor))) {
+    streak++;
+    cursor.setDate(cursor.getDate()-1);
+  }
+  if (streakValue) streakValue.textContent = String(streak) + " दिन";
+  if (activeValue) activeValue.textContent = String(counts.size) + " दिन";
+  weekList.replaceChildren();
+  const names = ["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"];
+  for (let offset=6; offset>=0; offset--) {
+    const date = new Date(today);
+    date.setDate(today.getDate()-offset);
+    const count = counts.get(dayKey(date)) || 0;
+    const item = document.createElement("div");
+    item.className = "study-day" + (count ? " is-active" : "");
+    const bar = document.createElement("span");
+    bar.className = "study-day-bar";
+    bar.style.height = (count ? Math.min(46, 14 + count*8) : 8) + "px";
+    bar.setAttribute("aria-label", count + " टेस्ट");
+    const label = document.createElement("small");
+    label.textContent = names[date.getDay()];
+    const total = document.createElement("b");
+    total.textContent = count ? String(count) : "—";
+    item.append(bar, total, label);
+    weekList.appendChild(item);
+  }
+}
+
 function renderStudentAchievements(records) {
   const panel = document.getElementById("studentAchievementsList");
   const summary = document.getElementById("achievementSummary");
@@ -358,6 +404,7 @@ function renderPerformanceAnalytics(records) {
   const safe = Array.isArray(records) ? records : [];
   latestStudentResults = safe.slice();
   renderStudentAchievements(safe);
+  renderStudentStudyActivity(safe);
   const reportButton = document.getElementById("downloadPerformanceReportBtn");
   if (reportButton) reportButton.disabled = safe.length === 0;
   const percentages = safe.map(r => Number(r.percent)).filter(n => Number.isFinite(n) && n >= 0);
