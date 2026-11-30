@@ -176,6 +176,60 @@ window.UKTS_FIREBASE = {
   }
 };
 
+function renderPerformanceAnalytics(records) {
+  const ids = {
+    tests: document.getElementById("analyticsTests"),
+    average: document.getElementById("analyticsAverage"),
+    best: document.getElementById("analyticsBest"),
+    attempted: document.getElementById("analyticsAttempted"),
+    progress: document.getElementById("examProgressList")
+  };
+  if (!ids.progress) return;
+  const safe = Array.isArray(records) ? records : [];
+  const percentages = safe.map(r => Number(r.percent)).filter(n => Number.isFinite(n) && n >= 0);
+  const average = percentages.length ? percentages.reduce((a,b) => a+b, 0) / percentages.length : null;
+  const best = percentages.length ? Math.max(...percentages) : null;
+  const attempted = safe.reduce((sum, r) => sum + Math.max(0, Number(r.attempted) || 0), 0);
+  if (ids.tests) ids.tests.textContent = String(safe.length);
+  if (ids.average) ids.average.textContent = average === null ? "—" : average.toFixed(1) + "%";
+  if (ids.best) ids.best.textContent = best === null ? "—" : best.toFixed(1) + "%";
+  if (ids.attempted) ids.attempted.textContent = String(attempted);
+  ids.progress.replaceChildren();
+  if (!safe.length) {
+    const empty = document.createElement("p");
+    empty.className = "panel-note";
+    empty.textContent = "पहला टेस्ट पूरा होने के बाद परीक्षा-वार प्रगति यहाँ दिखाई देगी।";
+    ids.progress.appendChild(empty);
+    return;
+  }
+  const groups = new Map();
+  safe.forEach(r => {
+    const name = String(r.examName || r.examId || "अन्य टेस्ट");
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(r);
+  });
+  [...groups.entries()].sort((a,b) => a[0].localeCompare(b[0], "hi")).forEach(([name, items]) => {
+    const values = items.map(r => Number(r.percent)).filter(n => Number.isFinite(n) && n >= 0);
+    const avg = values.length ? values.reduce((a,b) => a+b, 0) / values.length : 0;
+    const row = document.createElement("article");
+    row.className = "exam-progress-row";
+    const top = document.createElement("div");
+    top.className = "exam-progress-top";
+    const label = document.createElement("b");
+    label.textContent = name;
+    const meta = document.createElement("span");
+    meta.textContent = items.length + " टेस्ट • औसत " + avg.toFixed(1) + "%";
+    const track = document.createElement("div");
+    track.className = "exam-progress-track";
+    const bar = document.createElement("span");
+    bar.style.width = Math.max(0, Math.min(100, avg)) + "%";
+    track.appendChild(bar);
+    top.append(label, meta);
+    row.append(top, track);
+    ids.progress.appendChild(row);
+  });
+}
+
 async function loadMyResults() {
   const user = auth.currentUser;
   const list = document.getElementById("myResultsList");
@@ -186,14 +240,17 @@ async function loadMyResults() {
   try {
     const snapshot = await get(ref(db, "results/" + user.uid));
     if (!snapshot.exists()) {
+      renderPerformanceAnalytics([]);
       if (status) status.textContent = "अभी कोई टेस्ट रिजल्ट सेव नहीं है।";
       return;
     }
     const records = Object.values(snapshot.val() || {}).filter(Boolean).sort((a,b) => Number(b.completedAt || 0) - Number(a.completedAt || 0));
     if (!records.length) {
+      renderPerformanceAnalytics([]);
       if (status) status.textContent = "अभी कोई टेस्ट रिजल्ट सेव नहीं है।";
       return;
     }
+    renderPerformanceAnalytics(records);
     records.forEach(result => {
       const card = document.createElement("article");
       card.className = "my-result-card";
@@ -209,6 +266,7 @@ async function loadMyResults() {
     });
     if (status) status.textContent = "कुल रिजल्ट: " + records.length;
   } catch (e) {
+    renderPerformanceAnalytics([]);
     if (status) status.textContent = "रिजल्ट नहीं खुल पाए: " + e.message + " (Firebase Rules जाँचें)";
   }
 }
