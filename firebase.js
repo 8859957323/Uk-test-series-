@@ -113,10 +113,11 @@ async function saveStudentResult(result) {
   if (!/^[a-zA-Z0-9_-]{1,100}$/.test(examId) || !examName.trim() || examName.length > 160) {
     throw new Error("परीक्षा की जानकारी सही नहीं है।");
   }
-  if (![score, total, attempted, wrong, unanswered].every(whole) ||
-      total < 1 || score > total || attempted > total ||
-      wrong > attempted || unanswered > total || attempted + unanswered !== total ||
-      !Number.isFinite(percent) || percent < 0 || percent > 100) {
+  if (![total, attempted, wrong, unanswered].every(whole) ||
+      !Number.isFinite(score) || score > total || score < -total * 0.25 ||
+      Math.abs(score * 4 - Math.round(score * 4)) > 0.000001 ||
+      total < 1 || attempted > total || wrong > attempted || unanswered > total || attempted + unanswered !== total ||
+      !Number.isFinite(percent) || percent < -25 || percent > 100) {
     throw new Error("रिजल्ट के अंक या प्रश्नों की संख्या सही नहीं है।");
   }
   const resultRef = push(ref(db, "results/" + user.uid));
