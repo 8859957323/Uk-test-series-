@@ -50,7 +50,7 @@ async function getExamData(examId) {
   if (directSnapshot.exists()) return directSnapshot.val();
 
   // नहीं मिलने पर नए nested पाथ पर खोजें।
-  const match = examId.match(/^(.+)_test_(\d+)$/);
+  const match = examId.match(/^(.+)_test_(\\d+)$/);
   if (!match) return null;
 
   const nestedPath =
@@ -60,19 +60,15 @@ async function getExamData(examId) {
   if (!nestedSnapshot.exists()) return null;
 
   const data = nestedSnapshot.val();
-
   if (!Array.isArray(data.questions)) return data;
 
   return {
     ...data,
     questions: data.questions.map(q => ({
       ...q,
-      q: q.q  q.question  ""
+      q: q.q || q.question || ""
     }))
   };
-}
-  const snapshot = await get(ref(db, "exams/" + examId));
-  return snapshot.exists() ? snapshot.val() : null;
 }
 
 // Check access for a paid catalogue test.
