@@ -216,6 +216,7 @@ const questions = [
 
 let current = [];
 let answers = [];
+let markedQuestions = [];
 let currentQuestion = 0;
 let timeLeft = 60 * 60;
 let timerId = null;
@@ -308,12 +309,20 @@ function renderQuestion() {
   if (!area || testFinished) return;
   const q = current[currentQuestion];
   const chosen = answers[currentQuestion];
+  const marked = !!markedQuestions[currentQuestion];
+  const answeredCount = answers.filter(value => value !== null && value !== undefined).length;
+  const markedCount = markedQuestions.filter(Boolean).length;
+  const palette = current.map((item, index) => {
+    const state = answers[index] !== null && answers[index] !== undefined ? "answered" : "unanswered";
+    return `<button type="button" class="question-palette-btn ${state} ${markedQuestions[index] ? "marked" : ""} ${index === currentQuestion ? "current" : ""}" onclick="goToQuestion(${index})" aria-label="प्रश्न ${index+1}">${index+1}</button>`;
+  }).join("");
   area.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <strong>UK Test Series - ${activeExamName} Demo Test</strong>
       <strong id="testTimer">60:00</strong>
     </div>
     <p>प्रश्न ${currentQuestion + 1} / ${current.length}</p>
+    <div class="test-answer-summary"><span>उत्तर दिए: <b>${answeredCount}</b></span><span>बाकी: <b>${current.length-answeredCount}</b></span><span>Review: <b>${markedCount}</b></span></div>
     <div style="height:7px;background:#e8edf3;border-radius:9px;overflow:hidden"><div style="height:7px;width:${((currentQuestion+1)/current.length)*100}%;background:#18a477"></div></div>
     <div class="question" style="margin-top:18px">
       <h3>Q${currentQuestion + 1}. ${q.q}</h3>
@@ -324,17 +333,21 @@ function renderQuestion() {
         </label>
       `).join("")}
     </div>
+    <button type="button" class="mark-review-btn ${marked ? "is-marked" : ""}" onclick="toggleQuestionMark()">${marked ? "★ Review से हटाएँ" : "☆ बाद में Review करें"}</button>
+    <details class="question-palette"><summary>सभी प्रश्न देखें (${answeredCount} उत्तर दिए · ${markedCount} Review)</summary><div class="question-palette-grid">${palette}</div><div class="question-palette-legend"><span>हरा: उत्तर दिया</span><span>पीला: Review</span><span>सफेद: बाकी</span></div></details>
     <div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:18px">
       <button class="btn light" onclick="previousQuestion()" ${currentQuestion === 0 ? "disabled" : ""}>पिछला</button>
       ${currentQuestion < current.length - 1 ? '<button class="btn" onclick="nextQuestion()">अगला प्रश्न</button>' : ''}
       <button class="btn" style="background:#c62828" onclick="submitTest()">टेस्ट जमा करें</button>
     </div>
-    <p style="font-size:13px;color:#64748b">उत्तर चुने बिना भी अगले प्रश्न पर जा सकते हैं।</p>
+    <p style="font-size:13px;color:#64748b">उत्तर चुने बिना भी अगले प्रश्न पर जा सकते हैं। Review में चिह्नित प्रश्न बाद में खोल सकते हैं।</p>
   `;
   updateTimer();
 }
 
-window.saveAnswer = function(value) { answers[currentQuestion] = Number(value); };
+window.saveAnswer = function(value) { answers[currentQuestion] = Number(value); renderQuestion(); };
+window.toggleQuestionMark = function() { markedQuestions[currentQuestion] = !markedQuestions[currentQuestion]; renderQuestion(); };
+window.goToQuestion = function(index) { const n = Number(index); if (Number.isInteger(n) && n >= 0 && n < current.length) { currentQuestion = n; renderQuestion(); } };
 window.nextQuestion = function() { if (currentQuestion < current.length - 1) { currentQuestion++; renderQuestion(); } };
 window.previousQuestion = function() { if (currentQuestion > 0) { currentQuestion--; renderQuestion(); } };
 
@@ -382,6 +395,7 @@ window.startTest = async function(id, testNo) {
   }
   activeExamName = (test.exam || 'General') + ' - टेस्ट ' + (Number(testNo) || 1) + ': ' + topic;
   answers = new Array(current.length).fill(null);
+  markedQuestions = new Array(current.length).fill(false);
   currentQuestion = 0;
   timeLeft = id === "uksssc_junior_asst" ? 120 * 60 : 60 * 60;
   testFinished = false;
@@ -434,6 +448,7 @@ window.startFirebaseExam = async function(examId) {
     }));
     activeExamName = "Firebase Test - " + examId;
     answers = new Array(current.length).fill(null);
+    markedQuestions = new Array(current.length).fill(false);
     currentQuestion = 0;
     timeLeft = isJuniorAssistantPaid ? 120 * 60 : Math.max(1, Number(data.durationMinutes) || 60) * 60;
     testFinished = false;
