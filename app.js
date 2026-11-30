@@ -334,6 +334,7 @@ function renderQuestion() {
       `).join("")}
     </div>
     <button type="button" class="mark-review-btn ${marked ? "is-marked" : ""}" onclick="toggleQuestionMark()">${marked ? "★ Review से हटाएँ" : "☆ बाद में Review करें"}</button>
+    <button type="button" class="question-report-btn" onclick="reportCurrentQuestion()">🚩 इस प्रश्न में गलती रिपोर्ट करें</button>
     <details class="question-palette"><summary>सभी प्रश्न देखें (${answeredCount} उत्तर दिए · ${markedCount} Review)</summary><div class="question-palette-grid">${palette}</div><div class="question-palette-legend"><span>हरा: उत्तर दिया</span><span>पीला: Review</span><span>सफेद: बाकी</span></div></details>
     <div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:18px">
       <button class="btn light" onclick="previousQuestion()" ${currentQuestion === 0 ? "disabled" : ""}>पिछला</button>
@@ -345,6 +346,20 @@ function renderQuestion() {
   updateTimer();
 }
 
+window.reportCurrentQuestion = async function() {
+  const q = current[currentQuestion];
+  if (!q) return;
+  const fb = window.UKTS_FIREBASE;
+  if (!fb?.submitQuestionReport) { alert("रिपोर्ट सुविधा अभी लोड नहीं हुई।"); return; }
+  if (!fb.auth?.currentUser) { alert("रिपोर्ट भेजने के लिए पहले Login करें।"); return; }
+  const reason = prompt("गलती का प्रकार लिखें: गलत उत्तर / गलत प्रश्न / विकल्प में गलती / अन्य", "गलत उत्तर");
+  if (reason === null || !reason.trim()) return;
+  const details = prompt("अतिरिक्त जानकारी (वैकल्पिक):", "") || "";
+  try {
+    await fb.submitQuestionReport({examId:currentFirebaseExamId || "practice",examName:activeExamName,question:q.q,options:q.options,answer:q.answer,reason:reason.trim().slice(0,120),details:details.trim().slice(0,500),questionNumber:currentQuestion+1});
+    alert("आपकी रिपोर्ट Admin को भेज दी गई है। धन्यवाद!");
+  } catch (error) { alert("रिपोर्ट नहीं भेजी जा सकी: " + (error.message || "Firebase Rules जाँचें।")); }
+};
 window.saveAnswer = function(value) { answers[currentQuestion] = Number(value); renderQuestion(); };
 window.toggleQuestionMark = function() { markedQuestions[currentQuestion] = !markedQuestions[currentQuestion]; renderQuestion(); };
 window.goToQuestion = function(index) { const n = Number(index); if (Number.isInteger(n) && n >= 0 && n < current.length) { currentQuestion = n; renderQuestion(); } };
