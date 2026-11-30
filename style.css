@@ -289,3 +289,15 @@ button,.btn,.quick-start-card{touch-action:manipulation}
 @media(max-width:480px){.question-palette-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.question-palette-btn{min-height:40px}}
 
 .question-report-btn{display:inline-flex;align-items:center;gap:7px;margin:12px 0;padding:10px 14px;border:1px solid #e0a0a0;border-radius:9px;background:#fff5f5;color:#9b2525;font-weight:700;cursor:pointer}.question-report-btn:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+
+/* Latest vacancy board */
+.vacancy-board{margin:28px 0;padding:24px;background:linear-gradient(145deg,#f5f9ff,#f8fbff);border:1px solid #dce7f2;border-radius:18px}
+.vacancy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px;margin-top:18px}
+.vacancy-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:18px;background:#fff;border:1px solid #dce5ee;border-radius:13px;box-shadow:0 4px 14px rgba(25,55,85,.05)}
+.vacancy-card h3{margin:2px 0;font-size:18px;color:#173b5c}
+.vacancy-card p{margin:0;color:#526579;font-size:14px;line-height:1.65;flex:1}
+.vacancy-card a{font-weight:700;color:#075c91;text-decoration:none;margin-top:5px}
+.vacancy-card a:hover{text-decoration:underline}
+.vacancy-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f2fb;color:#164e75;font-size:12px;font-weight:700}
+.vacancy-disclaimer{margin:16px 0 0;padding:12px 14px;border-left:4px solid #d49a36;background:#fff9eb;color:#604a25;font-size:13px;line-height:1.6}
+@media(max-width:600px){.vacancy-board{padding:16px}.vacancy-grid{grid-template-columns:1fr}.vacancy-card{padding:15px}}
