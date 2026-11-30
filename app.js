@@ -434,7 +434,8 @@ window.startFirebaseExam = async function(examId) {
     current = data.questions.map(q => ({
       q: q.q,
       options: q.options.map(String),
-      answer: Number(q.answer)
+      answer: Number(q.answer),
+      explanation: typeof q.explanation === "string" ? q.explanation : ""
     }));
     activeExamName = "Firebase Test - " + examId;
     answers = new Array(current.length).fill(null);
@@ -458,6 +459,7 @@ window.startFirebaseExam = async function(examId) {
 };
 
 function getExplanation(q) {
+  if (q && typeof q.explanation === "string" && q.explanation.trim()) return q.explanation.trim();
   const question = q.q;
   let m;
   if ((m = question.match(/^(\d+) \+ (\d+) = \?$/))) return m[1] + " + " + m[2] + " = " + (Number(m[1]) + Number(m[2])) + "।";
@@ -550,9 +552,10 @@ window.submitTest = function(autoSubmit = false) {
   const unanswered = current.length - attempted;
   const percent = Math.round((score / current.length) * 100);
   const area = document.getElementById("testArea");
-  if (currentFirebaseExamId && window.UKTS_FIREBASE?.saveStudentResult) {
+  if (window.UKTS_FIREBASE?.saveStudentResult && window.UKTS_FIREBASE.auth?.currentUser) {
+    const practiceId = "practice_" + String(activeExamName || "test").toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 50);
     window.UKTS_FIREBASE.saveStudentResult({
-      examId: currentFirebaseExamId,
+      examId: currentFirebaseExamId || practiceId,
       examName: activeExamName,
       score,
       total: current.length,
@@ -598,10 +601,66 @@ window.submitTest = function(autoSubmit = false) {
         <p>आपका उत्तर: <b>${isSkipped ? "नहीं दिया" : q.options[answers[i]]}</b></p>
         <p>सही उत्तर: <b>${q.options[q.answer]}</b></p>
         <p><b>व्याख्या:</b> ${getExplanation(q)}</p>
+        <button type="button" class="btn light" onclick="window.UKTS_TOOLS.bookmarkQuestion(${i})">बुकमार्क करें</button>
       </div>`;
     }).join("")}
-    <button class="btn" onclick="closeTest()">बंद करें</button>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+      <button class="btn light" onclick="window.UKTS_TOOLS.saveWrongQuestions()">गलत प्रश्न सेव करें</button>
+      <button class="btn" onclick="window.UKTS_TOOLS.printCertificate(${score},${current.length},${percent},${JSON.stringify(activeExamName)})">प्रैक्टिस प्रमाणपत्र प्रिंट करें</button>
+      <button class="btn light" onclick="closeTest()">बंद करें</button>
+    </div>
   `;
+};
+
+window.UKTS_TOOLS = {
+  _key(kind) {
+    const uid = window.UKTS_FIREBASE?.auth?.currentUser?.uid || "guest";
+    return "ukts_" + kind + "_" + uid;
+  },
+  _read(kind) {
+    try { return JSON.parse(localStorage.getItem(this._key(kind)) || "[]"); } catch { return []; }
+  },
+  _write(kind, rows) {
+    localStorage.setItem(this._key(kind), JSON.stringify(rows));
+  },
+  bookmarkQuestion(index) {
+    const q = current[index];
+    if (!q) return;
+    const rows = this._read("bookmarks");
+    const key = (currentFirebaseExamId || activeExamName) + "|" + q.q;
+    const exists = rows.some(row => row.key === key);
+    const next = exists ? rows.filter(row => row.key !== key) : rows.concat([{
+      key, examName: activeExamName, question: q.q, options: q.options,
+      answer: q.answer, explanation: getExplanation(q), savedAt: Date.now()
+    }]);
+    this._write("bookmarks", next);
+    alert(exists ? "बुकमार्क हटाया गया।" : "प्रश्न बुकमार्क में सेव हो गया।");
+  },
+  saveWrongQuestions() {
+    const rows = this._read("wrong");
+    let added = 0;
+    current.forEach((q, i) => {
+      if (answers[i] !== null && answers[i] !== q.answer) {
+        const key = (currentFirebaseExamId || activeExamName) + "|" + q.q;
+        if (!rows.some(row => row.key === key)) {
+          rows.push({ key, examName: activeExamName, question: q.q, options: q.options,
+            selected: answers[i], answer: q.answer, explanation: getExplanation(q), savedAt: Date.now() });
+          added++;
+        }
+      }
+    });
+    this._write("wrong", rows);
+    alert(added ? added + " गलत प्रश्न सेव हुए।" : "कोई नया गलत प्रश्न नहीं मिला।");
+  },
+  async printCertificate(score, total, percent, examName) {
+    const win = window.open("", "_blank");
+    if (!win) { alert("प्रमाणपत्र खोलने के लिए Popup की अनुमति दें।"); return; }
+    let name = "विद्यार्थी";
+    try { name = (await window.UKTS_FIREBASE?.getMyProfile?.())?.name || name; } catch {}
+    const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    win.document.write("<!doctype html><html lang='hi'><meta charset='utf-8'><title>Practice Certificate</title><style>body{font-family:Arial,sans-serif;padding:36px;color:#17324d}main{border:8px double #245b73;padding:45px;text-align:center;max-width:850px;margin:auto}h1{font-size:34px}p{font-size:19px;line-height:1.7}.score{font-size:28px;font-weight:bold;color:#137a58}@media print{button{display:none}}</style><main><h1>UK TEST SERIES</h1><h2>प्रैक्टिस पूर्णता प्रमाणपत्र</h2><p>यह प्रमाणित किया जाता है कि</p><h2>"+safe(name)+"</h2><p>ने <b>"+safe(examName)+"</b> अभ्यास टेस्ट पूरा किया।</p><p class='score'>स्कोर: "+safe(score)+" / "+safe(total)+" ("+safe(percent)+"%)</p><p>यह केवल अभ्यास पूर्णता का प्रमाणपत्र है, किसी सरकारी/शैक्षिक योग्यता का प्रमाणपत्र नहीं।</p><p>दिनांक: "+new Date().toLocaleDateString("hi-IN")+"</p><button onclick='window.print()'>Print / Save PDF</button></main></html>");
+    win.document.close();
+  }
 };
 
 window.closeTest = function() {
