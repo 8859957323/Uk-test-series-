@@ -179,6 +179,7 @@ async function showUser(user) {
 }
 
 onAuthStateChanged(auth, showUser);
+document.getElementById("refreshMyResultsBtn")?.addEventListener("click", loadMyResults);
 
 
 // Admin: सभी विद्यार्थियों के सेव किए गए टेस्ट रिजल्ट देखें।
