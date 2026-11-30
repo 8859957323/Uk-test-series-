@@ -278,14 +278,29 @@ const testTopics = {
 function render() {
   const cards = document.getElementById('testCards');
   if (!cards) return;
-  cards.innerHTML = tests.map(t => {
-    const topics = testTopics[t.id] || testTopics.all;
-    const buttons = topics.map((topic, index) => {
-      const testNo = index + 1;
-      const free = testNo <= 2;
-      return '<button class="btn light" style="margin:4px;white-space:normal" onclick="startTest(&quot;' + t.id + '&quot;,' + testNo + ')">टेस्ट ' + testNo + ': ' + topic + ' (100 प्रश्न) — ' + (free ? 'मुफ्त' : 'पेड 🔒') + '</button>';
+  const groupOrder = ["UKPSC","UKSSSC","Police","SSC","Railway","Banking","Teaching","Other UK Exams","All Exams"];
+  const grouped = new Map();
+  tests.forEach(t => {
+    const key = t.exam || "अन्य परीक्षाएँ";
+    if (!grouped.has(key)) grouped.set(key, []);
+    grouped.get(key).push(t);
+  });
+  const keys = [...grouped.keys()].sort((a,b) => {
+    const ai = groupOrder.indexOf(a), bi = groupOrder.indexOf(b);
+    return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
+  });
+  cards.innerHTML = keys.map(group => {
+    const heading = '<div class="exam-group-title"><span class="tag">EXAM CATEGORY</span><h3>' + group + '</h3><p>इस श्रेणी की उपलब्ध टेस्ट सीरीज चुनें</p></div>';
+    const items = grouped.get(group).map(t => {
+      const topics = testTopics[t.id] || testTopics.all;
+      const buttons = topics.map((topic, index) => {
+        const testNo = index + 1;
+        const free = testNo <= 2;
+        return '<button class="btn light" style="margin:4px;white-space:normal" onclick="startTest(&quot;' + t.id + '&quot;,' + testNo + ')">टेस्ट ' + testNo + ': ' + topic + ' (100 प्रश्न) — ' + (free ? 'मुफ्त' : 'पेड 🔒') + '</button>';
+      }).join('');
+      return '<article class="test"><span class="pill">' + t.exam + '</span><h3>' + t.name + '</h3><p>पहले 2 टेस्ट मुफ्त • बाकी 18 टेस्ट पेड</p><p>स्तर: ' + t.level + '</p><p>कीमत: ₹' + t.price + '</p><button class="btn" onclick="document.getElementById(\'topic-' + t.id + '\').style.display=document.getElementById(\'topic-' + t.id + '\').style.display===\'block\'?\'none\':\'block\'">20 टेस्ट देखें</button><div id="topic-' + t.id + '" style="display:none;margin-top:12px">' + buttons + '</div><button class="btn light" onclick="buyTest(\'' + t.id + '\')">टेस्ट खरीदें</button></article>';
     }).join('');
-    return '<article class="test"><h3>' + t.name + '</h3><p>परीक्षा: ' + t.exam + '</p><p>पहले 2 टेस्ट मुफ्त • बाकी 18 टेस्ट पेड</p><p>स्तर: ' + t.level + '</p><p>कीमत: ₹' + t.price + '</p><button class="btn" onclick="document.getElementById(\'topic-' + t.id + '\').style.display=document.getElementById(\'topic-' + t.id + '\').style.display===\'block\'?\'none\':\'block\'">20 टेस्ट देखें</button><div id="topic-' + t.id + '" style="display:none;margin-top:12px">' + buttons + '</div><button class="btn light" onclick="buyTest(\'' + t.id + '\')">टेस्ट खरीदें</button></article>';
+    return heading + items;
   }).join('');
 };
 
