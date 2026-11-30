@@ -61,6 +61,19 @@ async function hasTestAccess(testId) {
 
 
 // Save a student's completed Firebase test result under their own UID.
+async function saveExamData(examId, data) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("पहले Admin Login करें।");
+  const adminSnapshot = await get(ref(db, "admins/" + user.uid));
+  if (adminSnapshot.val() !== true) throw new Error("केवल Admin टेस्ट Firebase में सेव कर सकता है।");
+  if (!examId || !/^[a-zA-Z0-9_-]+$/.test(examId)) throw new Error("Test ID सही नहीं है।");
+  if (!data || !Array.isArray(data.questions) || data.questions.length !== 100) throw new Error("इस टेस्ट में ठीक 100 प्रश्न होने चाहिए।");
+  const valid = data.questions.every(q => q && typeof q.q === "string" && q.q.trim() && Array.isArray(q.options) && q.options.length === 4 && q.options.every(x => typeof x === "string" && x.trim()) && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4);
+  if (!valid) throw new Error("किसी प्रश्न या सही उत्तर का प्रारूप गलत है।");
+  await set(ref(db, "exams/" + examId), data);
+  return true;
+}
+
 async function saveStudentResult(result) {
   const user = auth.currentUser;
   if (!user) throw new Error("रिजल्ट सेव करने के लिए Login जरूरी है।");
@@ -83,6 +96,7 @@ window.UKTS_FIREBASE = {
   getDemoQuestions,
   getExamData,
   hasTestAccess,
+  saveExamData,
   saveStudentResult
 };
 
