@@ -341,6 +341,51 @@ window.startTest = function(id, testNo) {
   }, 1000);
 };
 
+
+window.startFirebaseExam = async function(examId) {
+  examId = String(examId || "").trim();
+  if (!examId) { alert("Test ID डालें।"); return; }
+  if (!window.UKTS_FIREBASE || !window.UKTS_FIREBASE.auth.currentUser) {
+    alert("पहले Login करें।"); return;
+  }
+  try {
+    const data = await window.UKTS_FIREBASE.getExamData(examId);
+    if (!data || !Array.isArray(data.questions) || data.questions.length === 0) {
+      throw new Error("यह टेस्ट नहीं मिला या इसमें प्रश्न नहीं हैं।");
+    }
+    const valid = data.questions.every(q =>
+      q && typeof q.q === "string" &&
+      Array.isArray(q.options) && q.options.length >= 2 &&
+      Number.isInteger(Number(q.answer)) &&
+      Number(q.answer) >= 0 && Number(q.answer) < q.options.length
+    );
+    if (!valid) throw new Error("टेस्ट के प्रश्नों का प्रारूप सही नहीं है।");
+    current = data.questions.map(q => ({
+      q: q.q,
+      options: q.options.map(String),
+      answer: Number(q.answer)
+    }));
+    activeExamName = "Firebase Test - " + examId;
+    answers = new Array(current.length).fill(null);
+    currentQuestion = 0;
+    timeLeft = 60 * 60;
+    testFinished = false;
+    const modal = document.getElementById("modal");
+    if (!modal || !document.getElementById("testArea")) throw new Error("Test area नहीं मिला।");
+    modal.classList.add("open");
+    renderQuestion();
+    clearInterval(timerId);
+    timerId = setInterval(() => {
+      if (testFinished) return;
+      timeLeft--;
+      updateTimer();
+      if (timeLeft <= 0) window.submitTest(true);
+    }, 1000);
+  } catch (e) {
+    alert("टेस्ट नहीं खुला: " + (e.message || "कृपया access जाँचें।"));
+  }
+};
+
 function getExplanation(q) {
   const question = q.q;
   let m;
