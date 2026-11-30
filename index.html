@@ -43,7 +43,7 @@
 <div id="modal" class="modal" aria-hidden="true"><div class="modal-box"><button class="close" onclick="closeTest()">✕</button><div id="testArea"></div></div></div>
   
 <script src="config.js"></script><script src="app.js?v=20261130-result1"></script>
-  <script type="module" src="firebase.js?v=20261130-adminsearch1"></script>
+  <script type="module" src="firebase.js?v=20261130-multitest1"></script>
   <script type="module" src="student-tests.js?v=20261130-list1"></script>
   <div id="studentDashboard" style="display:none;padding:20px;background:#f1f5f9;border-radius:12px;margin:15px">
   <div class="dashboard-heading">
@@ -78,7 +78,7 @@
 <button type="button" onclick="startFirebaseExam(document.getElementById('adminOpenExamId').value)">टेस्ट खोलें</button>
 <hr><h3>खरीदार को टेस्ट Access दें</h3>
 <label>Student UID</label><input id="studentUid" type="text" placeholder="विद्यार्थी की Firebase UID" style="display:block;width:95%;padding:10px;margin:8px 0">
-<label>Test ID</label><input id="accessExamId" type="text" placeholder="ऊपर वाला test_id" style="display:block;width:95%;padding:10px;margin:8px 0">
+<label>एक या अधिक Test ID (हर ID नई लाइन में लिखें)</label><textarea id="accessExamId" rows="4" placeholder="uksssc_junior_asst_test_3&#10;uksssc_junior_asst_test_4" style="display:block;width:95%;padding:10px;margin:8px 0"></textarea>
 <button id="grantAccessBtn" type="button">Access दें</button><p id="adminStatus" aria-live="polite"></p>
 <small>भुगतान की जाँच Admin स्वयं करे। यह बटन भुगतान सत्यापित नहीं करता, केवल Access देता है।</small>
 <hr><h3>विद्यार्थियों के टेस्ट रिजल्ट</h3>
