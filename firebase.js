@@ -242,17 +242,18 @@ async function loadAdminStudents() {
 document.getElementById("refreshStudentsBtn")?.addEventListener("click", loadAdminStudents);
 
 document.getElementById("signupBtn")?.addEventListener("click", async () => {
+  const name = document.getElementById("loginName")?.value.trim();
   const email = document.getElementById("loginEmail")?.value.trim();
   const password = document.getElementById("loginPassword")?.value || "";
-  if (!email || !password) {
-    if (authMessage) authMessage.innerText = "Email और Password भरें।";
+  if (!name || !email || !password) {
+    if (authMessage) authMessage.innerText = "नाम, Email और Password तीनों भरें।";
     return;
   }
   try {
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     // Admin panel से access देने के लिए email सेव करें।
     try {
-      await set(ref(db, "users/" + cred.user.uid), { name: document.getElementById("loginName")?.value.trim() || "", email: email });
+      await set(ref(db, "users/" + cred.user.uid), { name: name, email: email });
     } catch (saveError) {
       console.warn("User email save नहीं हुई:", saveError);
     }
@@ -263,16 +264,16 @@ document.getElementById("signupBtn")?.addEventListener("click", async () => {
 });
 
 document.getElementById("loginBtn")?.addEventListener("click", async () => {
+  const name = document.getElementById("loginName")?.value.trim();
   const email = document.getElementById("loginEmail")?.value.trim();
   const password = document.getElementById("loginPassword")?.value || "";
-  if (!email || !password) {
-    if (authMessage) authMessage.innerText = "Email और Password भरें।";
+  if (!name || !email || !password) {
+    if (authMessage) authMessage.innerText = "नाम, Email और Password तीनों भरें।";
     return;
   }
   try {
     await signInWithEmailAndPassword(auth, email, password);
-    const name = document.getElementById("loginName")?.value.trim();
-    if (name) await set(ref(db, "users/" + auth.currentUser.uid), { name: name, email: email });
+    await set(ref(db, "users/" + auth.currentUser.uid), { name: name, email: email });
     if (authMessage) authMessage.innerText = "Login सफल!";
   } catch (e) {
     if (authMessage) authMessage.innerText = e.message;
