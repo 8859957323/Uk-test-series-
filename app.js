@@ -238,15 +238,15 @@ function render() {
       const demoQuestionCount = Math.min(100, (examQuestionSets[t.id] || []).length);
       const buttons = topics.map((topic, index) => {
         const testNo = index + 1;
-        const free = testNo <= 2;
+        const free = testNo === 1;
         const demoReady = free && demoQuestionCount > 0;
         const questionLabel = free ? (demoQuestionCount + ' प्रश्न-बैंक में उपलब्ध') : '100 प्रश्न; Firebase बैंक प्रकाशित होने पर';
         const action = demoReady ? 'onclick="startTest(&quot;' + t.id + '&quot;,' + testNo + ')"' : 'disabled aria-disabled="true"';
         const accessLabel = free ? (demoReady ? 'डेमो खोलें' : 'समीक्षा जारी') : 'पेड 🔒';
         return '<button class="btn light" style="margin:4px;white-space:normal" ' + action + '>टेस्ट ' + testNo + ': ' + topic + ' (' + questionLabel + ') — ' + accessLabel + '</button>';
       }).join('');
-      const syllabusNotice = '<div class="notice" style="margin:10px 0;padding:10px"><b>प्रश्न-बैंक स्थिति:</b> ' + (demoQuestionCount > 0 ? ('इस कैटेगरी में ' + demoQuestionCount + ' डेमो प्रश्न उपलब्ध हैं। पहले दो डेमो इसी प्रश्न-बैंक को अलग क्रम में दिखा सकते हैं; इन्हें दो अलग पूर्ण मॉक टेस्ट न समझें।') : 'इस भर्ती के लिए अलग, सिलेबस-मिलान किया हुआ प्रश्न-बैंक अभी उपलब्ध नहीं है। गलत या साझा प्रश्न दिखाने से बचने के लिए मुफ्त डेमो अस्थायी रूप से बंद है।') + ' पेड टेस्ट तभी खुलेंगे जब Firebase में ठीक 100 प्रश्नों वाला संबंधित भर्ती का प्रश्न-बैंक प्रकाशित और जाँचा जाएगा। परीक्षा का अंतिम पैटर्न नवीनतम आधिकारिक अधिसूचना से मिलाएँ। <a href="https://sssc.uk.gov.in/document-category/syllabus/" target="_blank" rel="noopener">आधिकारिक UKSSSC सिलेबस देखें</a>.</div>';
-      return '<article class="test"><span class="pill">' + t.exam + '</span><h3>' + t.name + '</h3>' + syllabusNotice + '<p>पहले 2 टेस्ट मुफ्त • बाकी 18 टेस्ट पेड</p><p>स्तर: ' + t.level + '</p><p>कीमत: ₹' + t.price + '</p><button class="btn" onclick="document.getElementById(\'topic-' + t.id + '\').style.display=document.getElementById(\'topic-' + t.id + '\').style.display===\'block\'?\'none\':\'block\'">20 टेस्ट देखें</button><div id="topic-' + t.id + '" style="display:none;margin-top:12px">' + buttons + '</div><button class="btn light" onclick="buyTest(\'' + t.id + '\')">टेस्ट खरीदें</button></article>';
+      const syllabusNotice = '<div class="notice" style="margin:10px 0;padding:10px"><b>प्रश्न-बैंक स्थिति:</b> ' + (demoQuestionCount > 0 ? ('इस कैटेगरी में ' + demoQuestionCount + ' डेमो प्रश्न उपलब्ध हैं। मुफ्त डेमो में इसी प्रश्न-बैंक के प्रश्न दिखेंगे; इसे पूर्ण पेड मॉक टेस्ट न समझें।') : 'इस भर्ती के लिए अलग, सिलेबस-मिलान किया हुआ प्रश्न-बैंक अभी उपलब्ध नहीं है। गलत या साझा प्रश्न दिखाने से बचने के लिए मुफ्त डेमो अस्थायी रूप से बंद है।') + ' पेड टेस्ट तभी खुलेंगे जब Firebase में ठीक 100 प्रश्नों वाला संबंधित भर्ती का प्रश्न-बैंक प्रकाशित और जाँचा जाएगा। परीक्षा का अंतिम पैटर्न नवीनतम आधिकारिक अधिसूचना से मिलाएँ। <a href="https://sssc.uk.gov.in/document-category/syllabus/" target="_blank" rel="noopener">आधिकारिक UKSSSC सिलेबस देखें</a>.</div>';
+      return '<article class="test"><span class="pill">' + t.exam + '</span><h3>' + t.name + '</h3>' + syllabusNotice + '<p>पहला टेस्ट मुफ्त डेमो • बाकी 19 टेस्ट पेड</p><p>स्तर: ' + t.level + '</p><p>कीमत: ₹' + t.price + '</p><button class="btn" onclick="document.getElementById(\'topic-' + t.id + '\').style.display=document.getElementById(\'topic-' + t.id + '\').style.display===\'block\'?\'none\':\'block\'">20 टेस्ट देखें</button><div id="topic-' + t.id + '" style="display:none;margin-top:12px">' + buttons + '</div><button class="btn light" onclick="buyTest(\'' + t.id + '\')">टेस्ट खरीदें</button></article>';
     }).join('');
     return heading + items;
   }).join('');
@@ -325,7 +325,7 @@ window.previousQuestion = function() { if (currentQuestion > 0) { currentQuestio
 
 window.startTest = async function(id, testNo) {
   const selectedNo = Math.max(1, Math.min(20, Number(testNo) || 1));
-  if (selectedNo > 2) {
+  if (selectedNo > 1) {
     const accessId = id + "_test_" + selectedNo;
     const fb = window.UKTS_FIREBASE;
     if (!fb || !fb.hasTestAccess) {
@@ -344,7 +344,7 @@ window.startTest = async function(id, testNo) {
     }
   }
   // Paid tests must load their questions only from Firebase, never from the public bundled question bank.
-  if (selectedNo > 2) {
+  if (selectedNo > 1) {
     const paidExamId = id + "_test_" + selectedNo;
     await window.startFirebaseExam(paidExamId);
     return;
