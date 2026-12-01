@@ -725,15 +725,36 @@ window.buy = function(name, price) {
   }
   const cfg = window.UKTS_CONFIG || {};
   const upi = cfg.upiId || "shubham1875@ptyes";
-  const phone = String(cfg.whatsappNumber || "918449291875").replace(/\D/g,"");
+  const phone = String(cfg.whatsappNumber || "918859957323").replace(/\D/g,"");
+  const amount = Number(price);
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Payment amount सही नहीं है।");
+    return;
+  }
+  const params = new URLSearchParams({
+    pa: upi,
+    pn: "UK Test Series",
+    am: amount.toFixed(2),
+    cu: "INR",
+    tn: String(name || "Test purchase").slice(0, 80)
+  });
+  const query = params.toString();
+  const genericLink = "upi://pay?" + query;
+  const appLink = pkg => "intent://pay?" + query + "#Intent;scheme=upi;package=" + pkg + ";end";
+  const safeUpi = String(upi).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   area.innerHTML = `
     ${closeButton}
     <h2>Payment Instructions</h2>
-    <p>Test: ${name}</p>
-    <h3>Amount: ₹${price}</h3>
-    <p>UPI ID: ${upi}</p>
-    <button class="btn" onclick="window.location.href='upi://pay?pa=${encodeURIComponent(upi)}&pn=UK%20Test%20Series&am=${price}&cu=INR'">Pay with UPI</button>
-    <p>Payment के बाद WhatsApp पर screenshot भेजें।</p>
+    <p>Test: ${String(name || "").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</p>
+    <h3>Amount: ₹${amount.toFixed(2)}</h3>
+    <p><b>UPI ID:</b> <span id="paymentUpi">${safeUpi}</span></p>
+    <button class="btn" type="button" onclick="window.location.href='${genericLink}'">Other UPI App</button>
+    <button class="btn" type="button" onclick="window.location.href='${appLink("com.google.android.apps.nbu.paisa.user")}'">Google Pay</button>
+    <button class="btn" type="button" onclick="window.location.href='${appLink("com.phonepe.app")}'">PhonePe</button>
+    <button class="btn" type="button" onclick="window.location.href='${appLink("net.one97.paytm")}'">Paytm</button>
+    <button class="btn" type="button" onclick="navigator.clipboard.writeText('${upi}').then(()=>alert('UPI ID copied')).catch(()=>alert('UPI ID: ${upi}'))">Copy UPI ID</button>
+    <p>If an app button does not open, copy the UPI ID and pay manually using the amount shown above.</p>
+    <p>Payment के बाद WhatsApp पर screenshot भेजें। भुगतान की पुष्टि के बाद ही Admin test access देगा।</p>
     <a href="https://wa.me/${phone}" target="_blank" rel="noopener">WhatsApp पर संपर्क करें</a>
   `;
   modal.classList.add("open");
