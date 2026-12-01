@@ -289,12 +289,14 @@ function render() {
     const heading = '<div class="exam-group-title"><span class="tag">EXAM CATEGORY</span><h3>' + group + '</h3><p>इस श्रेणी की उपलब्ध टेस्ट सीरीज चुनें</p></div>';
     const items = grouped.get(group).map(t => {
       const topics = testTopics[t.id] || testTopics.all;
+      const demoQuestionCount = Math.min(100, (examQuestionSets[t.id] || questions).length);
       const buttons = topics.map((topic, index) => {
         const testNo = index + 1;
         const free = testNo <= 2;
-        return '<button class="btn light" style="margin:4px;white-space:normal" onclick="startTest(&quot;' + t.id + '&quot;,' + testNo + ')">टेस्ट ' + testNo + ': ' + topic + ' (100 प्रश्न) — ' + (free ? 'मुफ्त' : 'पेड 🔒') + '</button>';
+        const questionLabel = free ? '(' + demoQuestionCount + ' उपलब्ध डेमो प्रश्न)' : '(100 प्रश्न; प्रकाशित बैंक उपलब्ध होने पर)';
+        return '<button class="btn light" style="margin:4px;white-space:normal" onclick="startTest(&quot;' + t.id + '&quot;,' + testNo + ')">टेस्ट ' + testNo + ': ' + topic + ' ' + questionLabel + ' — ' + (free ? 'मुफ्त' : 'पेड 🔒') + '</button>';
       }).join('');
-      const syllabusNotice = t.id === "uksssc_junior_asst" ? '<div class="notice" style="margin:10px 0;padding:10px"><b>आधिकारिक पैटर्न:</b> 100 प्रश्न, 100 अंक, 2 घंटे; सामान्य हिंदी 20 अंक, सामान्य ज्ञान एवं सामान्य अध्ययन 40 अंक और उत्तराखंड सामान्य ज्ञान 40 अंक। गलत उत्तर पर 1/4 अंक की कटौती। <b>ध्यान दें:</b> नीचे दिए गए नाम सिलेबस-आधारित अभ्यास क्रम हैं; वर्तमान डेमो प्रश्न अभी प्रत्येक विषय से पूरी तरह मिलान/सत्यापित नहीं हैं। प्रश्न-बैंक का विषयवार सत्यापन जारी है। <a href="https://sssc.uk.gov.in/document-category/syllabus/" target="_blank" rel="noopener">आधिकारिक UKSSSC सिलेबस देखें</a>.</div>' : '';
+      const syllabusNotice = '<div class="notice" style="margin:10px 0;padding:10px"><b>प्रश्न-बैंक स्थिति:</b> मुफ्त डेमो में अभी ' + demoQuestionCount + ' उपलब्ध प्रश्न हैं। पहले दो डेमो इसी प्रश्न-बैंक को अलग क्रम में दिखाते हैं; इन्हें दो अलग पूर्ण मॉक टेस्ट न समझें। पेड टेस्ट तभी खुलेंगे जब Firebase में ठीक 100 प्रश्नों वाला प्रश्न-बैंक प्रकाशित होगा। परीक्षा का अंतिम पैटर्न संबंधित भर्ती की नवीनतम आधिकारिक अधिसूचना से मिलाएँ। <a href="https://sssc.uk.gov.in/document-category/syllabus/" target="_blank" rel="noopener">आधिकारिक UKSSSC सिलेबस देखें</a>.</div>';
       return '<article class="test"><span class="pill">' + t.exam + '</span><h3>' + t.name + '</h3>' + syllabusNotice + '<p>पहले 2 टेस्ट मुफ्त • बाकी 18 टेस्ट पेड</p><p>स्तर: ' + t.level + '</p><p>कीमत: ₹' + t.price + '</p><button class="btn" onclick="document.getElementById(\'topic-' + t.id + '\').style.display=document.getElementById(\'topic-' + t.id + '\').style.display===\'block\'?\'none\':\'block\'">20 टेस्ट देखें</button><div id="topic-' + t.id + '" style="display:none;margin-top:12px">' + buttons + '</div><button class="btn light" onclick="buyTest(\'' + t.id + '\')">टेस्ट खरीदें</button></article>';
     }).join('');
     return heading + items;
@@ -404,11 +406,13 @@ window.startTest = async function(id, testNo) {
   const topic = topics[(Number(testNo) || 1) - 1] || 'मिश्रित अभ्यास';
   const baseQuestions = (examQuestionSets[id] || questions).slice();
   const setNumber = Math.max(1, Math.min(20, Number(testNo) || 1));
-  const extraSeed = ({ssc:1, rail:101, police:201, bank:301, teaching:401, all:501, ukpsc_upper:601, ukpsc_lower:701, ukpsc_roaro:801, ukpsc_lecturer:901, ukpsc_assistant_prof:1001, ukpsc_ae:1101, ukpsc_je:1201, uksssc_grad:1301, uksssc_inter:1401, uksssc_junior_asst:1501, uksssc_patwari:1601, uksssc_vdo:1701, uksssc_accountant:1801, uksssc_forest:1901, uk_police_constable:2001, uk_police_si:2101, uk_fireman:2201, uk_excise:2301, uk_jail:2401, uksssc_steno:2501, uksssc_scaler:2551, uksssc_technical:2601, uk_agri:2701, uk_utet:2801, uk_lt:2901}[id] || 3001) + setNumber * 83;
-  const extraQuestions = makeExtraPracticeQuestions(extraSeed);
-  const needed = Math.max(0, 100 - baseQuestions.length);
-  current = baseQuestions.concat(extraQuestions.slice(0, needed)).slice(0, 100);
-  let shuffleSeed = extraSeed;
+  // केवल उपलब्ध वास्तविक प्रश्नों से डेमो बनाएं; कृत्रिम filler प्रश्न जोड़कर 100 का दावा न करें।
+  current = baseQuestions.slice(0, 100);
+  if (!current.length) {
+    alert("इस परीक्षा का डेमो प्रश्न-बैंक अभी उपलब्ध नहीं है। प्रश्न प्रकाशित होने के बाद पुनः प्रयास करें।");
+    return;
+  }
+  let shuffleSeed = setNumber * 83 + id.split("").reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
   for (let i = current.length - 1; i > 0; i--) {
     shuffleSeed = (shuffleSeed * 9301 + 49297) % 233280;
     const j = shuffleSeed % (i + 1);
@@ -449,18 +453,17 @@ window.startFirebaseExam = async function(examId) {
     if (!data || !Array.isArray(data.questions) || data.questions.length === 0) {
       throw new Error("यह टेस्ट नहीं मिला या इसमें प्रश्न नहीं हैं।");
     }
-    const isJuniorAssistantPaid = /^uksssc_junior_asst_test_(?:[3-9]|1[0-9]|20)$/.test(examId);
-    if (isJuniorAssistantPaid && data.questions.length !== 100) {
-      throw new Error("कनिष्ठ सहायक के प्रत्येक मॉक टेस्ट में नए पैटर्न के अनुसार ठीक 100 प्रश्न होने चाहिए।");
+    if (data.questions.length !== 100) {
+      throw new Error("यह पेड मॉक टेस्ट अभी प्रकाशित करने योग्य नहीं है: प्रत्येक टेस्ट में ठीक 100 प्रश्न होने चाहिए।");
     }
     const valid = data.questions.every(q =>
-      q && typeof (q.q || q.question) === "string" &&
-      Array.isArray(q.options) &&
-      (isJuniorAssistantPaid ? q.options.length === 4 : q.options.length >= 2) &&
+      q && typeof (q.q || q.question) === "string" && (q.q || q.question).trim().length > 0 &&
+      Array.isArray(q.options) && q.options.length === 4 &&
+      q.options.every(option => typeof option === "string" && option.trim().length > 0) &&
       Number.isInteger(Number(q.answer)) &&
       Number(q.answer) >= 0 && Number(q.answer) < q.options.length
     );
-    if (!valid) throw new Error("टेस्ट के प्रश्नों का प्रारूप सही नहीं है। कनिष्ठ सहायक में चार विकल्प और सही उत्तर क्रमांक आवश्यक हैं।");
+    if (!valid) throw new Error("प्रश्न-बैंक में त्रुटि है: हर प्रश्न में प्रश्न-पाठ, चार भरे हुए विकल्प और सही उत्तर क्रमांक होना चाहिए।");
     current = data.questions.map(q => ({
       q: q.q || q.question,
       options: q.options.map(String),
@@ -471,7 +474,7 @@ window.startFirebaseExam = async function(examId) {
     answers = new Array(current.length).fill(null);
     markedQuestions = new Array(current.length).fill(false);
     currentQuestion = 0;
-    timeLeft = isJuniorAssistantPaid ? 120 * 60 : Math.max(1, Number(data.durationMinutes) || 60) * 60;
+    timeLeft = /^uksssc_junior_asst_test_/.test(examId) ? 120 * 60 : Math.max(1, Number(data.durationMinutes) || 60) * 60;
     testFinished = false;
     const modal = document.getElementById("modal");
     if (!modal || !document.getElementById("testArea")) throw new Error("Test area नहीं मिला।");
