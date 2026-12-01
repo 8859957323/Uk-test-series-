@@ -724,7 +724,7 @@ window.buy = function(name, price) {
     return;
   }
   const cfg = window.UKTS_CONFIG || {};
-  const upi = cfg.upiId || "shubham1875@ptyes";
+  const upi = cfg.upiId || "padiyarshubham73-1@okicici";
   const phone = String(cfg.whatsappNumber || "918859957323").replace(/\D/g,"");
   const amount = Number(price);
   if (!Number.isFinite(amount) || amount <= 0) {
