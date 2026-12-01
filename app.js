@@ -191,9 +191,7 @@ function makeExtraPracticeQuestions(seed) {
   }
   return out;
 }
-for (const [id, seed] of [["ssc", 1], ["rail", 101], ["police", 201]]) {
-  examQuestionSets[id].push(...makeExtraPracticeQuestions(seed));
-}
+// सामान्य गणित के कृत्रिम filler प्रश्न किसी परीक्षा के प्रश्न-बैंक में नहीं जोड़े जाते।
 
 const questions = [
   {q:"भारत की राजधानी क्या है?",options:["मुंबई","नई दिल्ली","कोलकाता","चेन्नई"],answer:1},
