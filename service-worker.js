@@ -1,6 +1,6 @@
 // UK Test Series service worker
 // Public app-shell assets only. Firebase/API responses and student records are never cached.
-const CACHE_NAME = "uk-test-series-shell-v5";
+const CACHE_NAME = "uk-test-series-shell-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -8,7 +8,7 @@ const APP_SHELL = [
   "./config.js?v=20261201-upi2",
   "./junior-assistant-questions.js?v=20261130-ukja100",
   "./uksssc-scaler-questions.js?v=20261201-scaler100",
-  "./app.js?v=20261202-vacancydedupfix2",
+  "./app.js?v=20261202-vacancybankaudit1",
   "./firebase.js?v=20261201-scaler1",
   "./student-tests.js?v=20261130-list1",
   "./manifest.webmanifest",
