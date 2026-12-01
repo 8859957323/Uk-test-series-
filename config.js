@@ -5,4 +5,3 @@ window.UKTS_CONFIG = {
   supportEmail: "",
   paymentMode: "manual-verification"
 };
-};
