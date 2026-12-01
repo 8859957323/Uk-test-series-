@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#12315a"/>
+<path d="M80 100h352v312H80z" rx="24" fill="#ffffff" opacity=".08"/>
+<text x="256" y="245" text-anchor="middle" font-family="Arial,sans-serif" font-size="150" font-weight="800" fill="#ffffff">UK</text>
+<path d="M112 292h288" stroke="#fbbf24" stroke-width="16" stroke-linecap="round"/>
+<text x="256" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="40" fill="#ffffff">TEST SERIES</text>
+</svg>
