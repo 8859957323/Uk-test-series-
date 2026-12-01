@@ -13,7 +13,7 @@ const tests = [
   {id:"ukpsc_assistant_prof",name:"UKPSC Assistant Professor",exam:"UKPSC",questions:100,price:149,level:"Practice"},
   {id:"ukpsc_ae",name:"UKPSC Assistant Engineer (AE)",exam:"UKPSC",questions:100,price:149,level:"Practice"},
   {id:"ukpsc_je",name:"UKPSC Junior Engineer (JE)",exam:"UKPSC",questions:100,price:149,level:"Practice"},
-  {id:"uksssc_grad",name:"UKSSSC नई स्नातक स्तरीय भर्ती 2026",exam:"UKSSSC",questions:100,price:99,level:"Practice"},
+  {id:"uksssc_grad",name:"UKSSSC Advt. 87/2026 — स्नातक स्तरीय भर्ती (293 पद)",exam:"UKSSSC",questions:100,price:99,level:"Practice"},
   {id:"uksssc_inter",name:"UKSSSC इंटरमीडिएट स्तरीय भर्ती",exam:"UKSSSC",questions:100,price:99,level:"Practice"},
   {id:"uksssc_junior_asst",name:"UKSSSC कनिष्ठ सहायक",exam:"UKSSSC",questions:100,price:99,level:"Practice"},
   {id:"uksssc_patwari",name:"पटवारी / लेखपाल",exam:"UKSSSC",questions:100,price:99,level:"Practice"},
@@ -241,9 +241,11 @@ function render() {
       const buttons = topics.map((topic, index) => {
         const testNo = index + 1;
         const free = testNo === 1;
-        const demoReady = free && demoQuestionCount > 0;
+        const isUttarakhandExam = ["UKPSC","UKSSSC","Police","Other UK Exams"].includes(t.exam) || t.id.startsWith("uk_");
+      const approvedUkDemo = ["uksssc_junior_asst","uksssc_scaler"].includes(t.id);
+      const demoReady = free && demoQuestionCount > 0 && (!isUttarakhandExam || approvedUkDemo);
         const buttonTopic = testNo === 1 ? (t.id === "uksssc_junior_asst" ? "कनिष्ठ सहायक सिलेबस-आधारित डेमो" : t.id === "uksssc_scaler" ? "Scaler सिलेबस-आधारित डेमो" : "मिश्रित अभ्यास डेमो") : topic;
-        const questionLabel = free ? (demoQuestionCount + ' प्रश्न-बैंक में उपलब्ध') : '100 प्रश्न; Firebase बैंक प्रकाशित होने पर';
+        const questionLabel = free ? (demoReady ? (demoQuestionCount + ' प्रश्न-बैंक में उपलब्ध') : 'सिलेबस/प्रश्न-बैंक जाँच जारी') : '100 प्रश्न; Firebase बैंक प्रकाशित होने पर';
         const action = demoReady ? 'onclick="startTest(&quot;' + t.id + '&quot;,' + testNo + ')"' : 'disabled aria-disabled="true"';
         const accessLabel = free ? (demoReady ? 'डेमो खोलें' : 'समीक्षा जारी') : 'पेड 🔒';
         return '<button class="btn light" style="margin:4px;white-space:normal" ' + action + '>टेस्ट ' + testNo + ': ' + buttonTopic + ' (' + questionLabel + ') — ' + accessLabel + '</button>';
