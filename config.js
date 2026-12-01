@@ -1,7 +1,7 @@
 // UK Test Series public contact/payment settings.
 window.UKTS_CONFIG = {
   whatsappNumber: "918859957323",
-  upiId: "shubham1875@ptyes",
+  upiId: "padiyarshubham73-1@okicici",
   supportEmail: "",
   paymentMode: "manual-verification"
 };
