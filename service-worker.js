@@ -1,14 +1,16 @@
 // UK Test Series service worker
-// Cache only public app-shell files; never cache Firebase/API or signed-in student data.
-const CACHE_NAME = "uk-test-series-shell-v1";
+// Public app-shell assets only. Firebase/API responses and student records are never cached.
+const CACHE_NAME = "uk-test-series-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css?v=20261201-reports1",
+  "./config.js?v=20261201-upi2",
+  "./junior-assistant-questions.js?v=20261130-ukja100",
+  "./uksssc-scaler-questions.js?v=20261201-scaler100",
   "./app.js?v=20261202-bankcheck1",
-  "./config.js",
-  "./junior-assistant-questions.js",
-  "./uksssc-scaler-questions.js",
+  "./firebase.js?v=20261201-scaler1",
+  "./student-tests.js?v=20261130-list1",
   "./manifest.webmanifest",
   "./icon.svg"
 ];
@@ -36,19 +38,19 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
-  // Always use the network for navigations so login, payment and student data stay current.
+
+  // Navigations always go to the network first; fallback is only the public home page.
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request).catch(() => caches.match("./index.html"))
-    );
+    event.respondWith(fetch(request).catch(() => caches.match("./index.html")));
     return;
   }
-  // Only cache the explicit public shell assets listed above.
-  const isShellAsset = APP_SHELL.some((asset) => {
-    const assetUrl = new URL(asset, self.registration.scope);
-    return assetUrl.href === url.href;
-  });
+
+  // Only explicitly listed public static files may be served from cache.
+  const isShellAsset = APP_SHELL.some((asset) =>
+    new URL(asset, self.registration.scope).href === url.href
+  );
   if (!isShellAsset) return;
+
   event.respondWith(
     caches.match(request).then((cached) => cached || fetch(request).then((response) => {
       if (response && response.ok) {
