@@ -1,0 +1,21 @@
+{
+  "id": "/Uk-test-series/",
+  "name": "UK Test Series – All Competitive Exams",
+  "short_name": "UK Test Series",
+  "description": "उत्तराखंड और केंद्र सरकार की प्रतियोगी परीक्षाओं के लिए ऑनलाइन मॉक टेस्ट।",
+  "lang": "hi",
+  "start_url": "/Uk-test-series/",
+  "scope": "/Uk-test-series/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f7fb",
+  "theme_color": "#12315a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
