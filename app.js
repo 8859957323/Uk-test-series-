@@ -31,10 +31,7 @@ const tests = [
   {id:"uk_agri",name:"कृषि / उद्यान / पशुधन विभागीय भर्ती",exam:"Other UK Exams",questions:100,price:99,level:"Practice"},
   {id:"uk_utet",name:"UTET शिक्षक पात्रता परीक्षा",exam:"Teaching",questions:100,price:99,level:"Practice"},
   {id:"uk_lt",name:"LT सहायक अध्यापक भर्ती",exam:"Teaching",questions:100,price:99,level:"Practice"},
-  {id:"uksssc_grad_2026",name:"UKSSSC नई स्नातक स्तरीय भर्ती 2026 — अलग टेस्ट सीरीज",exam:"UKSSSC",questions:100,price:99,level:"नई भर्ती · सिलेबस समीक्षा जारी"},
-  {id:"uk_police_si_2026",name:"UKSSSC SI भर्ती 2026 — अलग टेस्ट सीरीज",exam:"Police",questions:100,price:99,level:"नई भर्ती · सिलेबस समीक्षा जारी"},
-  {id:"uksssc_surveyor_2026",name:"UKSSSC Draftsman / Surveyor / Map Maker 2026 — अलग टेस्ट सीरीज",exam:"UKSSSC",questions:100,price:99,level:"नई भर्ती · तकनीकी सिलेबस समीक्षा जारी"},
-  {id:"uk_police_constable_2026",name:"UKSSSC पुलिस कांस्टेबल नई भर्ती 2026 — अलग टेस्ट सीरीज",exam:"Police",questions:100,price:99,level:"नई भर्ती · सिलेबस समीक्षा जारी"}];
+  {id:"uksssc_surveyor_2026",name:"UKSSSC Draftsman / Surveyor / Map Maker 2026 — अलग टेस्ट सीरीज",exam:"UKSSSC",questions:100,price:99,level:"नई भर्ती · तकनीकी सिलेबस समीक्षा जारी"},];
 
 // फिलहाल अभ्यास के लिए 20 सामान्य ज्ञान के डेमो प्रश्न।
 const examQuestions = {
