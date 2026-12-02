@@ -238,12 +238,12 @@ function render() {
     const items = grouped.get(group).map(t => {
       const topics = testTopics[t.id] || testTopics.all;
       const demoQuestionCount = Math.min(100, (examQuestionSets[t.id] || []).length);
+      const isUttarakhandExam = ["UKPSC","UKSSSC","Police","Other UK Exams"].includes(t.exam) || t.id.startsWith("uk_");
+      const approvedUkDemo = ["uksssc_junior_asst","uksssc_scaler"].includes(t.id);
+      const demoReady = demoQuestionCount > 0 && (!isUttarakhandExam || approvedUkDemo);
       const buttons = topics.map((topic, index) => {
         const testNo = index + 1;
         const free = testNo === 1;
-        const isUttarakhandExam = ["UKPSC","UKSSSC","Police","Other UK Exams"].includes(t.exam) || t.id.startsWith("uk_");
-      const approvedUkDemo = ["uksssc_junior_asst","uksssc_scaler"].includes(t.id);
-      const demoReady = free && demoQuestionCount > 0 && (!isUttarakhandExam || approvedUkDemo);
         const buttonTopic = testNo === 1 ? (t.id === "uksssc_junior_asst" ? "कनिष्ठ सहायक सिलेबस-आधारित डेमो" : t.id === "uksssc_scaler" ? "Scaler सिलेबस-आधारित डेमो" : "मिश्रित अभ्यास डेमो") : topic;
         const questionLabel = free ? (demoReady ? (demoQuestionCount + ' प्रश्न-बैंक में उपलब्ध') : 'सिलेबस/प्रश्न-बैंक जाँच जारी') : '100 प्रश्न; Firebase बैंक प्रकाशित होने पर';
         const action = demoReady ? 'onclick="startTest(&quot;' + t.id + '&quot;,' + testNo + ')"' : 'disabled aria-disabled="true"';
