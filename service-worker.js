@@ -1,6 +1,6 @@
-// UK Test Series service worker
+// UK Education service worker
 // Public app-shell assets only. Firebase/API responses and student records are never cached.
-const CACHE_NAME = "uk-test-series-shell-v8";
+const CACHE_NAME = "uk-education-shell-v9";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -27,7 +27,8 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key.startsWith("uk-test-series-") && key !== CACHE_NAME)
+        keys.filter((key) => key.startsWith("uk-test-series-") || key.startsWith("uk-education-"))
+          .filter((key) => key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
@@ -39,13 +40,11 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  // Navigations always go to the network first; fallback is only the public home page.
   if (request.mode === "navigate") {
     event.respondWith(fetch(request).catch(() => caches.match("./index.html")));
     return;
   }
 
-  // Only explicitly listed public static files may be served from cache.
   const isShellAsset = APP_SHELL.some((asset) =>
     new URL(asset, self.registration.scope).href === url.href
   );
