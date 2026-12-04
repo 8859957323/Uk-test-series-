@@ -329,6 +329,7 @@ window.nextQuestion = function() { if (currentQuestion < current.length - 1) { c
 window.previousQuestion = function() { if (currentQuestion > 0) { currentQuestion--; renderQuestion(); } };
 
 window.startTest = async function(id, testNo) {
+  if (!window.UKTS_AUTH_USER) { alert("Test Series देखने और देने के लिए पहले Login / Registration करें।"); location.href = "index.html#loginBox"; return; }
   const selectedNo = Math.max(1, Math.min(20, Number(testNo) || 1));
   if (selectedNo > 1) {
     const accessId = id + "_test_" + selectedNo;
@@ -667,6 +668,7 @@ window.closeTest = function() {
 };
 
 window.buyTest = function(id) {
+  if (!window.UKTS_AUTH_USER) { alert("पहले Login / Registration करें।"); location.href = "index.html#loginBox"; return; }
   const test = tests.find(t => t.id === id);
   if (test) window.buy(test.name, test.price);
 };
@@ -725,5 +727,12 @@ const n = String(cfg.whatsappNumber || "918449291875").replace(/\D/g, "");
 const contact = document.getElementById("contactLink");
 if (contact && n.length >= 10) contact.href = `https://wa.me/${n}`;
 
-document.getElementById("examSearch")?.addEventListener("input", render);
-render();
+window.UKTS_RENDER_TESTS = render;
+window.addEventListener("ukts-auth-state", event => {
+  if (event.detail?.user) render();
+  else document.getElementById("testCards")?.replaceChildren();
+});
+document.getElementById("examSearch")?.addEventListener("input", () => {
+  if (window.UKTS_AUTH_USER) render();
+});
+if (window.UKTS_AUTH_USER) render();
