@@ -10,7 +10,7 @@ const firebaseConfig = {
   measurementId: "G-RN8D2XW4XH"
 };
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { initializeApp, getApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
   getAuth,
   createUserWithEmailAndPassword,
@@ -26,7 +26,7 @@ import {
   push
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-const app = initializeApp(firebaseConfig);
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 

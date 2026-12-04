@@ -11,7 +11,8 @@
 @media print{header,footer,.notes-actions,.no-print{display:none!important}body.print-hindi #general-notes,body.print-hindi #uk-notes,body.print-gs #hindi-notes,body.print-gs #uk-notes,body.print-uk #hindi-notes,body.print-uk #general-notes{display:none!important}.notes-wrap{max-width:none;margin:0;padding:0}.notes-hero,.notes-card{break-inside:avoid;border:0;box-shadow:none;margin:0 0 12px;padding:12px}.notes-card{break-inside:auto}body{background:white;color:#111;font-size:11pt}h1,h2,h3{break-after:avoid}a{color:#111;text-decoration:none}}
 </style>
 </head>
-<body>
+<body class="ukts-auth-pending">
+<style>body.ukts-auth-pending{visibility:hidden!important}</style>
 <header class="top"><div class="brand"><span class="logo">UK</span><div><b>UK TEST SERIES</b><small>Prepare • Practice • Succeed</small></div></div><nav aria-label="मुख्य नेविगेशन"><a href="index.html">होम</a><a href="syllabus.html">Syllabus</a><a href="help.html">Help</a></nav></header>
 <main class="notes-wrap">
 <section class="notes-hero">
@@ -82,5 +83,6 @@
 </main>
 <footer>© UK Test Series</footer>
 <script>function printSubject(subject){document.body.classList.remove("print-hindi","print-gs","print-uk");document.body.classList.add("print-"+subject);window.print();setTimeout(function(){document.body.classList.remove("print-"+subject);},500);}</script>
+<script type="module" src="auth-guard.js?v=20261204-login-gate1"></script>
 </body>
 </html>

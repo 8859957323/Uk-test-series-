@@ -35,7 +35,8 @@
 @media(max-width:480px){.saved-tools{align-items:flex-start}.saved-tools button{width:100%}}
 </style>
 </head>
-<body>
+<body class="ukts-auth-pending">
+<style>body.ukts-auth-pending{visibility:hidden!important}</style>
 <header class="top">
   <a class="brand" href="index.html" style="text-decoration:none;color:inherit"><span class="logo">UK</span><div><b>UK TEST SERIES</b><small>Student Learning Hub</small></div></a>
   <nav><a href="index.html#tests">Test Series</a><a href="syllabus.html">Syllabus</a><a href="index.html">Home</a></nav>
@@ -150,5 +151,6 @@
 <footer>© <span id="year"></span> UK Test Series. <a href="index.html">Home</a></footer>
 <script type="module" src="firebase.js?v=20261130-hub1"></script>
 <script type="module" src="learning-hub.js?v=20261201-savedprint1"></script>
+<script type="module" src="auth-guard.js?v=20261204-login-gate1"></script>
 </body>
 </html>

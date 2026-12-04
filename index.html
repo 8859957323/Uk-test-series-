@@ -1,6 +1,16 @@
 <!doctype html>
 <html lang="hi">
+<!-- Login gate: content remains hidden until Firebase confirms the session. -->
 <head>
+<style>
+body.ukts-auth-pending > :not(#loginBox):not(script):not(style){visibility:hidden!important}
+body.ukts-auth-pending #loginBox{display:none!important}
+body.ukts-logged-out > :not(#loginBox):not(script):not(style){display:none!important}
+body.ukts-logged-in #loginBox{display:none!important}
+#loginBox{max-width:560px;margin:8vh auto!important;padding:28px!important;border:1px solid #dbe5ef;box-shadow:0 12px 36px #102b4e18}
+#loginBox h2{color:#12315a;margin-top:0}
+#loginBox .auth-gate-note{color:#526579;line-height:1.7}
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Uttarakhand Test Series | UKPSC, UKSSSC & All Exams</title>
@@ -38,7 +48,7 @@
 <link rel="stylesheet" href="style.css?v=20261201-reports1">
 <meta name="google-site-verification" content="WQZLhB_Txagcqfl2fJfeyl8c9XESPlwjs1WmoBXGS6o" />
 </head>
-<body>
+<body class="ukts-auth-pending">
 <a class="skip-link" href="#main-content">मुख्य सामग्री पर जाएँ</a>
 <header class="top">
   <div class="brand"><span class="logo">UK</span><div><b>UK EDUCATION</b><small>Learn • Practice • Succeed</small></div></div>
@@ -124,6 +134,7 @@
 <script src="config.js?v=20261201-upi2"></script><script src="junior-assistant-questions.js?v=20261130-ukja100"></script>
   <script src="uksssc-scaler-questions.js?v=20261201-scaler100"></script><script src="app.js?v=20261202-cardfix1"></script>
   <script type="module" src="firebase.js?v=20261201-scaler1"></script>
+  <script type="module" src="auth-guard.js?v=20261204-login-gate1"></script>
   <script type="module" src="student-tests.js?v=20261130-list1"></script>
   <div id="studentDashboard" style="display:none;padding:20px;background:#f1f5f9;border-radius:12px;margin:15px">
   <div class="dashboard-heading">
@@ -232,6 +243,8 @@
 </section>
 
 <div id="loginBox" style="padding:20px;text-align:center;background:white;margin:20px;border-radius:12px">
+  <span class="tag">STUDENT ACCESS</span>
+  <p class="auth-gate-note">UK Test Series के Test Series, Vacancy, Syllabus और Student Tools देखने के लिए पहले Login करें या नया Registration बनाएँ।</p>
   <h2>Student Login / Register</h2>
   <label class="auth-label" for="loginName">पूरा नाम (Registration के लिए)</label>
   <input id="loginName" type="text" autocomplete="name" aria-label="पूरा नाम" placeholder="विद्यार्थी का पूरा नाम (अनिवार्य)" required style="padding:12px;width:90%;margin:8px">
