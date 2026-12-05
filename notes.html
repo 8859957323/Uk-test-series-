@@ -11,6 +11,7 @@
 .history-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.history-tools input{flex:1;min-width:220px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}.history-tools button{border:0;border-radius:10px;padding:12px 16px;background:#12315a;color:white;font-weight:700}.history-topic{border:1px solid #dbe3ee;border-radius:12px;padding:16px;margin:16px 0}.history-topic h3{color:#12315a;margin-top:0}.history-topic h4{margin:16px 0 6px;color:#334155}.history-topic ul{padding-left:22px}.history-topic li{margin:7px 0;line-height:1.65}
 @media print{header,footer,.notes-actions,.no-print{display:none!important}body.print-hindi #general-notes,body.print-hindi #uk-notes,body.print-gs #hindi-notes,body.print-gs #uk-notes,body.print-uk #hindi-notes,body.print-uk #general-notes{display:none!important}.notes-wrap{max-width:none;margin:0;padding:0}.notes-hero,.notes-card{break-inside:avoid;border:0;box-shadow:none;margin:0 0 12px;padding:12px}.notes-card{break-inside:auto}body{background:white;color:#111;font-size:11pt}h1,h2,h3{break-after:avoid}a{color:#111;text-decoration:none}}
 
+#ukNotesFontControls .notes-actions{margin:10px 0 0}#ukNotesFontControls button{min-width:58px;background:#12315a;color:#fff;border:0;border-radius:9px;padding:9px 13px;font-weight:700;cursor:pointer}#ukNotesFontControls button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 .progress-btn{border:1px solid #a7c5e8;border-radius:9px;padding:8px 11px;background:#eff6ff;color:#12315a;font-weight:700;cursor:pointer;margin:8px 6px 8px 0}.progress-btn.is-done{background:#dcfce7;border-color:#86efac;color:#166534}
 .bookmark-btn{border:1px solid #cbd5e1;border-radius:9px;padding:8px 11px;background:#fff;color:#12315a;font-weight:700;cursor:pointer;margin:8px 0}.bookmark-btn.is-saved{background:#fff7d6;border-color:#eab308;color:#854d0e}.bookmark-list{margin:10px 0;padding:12px;border:1px solid #dbe3ee;border-radius:10px;background:#f8fafc}.bookmark-list a{display:block;margin:7px 0;color:#12315a;font-weight:600}.bookmark-list button{border:0;background:transparent;color:#b91c1c;text-decoration:underline;cursor:pointer}.bookmark-btn,.bookmark-list{font-size:.92rem}@media print{.bookmark-btn,.bookmark-list{display:none!important}}
 .notes-community-links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px;padding:10px 12px;background:#f1f7ff;border:1px solid #d7e7fb;border-radius:10px}
@@ -58,6 +59,11 @@
  <progress id="notesProgressBar" value="0" max="100" style="width:100%;height:14px"></progress>
  <p class="notes-meta">अध्याय पढ़ने के बाद उस पर “पढ़ लिया” दबाएँ।</p>
  <button type="button" id="resetProgress">प्रगति रीसेट करें</button>
+</div>
+<div class="bookmark-list no-print" id="ukNotesFontControls">
+ <b>🔎 पढ़ने का आकार</b>
+ <div class="notes-actions"><button type="button" id="fontSmaller" aria-label="अक्षर छोटे करें">A−</button><button type="button" id="fontReset">सामान्य</button><button type="button" id="fontLarger" aria-label="अक्षर बड़े करें">A+</button></div>
+ <p class="notes-meta" id="fontSizeStatus" aria-live="polite">सामान्य अक्षर आकार</p>
 </div>
 <div class="bookmark-list no-print" id="continueReading">
  <b>▶ पढ़ाई जारी रखें</b>
@@ -1753,6 +1759,19 @@
  }
  if(reset)reset.addEventListener("click",function(){completed={};try{localStorage.removeItem(key);}catch(e){}tracked.forEach(item=>{item.button.classList.remove("is-done");item.button.textContent="○ पढ़ लिया";item.button.setAttribute("aria-pressed","false");});render();});
  render();
+})();
+(function(){
+ const key="ukEducationNotesFontSizeV1";
+ const smaller=document.getElementById("fontSmaller"),larger=document.getElementById("fontLarger");
+ const reset=document.getElementById("fontReset"),status=document.getElementById("fontSizeStatus");
+ const content=document.querySelector(".notes-wrap");
+ if(!content||!smaller||!larger||!reset)return;
+ let size=100;try{const n=parseInt(localStorage.getItem(key),10);if(n>=90&&n<=130)size=n;}catch(e){}
+ function apply(){content.style.setProperty("--notes-reading-scale",size/100);content.querySelectorAll(".notes-card li,.notes-card p,.history-topic li,.history-topic p").forEach(function(el){el.style.fontSize=(size/100)+"em";});if(status)status.textContent=size===100?"सामान्य अक्षर आकार":"अक्षर आकार: "+size+"%";try{localStorage.setItem(key,String(size));}catch(e){}}
+ smaller.addEventListener("click",function(){size=Math.max(90,size-5);apply();});
+ larger.addEventListener("click",function(){size=Math.min(130,size+5);apply();});
+ reset.addEventListener("click",function(){size=100;apply();});
+ apply();
 })();
 (function(){
  const key="ukEducationLastReadV1";
