@@ -94,6 +94,21 @@ body.notes-dark{background:#111827!important;color:#e5e7eb!important}body.notes-
  </div>
  <p class="notes-meta" id="dailyReminderStatus" aria-live="polite">अभी रिमाइंडर बंद है।</p>
 </div>
+<div class="bookmark-list no-print" id="ukEducationWeeklyPlanner">
+ <b>📅 साप्ताहिक रिवीजन प्लानर</b>
+ <p class="notes-meta">सोमवार से रविवार तक हर दिन का पढ़ाई या रिवीजन लक्ष्य लिखें। आपका प्लान इसी ब्राउज़र में सेव रहेगा।</p>
+ <div id="weeklyPlannerFields">
+  <label for="weeklyPlanMon">सोमवार</label><input id="weeklyPlanMon" type="text" placeholder="जैसे: उत्तराखंड का इतिहास" style="width:100%;padding:9px;margin:4px 0 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit">
+  <label for="weeklyPlanTue">मंगलवार</label><input id="weeklyPlanTue" type="text" placeholder="आज का लक्ष्य लिखें" style="width:100%;padding:9px;margin:4px 0 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit">
+  <label for="weeklyPlanWed">बुधवार</label><input id="weeklyPlanWed" type="text" placeholder="आज का लक्ष्य लिखें" style="width:100%;padding:9px;margin:4px 0 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit">
+  <label for="weeklyPlanThu">गुरुवार</label><input id="weeklyPlanThu" type="text" placeholder="आज का लक्ष्य लिखें" style="width:100%;padding:9px;margin:4px 0 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit">
+  <label for="weeklyPlanFri">शुक्रवार</label><input id="weeklyPlanFri" type="text" placeholder="आज का लक्ष्य लिखें" style="width:100%;padding:9px;margin:4px 0 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit">
+  <label for="weeklyPlanSat">शनिवार</label><input id="weeklyPlanSat" type="text" placeholder="आज का लक्ष्य लिखें" style="width:100%;padding:9px;margin:4px 0 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit">
+  <label for="weeklyPlanSun">रविवार</label><input id="weeklyPlanSun" type="text" placeholder="आज का लक्ष्य लिखें" style="width:100%;padding:9px;margin:4px 0 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit">
+ </div>
+ <div class="notes-actions"><button type="button" id="saveWeeklyPlan">साप्ताहिक प्लान सेव करें</button><button type="button" id="clearWeeklyPlan">प्लान साफ़ करें</button></div>
+ <p class="notes-meta" id="weeklyPlanStatus" aria-live="polite">अपना साप्ताहिक लक्ष्य भरकर सेव करें।</p>
+</div>
 <div class="bookmark-list no-print" id="ukNotesThemeToggle">
  <b>🌙 पढ़ने की थीम</b>
  <div class="notes-actions"><button type="button" id="notesThemeButton" aria-pressed="false">डार्क मोड चालू करें</button></div>
@@ -2023,6 +2038,35 @@ function fallbackCopy(text){
 })();
 </script>
 <script>
+/* UK EDUCATION: weekly revision planner */
+(function(){
+ const ids=["weeklyPlanMon","weeklyPlanTue","weeklyPlanWed","weeklyPlanThu","weeklyPlanFri","weeklyPlanSat","weeklyPlanSun"];
+ const key="ukEducationWeeklyPlannerV1";
+ const save=document.getElementById("saveWeeklyPlan");
+ const clear=document.getElementById("clearWeeklyPlan");
+ const status=document.getElementById("weeklyPlanStatus");
+ if(!save||!clear||!status)return;
+ function readPlan(){try{return JSON.parse(localStorage.getItem(key)||"{}")||{};}catch(e){return {};}}
+ function loadPlan(){
+  const plan=readPlan();
+  ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value=typeof plan[id]==="string"?plan[id]:"";});
+  const count=ids.filter(id=>plan[id]&&plan[id].trim()).length;
+  status.textContent=count?"आपका प्लान सेव है — "+count+" दिन के लक्ष्य लिखे हुए हैं।":"अपना साप्ताहिक लक्ष्य भरकर सेव करें।";
+ }
+ save.addEventListener("click",function(){
+  const plan={};
+  ids.forEach(id=>{const el=document.getElementById(id);plan[id]=el?el.value.trim():"";});
+  try{localStorage.setItem(key,JSON.stringify(plan));}catch(e){status.textContent="सेव नहीं हो पाया। ब्राउज़र की स्टोरेज सेटिंग जाँचें।";return;}
+  const count=ids.filter(id=>plan[id]).length;
+  status.textContent="साप्ताहिक प्लान सेव हो गया — "+count+" दिन के लक्ष्य।";
+ });
+ clear.addEventListener("click",function(){
+  try{localStorage.removeItem(key);}catch(e){}
+  ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+  status.textContent="साप्ताहिक प्लान साफ़ कर दिया गया है।";
+ });
+ loadPlan();
+})();
 function downloadNotesPDF(){
  const title=document.title;
  document.title="UK EDUCATION - कनिष्ठ सहायक अध्ययन नोट्स";
