@@ -141,8 +141,9 @@
       <textarea id="noticesJson" rows="5" placeholder='[{"date":"2026-11-30","title":"नई सूचना","description":"संक्षिप्त विवरण","url":"https://official-site.gov.in/"}]'></textarea>
       <button class="primary" data-save-content="notices">Notices प्रकाशित करें</button>
       <label for="leaderboardJson">Public Leaderboard JSON</label>
-      <textarea id="leaderboardJson" rows="5" placeholder='[{"displayName":"विद्यार्थी 01","examName":"Mock Test","percent":90,"completedAt":1795996800000}]'></textarea>
+      <textarea id="leaderboardJson" rows="5" placeholder='[{"displayName":"विद्यार्थी 01","examName":"UKSSSC Junior Assistant Mock 1","percent":90,"completedAt":1795996800000},{"displayName":"विद्यार्थी 02","examName":"UKSSSC Junior Assistant Mock 1","percent":90,"completedAt":1795996800000}]'></textarea>
       <button class="primary" data-save-content="publicLeaderboard">Rank List प्रकाशित करें</button>
+      <p class="hub-note">हर विद्यार्थी का एक रिकॉर्ड रखें। समान examName वाले परिणामों की ही आपस में रैंक बनेगी; अधिक प्रतिशत पहले और बराबर प्रतिशत पर बराबर रैंक मिलेगी। Rank List Admin द्वारा प्रकाशित डेटा पर आधारित है, सभी Firebase रिजल्ट अपने-आप सार्वजनिक नहीं होते। केवल उपनाम/प्रदर्शित नाम डालें—UID, Email या फोन नंबर नहीं।</p>
       <p id="publisherStatus" class="hub-note" aria-live="polite"></p>
       <p class="hub-note">इन तीन सार्वजनिक डेटा पथों के लिए Firebase Realtime Database Rules में Public Read और केवल Admin Write की अनुमति अलग से सेट करनी होगी। <a href="firebase-rules-addon.txt" target="_blank" rel="noopener">नियमों का जोड़ने वाला snippet देखें</a>। अभी नियम न होने पर प्रकाशित/लोड करने में Permission Denied आ सकता है।</p>
     </section>
