@@ -59,6 +59,11 @@
  <p class="notes-meta">अध्याय पढ़ने के बाद उस पर “पढ़ लिया” दबाएँ।</p>
  <button type="button" id="resetProgress">प्रगति रीसेट करें</button>
 </div>
+<div class="bookmark-list no-print" id="continueReading">
+ <b>▶ पढ़ाई जारी रखें</b>
+ <p class="notes-meta" id="lastReadTitle">अभी कोई अध्याय शुरू नहीं किया गया है।</p>
+ <button type="button" id="resumeLastRead" disabled>आखिरी पढ़े अध्याय पर जाएँ</button>
+</div>
 <ul>
 <li><a href="#hindi-notes">भाग 1 – सामान्य हिंदी</a></li>
 <li><a href="#general-notes">भाग 2 – सामान्य ज्ञान एवं सामान्य अध्ययन</a></li>
@@ -1748,6 +1753,36 @@
  }
  if(reset)reset.addEventListener("click",function(){completed={};try{localStorage.removeItem(key);}catch(e){}tracked.forEach(item=>{item.button.classList.remove("is-done");item.button.textContent="○ पढ़ लिया";item.button.setAttribute("aria-pressed","false");});render();});
  render();
+})();
+(function(){
+ const key="ukEducationLastReadV1";
+ const title=document.getElementById("lastReadTitle");
+ const resume=document.getElementById("resumeLastRead");
+ const sections=Array.from(document.querySelectorAll(".notes-wrap > .notes-card:not(.notes-index):not(#paid-notes), .history-topic"));
+ if(!title||!resume||!sections.length)return;
+ let last=null;try{last=JSON.parse(localStorage.getItem(key)||"null");}catch(e){}
+ function showLast(){
+  const target=last&&document.getElementById(last.id);
+  if(target){title.textContent="आखिरी अध्याय: "+last.name;resume.disabled=false;}
+  else{title.textContent="अभी कोई अध्याय शुरू नहीं किया गया है।";resume.disabled=true;}
+ }
+ resume.addEventListener("click",function(){const target=last&&document.getElementById(last.id);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});});
+ function save(section){
+  const heading=section.querySelector(":scope > h2, :scope > h3");if(!heading)return;
+  last={id:section.id,name:heading.textContent.trim()};
+  try{localStorage.setItem(key,JSON.stringify(last));}catch(e){}
+  showLast();
+ }
+ if("IntersectionObserver" in window){
+  const observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){if(entry.isIntersecting)save(entry.target);});
+  },{root:null,rootMargin:"-15% 0px -65% 0px",threshold:0});
+  sections.forEach(function(section,index){if(!section.id)section.id="uk-education-bookmark-"+index;observer.observe(section);});
+ }else{
+  sections.forEach(function(section,index){if(!section.id)section.id="uk-education-bookmark-"+index;});
+  window.addEventListener("scroll",function(){let current=null;sections.forEach(function(section){if(section.getBoundingClientRect().top<window.innerHeight*.5)current=section;});if(current)save(current);},{passive:true});
+ }
+ showLast();
 })();
 (function(){
  const links=[
