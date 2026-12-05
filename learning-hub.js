@@ -189,6 +189,18 @@ async function setupAdmin(fb) {
     const admin=await fb.isAdmin();
     if(!admin)return;
     const panel=byId("admin-publisher");if(panel)panel.style.display="block";
+    const demoButton=byId("loadKanisthDemo");
+    if(demoButton){
+      demoButton.addEventListener("click",()=>{
+        const demoRows=[
+          {displayName:"डेमो विद्यार्थी 01",examName:"UKSSSC कनिष्ठ सहायक — 1st Mock",percent:92,completedAt:Date.now()},
+          {displayName:"डेमो विद्यार्थी 02",examName:"UKSSSC कनिष्ठ सहायक — 1st Mock",percent:86,completedAt:Date.now()},
+          {displayName:"डेमो विद्यार्थी 03",examName:"UKSSSC कनिष्ठ सहायक — 1st Mock",percent:78,completedAt:Date.now()}
+        ];
+        byId("leaderboardJson").value=JSON.stringify(demoRows,null,2);
+        byId("publisherStatus").textContent="काल्पनिक डेमो सूची भर दी गई है। इसे वास्तविक रैंक बताकर प्रकाशित न करें।";
+      });
+    }
     const addRank=byId("addRankEntry");
     if(addRank){
       addRank.addEventListener("click",()=>{
