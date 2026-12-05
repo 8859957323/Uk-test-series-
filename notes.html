@@ -14,13 +14,27 @@
 .notes-community-links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px;padding:10px 12px;background:#f1f7ff;border:1px solid #d7e7fb;border-radius:10px}
 .notes-community-links a{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.92rem;background:#166534;color:#fff}
 .notes-community-links a.telegram{background:#087eae}
-@media print{.notes-community-links{display:none!important}}
+
+.no-screen{display:none}
+.pdf-brand{align-items:center;gap:12px;padding:12px 16px;border-bottom:2px solid #12315a;margin:0 0 18px;color:#12315a}
+.pdf-logo{display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border-radius:10px;background:#12315a;color:#fff;font-size:18px;font-weight:900;letter-spacing:.5px}
+.pdf-brand b{display:block;font-size:18px;letter-spacing:.6px}
+.pdf-brand small{display:block;font-size:11px;color:#526174}
+@media print{
+ .no-screen{display:flex!important}
+ .notes-community-links{display:flex!important;gap:6px;padding:6px 0;margin:8px 0 12px;border:0;background:transparent}
+ .notes-community-links a{display:inline-block!important;color:#12315a!important;background:transparent!important;border:1px solid #9aa9bc;padding:4px 7px;font-size:9pt;text-decoration:underline!important}
+ .notes-community-links a:after{content:""}
+}
+
 </style>
 </head>
 <body class="ukts-auth-pending">
 <style>body.ukts-auth-pending{visibility:hidden!important}</style>
 <header class="top"><div class="brand"><span class="logo">UK</span><div><b>UK TEST SERIES</b><small>Prepare • Practice • Succeed</small></div></div><nav aria-label="मुख्य नेविगेशन"><a href="index.html">होम</a><a href="syllabus.html">Syllabus</a><a href="help.html">Help</a><a href="#history-notes">इतिहास नोट्स</a></nav></header>
 <main class="notes-wrap">
+<div class="pdf-brand no-screen" aria-label="UK Test Series PDF header"><span class="pdf-logo">UK</span><div><b>UK TEST SERIES</b><small>Prepare • Practice • Succeed</small></div></div>
+
 <section class="notes-hero">
 <span class="subject-tag">FREE STUDY NOTES • JUNIOR ASSISTANT</span>
 <h1>कनिष्ठ सहायक – सिलेबस आधारित रिवीजन नोट्स</h1>
@@ -1650,7 +1664,7 @@
   const heading=card.querySelector(":scope > h2, :scope > h3");
   if(!heading) return;
   const bar=document.createElement("div");
-  bar.className="notes-community-links no-print";
+  bar.className="notes-community-links";
   bar.setAttribute("aria-label","स्टडी कम्युनिटी लिंक");
   links.forEach(function(item){
    const a=document.createElement("a");
