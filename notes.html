@@ -116,6 +116,45 @@ body.notes-dark{background:#111827!important;color:#e5e7eb!important}body.notes-
  <div id="weeklyReportDays"></div>
  <p class="notes-meta">रिपोर्ट इसी ब्राउज़र में सेव होती है। यह टेस्ट के अंक नहीं, नोट्स में पूरे किए गए अध्यायों की गिनती है।</p>
 </div>
+<div class="bookmark-list no-print" id="ukEducationNotesQuiz">
+ <b>📝 नोट्स क्विज़ अभ्यास</b>
+ <p class="notes-meta">उत्तराखंड सामान्य ज्ञान के इन 5 अभ्यास प्रश्नों को हल करें और तुरंत अपना स्कोर देखें।</p>
+ <form id="notesQuizForm">
+  <fieldset style="border:0;padding:8px 0;border-bottom:1px solid #dbe3ee"><legend><b>1. उत्तराखंड राज्य का गठन कब हुआ?</b></legend>
+   <label><input type="radio" name="nq1" value="a"> 15 अगस्त 1947</label><br>
+   <label><input type="radio" name="nq1" value="b"> 9 नवम्बर 2000</label><br>
+   <label><input type="radio" name="nq1" value="c"> 26 जनवरी 1950</label><br>
+   <label><input type="radio" name="nq1" value="d"> 1 नवम्बर 2001</label>
+  </fieldset>
+  <fieldset style="border:0;padding:8px 0;border-bottom:1px solid #dbe3ee"><legend><b>2. उत्तरांचल का नाम बदलकर उत्तराखंड कब किया गया?</b></legend>
+   <label><input type="radio" name="nq2" value="a"> 2005</label><br>
+   <label><input type="radio" name="nq2" value="b"> 2006</label><br>
+   <label><input type="radio" name="nq2" value="c"> 2007</label><br>
+   <label><input type="radio" name="nq2" value="d"> 2008</label>
+  </fieldset>
+  <fieldset style="border:0;padding:8px 0;border-bottom:1px solid #dbe3ee"><legend><b>3. उत्तराखंड में कुल कितने जिले हैं?</b></legend>
+   <label><input type="radio" name="nq3" value="a"> 11</label><br>
+   <label><input type="radio" name="nq3" value="b"> 12</label><br>
+   <label><input type="radio" name="nq3" value="c"> 13</label><br>
+   <label><input type="radio" name="nq3" value="d"> 14</label>
+  </fieldset>
+  <fieldset style="border:0;padding:8px 0;border-bottom:1px solid #dbe3ee"><legend><b>4. उत्तराखंड में कितने प्रशासनिक मंडल हैं?</b></legend>
+   <label><input type="radio" name="nq4" value="a"> 1</label><br>
+   <label><input type="radio" name="nq4" value="b"> 2</label><br>
+   <label><input type="radio" name="nq4" value="c"> 3</label><br>
+   <label><input type="radio" name="nq4" value="d"> 4</label>
+  </fieldset>
+  <fieldset style="border:0;padding:8px 0"><legend><b>5. चिपको आंदोलन मुख्य रूप से किससे संबंधित था?</b></legend>
+   <label><input type="radio" name="nq5" value="a"> वन संरक्षण</label><br>
+   <label><input type="radio" name="nq5" value="b"> औद्योगिक विकास</label><br>
+   <label><input type="radio" name="nq5" value="c"> सिंचाई परियोजना</label><br>
+   <label><input type="radio" name="nq5" value="d"> सड़क निर्माण</label>
+  </fieldset>
+  <div class="notes-actions"><button type="submit">जवाब जमा करें</button><button type="button" id="resetNotesQuiz">दोबारा हल करें</button></div>
+ </form>
+ <p id="notesQuizResult" class="notes-meta" aria-live="polite">सभी प्रश्न हल करने के बाद जवाब जमा करें।</p>
+ <p class="notes-meta">यह अभ्यास क्विज़ है। आधिकारिक परीक्षा के प्रश्नपत्र का विकल्प नहीं।</p>
+</div>
 <div class="bookmark-list no-print" id="ukNotesThemeToggle">
  <b>🌙 पढ़ने की थीम</b>
  <div class="notes-actions"><button type="button" id="notesThemeButton" aria-pressed="false">डार्क मोड चालू करें</button></div>
@@ -2108,6 +2147,26 @@ function fallbackCopy(text){
   data[k]=ids;write(data);render();
  });
  render();
+})();
+/* UK EDUCATION: notes quick quiz */
+(function(){
+ const form=document.getElementById("notesQuizForm");
+ const result=document.getElementById("notesQuizResult");
+ const reset=document.getElementById("resetNotesQuiz");
+ if(!form||!result||!reset)return;
+ const answers={nq1:"b",nq2:"c",nq3:"c",nq4:"b",nq5:"a"};
+ form.addEventListener("submit",function(event){
+  event.preventDefault();
+  let score=0,unanswered=0;
+  Object.keys(answers).forEach(name=>{
+   const chosen=form.querySelector('input[name="'+name+'"]:checked');
+   if(!chosen)unanswered++;
+   else if(chosen.value===answers[name])score++;
+  });
+  if(unanswered){result.textContent="कृपया सभी 5 प्रश्नों के उत्तर दें। अभी "+unanswered+" प्रश्न बाकी हैं।";return;}
+  result.textContent="आपका स्कोर: "+score+" / 5। "+(score===5?"बहुत बढ़िया! सभी उत्तर सही हैं।":score>=3?"अच्छा प्रयास! गलत उत्तरों वाले विषय दोहराएँ।":"नोट्स दोबारा पढ़ें और फिर प्रयास करें।");
+ });
+ reset.addEventListener("click",function(){form.reset();result.textContent="क्विज़ रीसेट हो गया। फिर से प्रयास करें।";});
 })();
 function downloadNotesPDF(){
  const title=document.title;
