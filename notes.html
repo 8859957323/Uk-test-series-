@@ -2420,7 +2420,26 @@ function fallbackCopy(text){
   const fill=document.createElement("div");fill.style.cssText="height:100%;width:"+(total?completed/total*100:0)+"%;background:#16a34a;border-radius:20px";
   track.appendChild(fill);
   const caption=document.createElement("p");caption.className="notes-meta";caption.textContent="अध्याय कवरेज: "+(total?Math.round(completed/total*100):0)+"%";
-  overallStats.append(line,score,track,caption);
+  const weakTitle=document.createElement("h3");weakTitle.textContent="🎯 दोबारा पढ़ने वाले अध्याय";
+  weakTitle.style.margin="14px 0 6px";
+  const weakList=document.createElement("div");
+  const weak=Object.keys(banks).map(id=>({id,item:all[id],section:document.getElementById(id)}))
+   .filter(entry=>entry.item&&Number(entry.item.attempts)>0&&Number(entry.item.last)<7)
+   .sort((a,b)=>Number(a.item.last)-Number(b.item.last));
+  if(weak.length){
+   weak.forEach(entry=>{
+    const row=document.createElement("p");row.style.margin="5px 0";
+    const name=entry.section?.querySelector("h2,h3")?.textContent||entry.id;
+    const link=document.createElement("a");link.href="#"+entry.id;link.textContent=name.replace(/🔊.*/,"").trim();
+    row.append(link,document.createTextNode(" — पिछला स्कोर "+entry.item.last+"/10"));
+    weakList.appendChild(row);
+   });
+  }else{
+   const message=document.createElement("p");message.className="notes-meta";
+   message.textContent=completed?"अभी कोई अध्याय कमजोर सूची में नहीं है। शानदार प्रगति जारी रखें!":"क्विज़ देने के बाद 6/10 से कम स्कोर वाले अध्याय यहाँ दिखेंगे।";
+   weakList.appendChild(message);
+  }
+  overallStats.append(line,score,track,caption,weakTitle,weakList);
  }
  renderOverallProgress();
  Object.keys(banks).forEach(id=>{
