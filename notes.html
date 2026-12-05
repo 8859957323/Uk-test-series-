@@ -11,6 +11,7 @@
 .history-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.history-tools input{flex:1;min-width:220px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}.history-tools button{border:0;border-radius:10px;padding:12px 16px;background:#12315a;color:white;font-weight:700}.history-topic{border:1px solid #dbe3ee;border-radius:12px;padding:16px;margin:16px 0}.history-topic h3{color:#12315a;margin-top:0}.history-topic h4{margin:16px 0 6px;color:#334155}.history-topic ul{padding-left:22px}.history-topic li{margin:7px 0;line-height:1.65}
 @media print{header,footer,.notes-actions,.no-print{display:none!important}body.print-hindi #general-notes,body.print-hindi #uk-notes,body.print-gs #hindi-notes,body.print-gs #uk-notes,body.print-uk #hindi-notes,body.print-uk #general-notes{display:none!important}.notes-wrap{max-width:none;margin:0;padding:0}.notes-hero,.notes-card{break-inside:avoid;border:0;box-shadow:none;margin:0 0 12px;padding:12px}.notes-card{break-inside:auto}body{background:white;color:#111;font-size:11pt}h1,h2,h3{break-after:avoid}a{color:#111;text-decoration:none}}
 
+.bookmark-btn{border:1px solid #cbd5e1;border-radius:9px;padding:8px 11px;background:#fff;color:#12315a;font-weight:700;cursor:pointer;margin:8px 0}.bookmark-btn.is-saved{background:#fff7d6;border-color:#eab308;color:#854d0e}.bookmark-list{margin:10px 0;padding:12px;border:1px solid #dbe3ee;border-radius:10px;background:#f8fafc}.bookmark-list a{display:block;margin:7px 0;color:#12315a;font-weight:600}.bookmark-list button{border:0;background:transparent;color:#b91c1c;text-decoration:underline;cursor:pointer}.bookmark-btn,.bookmark-list{font-size:.92rem}@media print{.bookmark-btn,.bookmark-list{display:none!important}}
 .notes-community-links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px;padding:10px 12px;background:#f1f7ff;border:1px solid #d7e7fb;border-radius:10px}
 .notes-community-links a{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.92rem;background:#166534;color:#fff}
 .notes-community-links a.telegram{background:#087eae}
@@ -49,6 +50,7 @@
 <p class="notes-meta">नीचे दिए गए विषय पर टैप करके संबंधित नोट्स खोलें।</p>
 <div class="history-tools no-print" role="search" aria-label="सभी नोट्स खोजें"><input id="notesSearch" type="search" placeholder="सभी नोट्स में खोजें: जैसे कत्यूरी, नदियाँ, संविधान…" aria-label="सभी नोट्स में खोजें"><button type="button" id="clearNotesSearch">खाली करें</button></div>
 <p class="notes-meta no-print" id="notesSearchStatus" aria-live="polite">किसी भी शब्द से सभी अध्यायों में खोजें।</p>
+<div class="bookmark-list no-print" id="ukNotesBookmarks"><b>⭐ मेरे सेव किए हुए अध्याय</b><p class="notes-meta" id="bookmarkEmpty">अभी कोई अध्याय सेव नहीं है। किसी अध्याय पर ⭐ सेव करें।</p><div id="bookmarkItems"></div><button type="button" id="clearBookmarks">सभी बुकमार्क हटाएँ</button></div>
 <ul>
 <li><a href="#hindi-notes">भाग 1 – सामान्य हिंदी</a></li>
 <li><a href="#general-notes">भाग 2 – सामान्य ज्ञान एवं सामान्य अध्ययन</a></li>
@@ -1671,6 +1673,48 @@
 </main>
 <footer>© UK EDUCATION</footer>
 <script>
+(function(){
+ const storageKey="ukEducationNotesBookmarksV1";
+ const sections=Array.from(document.querySelectorAll(".notes-wrap > .notes-card:not(.notes-index):not(#paid-notes), .history-topic"));
+ const list=document.getElementById("bookmarkItems");
+ const empty=document.getElementById("bookmarkEmpty");
+ const clear=document.getElementById("clearBookmarks");
+ if(!list)return;
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(storageKey)||"{}")||{};}catch(e){saved={};}
+ sections.forEach(function(section,index){
+  const heading=section.querySelector(":scope > h2, :scope > h3");
+  if(!heading)return;
+  if(!section.id)section.id="uk-education-bookmark-"+index;
+  const button=document.createElement("button");
+  button.type="button";button.className="bookmark-btn no-print";
+  button.setAttribute("aria-pressed",saved[section.id]?"true":"false");
+  function paint(){const active=!!saved[section.id];button.classList.toggle("is-saved",active);button.textContent=active?"⭐ सेव किया गया":"☆ बुकमार्क करें";button.setAttribute("aria-pressed",active?"true":"false");}
+  button.addEventListener("click",function(){
+   if(saved[section.id])delete saved[section.id];
+   else saved[section.id]=heading.textContent.trim();
+   try{localStorage.setItem(storageKey,JSON.stringify(saved));}catch(e){}
+   paint();renderList();
+  });
+  heading.insertAdjacentElement("afterend",button);paint();
+ });
+ function renderList(){
+  list.textContent="";
+  const entries=Object.keys(saved).filter(id=>document.getElementById(id));
+  if(empty)empty.hidden=entries.length>0;
+  entries.forEach(function(id){
+   const a=document.createElement("a");a.href="#"+id;a.textContent="⭐ "+saved[id];
+   a.addEventListener("click",function(){const target=document.getElementById(id);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});});
+   list.appendChild(a);
+  });
+ }
+ if(clear)clear.addEventListener("click",function(){
+  saved={};try{localStorage.removeItem(storageKey);}catch(e){}
+  sections.forEach(function(section){const b=section.querySelector(":scope > .bookmark-btn");if(b){b.classList.remove("is-saved");b.textContent="☆ बुकमार्क करें";b.setAttribute("aria-pressed","false");}});
+  renderList();
+ });
+ renderList();
+})();
 (function(){
  const links=[
   {label:"WhatsApp Group",url:"https://chat.whatsapp.com/HlvZuhw7pCWEqe6mfCuV7R?s=cl&p=a&iam=2",cls:""},
