@@ -9,7 +9,20 @@
 <style>
 .notes-wrap{max-width:980px;margin:28px auto;padding:0 16px}.notes-hero,.notes-card{background:#fff;border:1px solid #dbe3ee;border-radius:16px;padding:22px;margin:16px 0}.notes-hero{background:linear-gradient(135deg,#eff6ff,#f8fafc)}.notes-card h2{margin-top:0;color:#12315a}.notes-card h3{margin:18px 0 6px}.notes-card li{margin:7px 0;line-height:1.65}.notes-meta{color:#526174;font-size:.94rem}.notes-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.notes-actions button,.notes-actions a{border:0;border-radius:10px;padding:12px 16px;text-decoration:none;cursor:pointer;font-weight:700;background:#12315a;color:white}.notes-actions a.secondary{background:#e8eef7;color:#12315a}.note-warning{background:#fff7ed;border-left:4px solid #f59e0b;padding:12px;border-radius:8px}.subject-tag{display:inline-block;padding:5px 10px;border-radius:20px;background:#e8eef7;color:#12315a;font-size:.85rem;font-weight:700}
 .history-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.history-tools input{flex:1;min-width:220px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}.history-tools button{border:0;border-radius:10px;padding:12px 16px;background:#12315a;color:white;font-weight:700}.history-topic{border:1px solid #dbe3ee;border-radius:12px;padding:16px;margin:16px 0}.history-topic h3{color:#12315a;margin-top:0}.history-topic h4{margin:16px 0 6px;color:#334155}.history-topic ul{padding-left:22px}.history-topic li{margin:7px 0;line-height:1.65}
-@media print{header,footer,.notes-actions,.no-print{display:none!important}body.print-hindi #general-notes,body.print-hindi #uk-notes,body.print-gs #hindi-notes,body.print-gs #uk-notes,body.print-uk #hindi-notes,body.print-uk #general-notes{display:none!important}.notes-wrap{max-width:none;margin:0;padding:0}.notes-hero,.notes-card{break-inside:avoid;border:0;box-shadow:none;margin:0 0 12px;padding:12px}.notes-card{break-inside:auto}body{background:white;color:#111;font-size:11pt}h1,h2,h3{break-after:avoid}a{color:#111;text-decoration:none}}
+@page{size:A4;margin:14mm 13mm 16mm}
+@media print{
+ html,body{background:#fff!important;color:#111!important}
+ body{font-family:Arial,"Noto Sans Devanagari",sans-serif;font-size:10.5pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,footer,.notes-actions,.no-print,button{display:none!important}
+ .notes-wrap{max-width:none!important;margin:0!important;padding:0!important}
+ .notes-hero,.notes-card{background:#fff!important;color:#111!important;break-inside:auto;border:0!important;box-shadow:none!important;margin:0 0 10px!important;padding:8px 0!important}
+ .notes-hero{border-bottom:1px solid #94a3b8!important;margin-bottom:14px!important;padding-bottom:12px!important}
+ .notes-card h2,.history-topic h3,.history-topic h4,h1,h2,h3{color:#111!important;break-after:avoid}
+ .history-topic,fieldset,table,tr,img{break-inside:avoid}
+ p,li{orphans:3;widows:3}
+ a{color:#111!important;text-decoration:none!important}
+ body.print-hindi #general-notes,body.print-hindi #uk-notes,body.print-gs #hindi-notes,body.print-gs #uk-notes,body.print-uk #hindi-notes,body.print-uk #general-notes{display:none!important}
+}
 
 body.notes-dark{background:#111827!important;color:#e5e7eb!important}body.notes-dark .notes-hero,body.notes-dark .notes-card,body.notes-dark .history-topic,body.notes-dark .bookmark-list{background:#1f2937!important;color:#e5e7eb!important;border-color:#475569!important}body.notes-dark .notes-card h2,body.notes-dark .history-topic h3,body.notes-dark .history-topic h4,body.notes-dark a{color:#bfdbfe!important}body.notes-dark .notes-meta{color:#cbd5e1!important}body.notes-dark .notes-community-links{background:#273449!important;border-color:#475569!important}body.notes-dark .note-warning{background:#3b3020!important;color:#fef3c7!important}body.notes-dark .history-tools input{background:#111827!important;color:#f9fafb!important;border-color:#64748b!important}body.notes-dark .subject-tag{background:#334155!important;color:#dbeafe!important}#ukNotesThemeToggle button{border:0;border-radius:9px;padding:10px 14px;background:#12315a;color:#fff;font-weight:700;cursor:pointer}
 #ukNotesFontControls .notes-actions{margin:10px 0 0}#ukNotesFontControls button{min-width:58px;background:#12315a;color:#fff;border:0;border-radius:9px;padding:9px 13px;font-weight:700;cursor:pointer}#ukNotesFontControls button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
@@ -54,8 +67,8 @@ body.notes-dark{background:#111827!important;color:#e5e7eb!important}body.notes-
 <h1>कनिष्ठ सहायक – सिलेबस आधारित रिवीजन नोट्स</h1>
 <p class="notes-meta">UKSSSC कनिष्ठ सहायक / अन्य इंटरमीडिएट स्तरीय पद • अध्ययन-सार • संस्करण: 01 दिसम्बर 2026</p>
 <p>इन नोट्स को आधिकारिक पाठ्यक्रम के प्रमुख खंडों के अनुसार व्यवस्थित किया गया है। ये स्वयं तैयार किए गए अध्ययन-सहायक नोट्स हैं, आधिकारिक प्रश्नपत्र या आयोग द्वारा जारी अध्ययन सामग्री नहीं।</p>
-<div class="notes-actions no-print"><button type="button" onclick="downloadNotesPDF()">📄 PDF सेव करें</button><a class="secondary" href="syllabus.html">पूरा सिलेबस देखें</a></div>
-<p class="note-warning no-print"><b>PDF सेव करने का तरीका:</b> PDF सेव करें दबाएँ। Print विकल्प में “Save as PDF” चुनकर अपने मोबाइल में सेव करें।</p>
+<div class="notes-actions no-print"><button type="button" onclick="downloadNotesPDF()">📄 सभी नोट्स PDF में सेव करें</button><a class="secondary" href="syllabus.html">पूरा सिलेबस देखें</a></div>
+<p class="note-warning no-print"><b>PDF सेव करने का तरीका:</b> “सभी नोट्स PDF में सेव करें” दबाएँ। प्रिंट स्क्रीन में “Save as PDF” चुनें और सेव करें। सभी अध्याय एक ही PDF में आएँगे।</p>
 </section>
 
 <section class="notes-card notes-index" aria-label="नोट्स विषय सूची">
@@ -2512,10 +2525,20 @@ function fallbackCopy(text){
  });
 })();
 function downloadNotesPDF(){
- const title=document.title;
- document.title="UK EDUCATION - कनिष्ठ सहायक अध्ययन नोट्स";
+ const oldTitle=document.title;
+ const oldClass=document.body.className;
+ const stamp=new Date().toLocaleDateString("hi-IN");
+ document.title="UK EDUCATION - कनिष्ठ सहायक अध्ययन नोट्स - "+stamp;
+ document.body.classList.remove("print-hindi","print-gs","print-uk");
+ document.body.classList.add("print-all-notes");
+ const restore=function(){
+  document.title=oldTitle;
+  document.body.className=oldClass;
+  window.removeEventListener("afterprint",restore);
+ };
+ window.addEventListener("afterprint",restore);
  window.print();
- setTimeout(function(){document.title=title;},1200);
+ setTimeout(restore,2500);
 }
 </script>
 <script>function printSubject(subject){document.body.classList.remove("print-hindi","print-gs","print-uk");document.body.classList.add("print-"+subject);window.print();setTimeout(function(){document.body.classList.remove("print-"+subject);},500);}</script>
