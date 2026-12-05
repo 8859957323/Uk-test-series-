@@ -2624,5 +2624,44 @@ document.addEventListener("DOMContentLoaded",function(){
 })();
 </script>
 <script type="module" src="auth-guard.js?v=20261204-login-gate1"></script>
+<script>
+/* UK EDUCATION: search and subject filters for notes */
+document.addEventListener("DOMContentLoaded",function(){
+ const main=document.querySelector(".notes-wrap");if(!main||document.getElementById("uk-notes-filter-panel"))return;
+ const sections=[...main.querySelectorAll(":scope > section[id]")].filter(s=>s.id!=="");
+ const panel=document.createElement("section");panel.id="uk-notes-filter-panel";panel.className="notes-card no-print";
+ const heading=document.createElement("h2");heading.textContent="🔎 नोट्स खोजें और विषय चुनें";
+ const search=document.createElement("input");search.type="search";search.id="ukNotesChapterSearch";search.placeholder="अध्याय या टॉपिक का नाम लिखें…";search.setAttribute("aria-label","अध्याय या टॉपिक खोजें");search.style.cssText="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;margin:8px 0";
+ const select=document.createElement("select");select.id="ukNotesSubjectFilter";select.setAttribute("aria-label","विषय के अनुसार फ़िल्टर");select.style.cssText="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;margin:4px 0 10px";
+ [["all","सभी विषय"],["hindi","सामान्य हिंदी"],["general","सामान्य अध्ययन"],["history","उत्तराखंड इतिहास"],["geography","उत्तराखंड भूगोल"],["uk","उत्तराखंड GK / अन्य"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;select.appendChild(option);});
+ const row=document.createElement("div");row.className="notes-actions";
+ const clear=document.createElement("button");clear.type="button";clear.textContent="फ़िल्टर हटाएँ";
+ const status=document.createElement("p");status.className="notes-meta";status.setAttribute("aria-live","polite");
+ row.appendChild(clear);panel.append(heading,search,select,row,status);
+ const first=sections[0];if(first)main.insertBefore(panel,first);else main.appendChild(panel);
+ function category(section){
+  const id=section.id.toLowerCase();
+  if(id==="hindi-notes")return "hindi";
+  if(id==="general-notes")return "general";
+  if(/history|freedom|gorkha|statehood|chipko|reform|fair|temple/.test(id))return "history";
+  if(/geography|peak|pass|valley|district|river|dam|irrigation|climate|soil|vegetation|disaster|nature/.test(id))return "geography";
+  if(id==="uk-notes"||id.startsWith("uk-"))return "uk";
+  return "all";
+ }
+ function apply(){
+  const q=search.value.trim().toLocaleLowerCase("hi");
+  const subject=select.value;let shown=0;
+  sections.forEach(section=>{
+   const matchesText=!q||((section.innerText||section.textContent||"").toLocaleLowerCase("hi").includes(q));
+   const matchesSubject=subject==="all"||category(section)===subject||(subject==="uk"&&category(section)==="all");
+   const visible=matchesText&&matchesSubject;section.hidden=!visible;if(visible)shown++;
+  });
+  status.textContent=shown+" अध्याय/भाग दिख रहे हैं।";
+ }
+ search.addEventListener("input",apply);select.addEventListener("change",apply);
+ clear.addEventListener("click",()=>{search.value="";select.value="all";apply();search.focus();});
+ apply();
+});
+</script>
 </body>
 </html>
