@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>महत्वपूर्ण पुस्तकें एवं लेखक | UK EDUCATION</title>
+<meta name="description" content="प्रतियोगी परीक्षाओं के लिए महत्वपूर्ण पुस्तकें एवं उनके लेखक। विषयवार हिंदी अध्ययन नोट्स।">
+<meta name="theme-color" content="#12315a">
+<link rel="stylesheet" href="style.css">
+<style>
+.book-wrap{max-width:1050px;margin:28px auto;padding:0 16px}
+.book-hero,.book-panel{background:#fff;border:1px solid #dbe3ee;border-radius:18px;padding:clamp(18px,3vw,28px);margin:16px 0;box-shadow:0 8px 24px rgba(15,35,65,.05)}
+.book-hero{background:linear-gradient(135deg,#eef5ff,#fff 70%);border-top:5px solid #12315a}
+.book-kicker{display:inline-block;background:#e5eefb;color:#12315a;padding:6px 11px;border-radius:99px;font-size:.82rem;font-weight:800;letter-spacing:.03em}
+.book-hero h1{color:#12315a;line-height:1.25;margin:12px 0}
+.book-muted{color:#64748b;line-height:1.7}
+.book-tools{display:grid;grid-template-columns:1fr minmax(170px,240px);gap:10px;margin:16px 0}
+.book-tools input,.book-tools select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}
+.book-table-wrap{overflow-x:auto;border:1px solid #dbe3ee;border-radius:12px}
+.book-table{width:100%;border-collapse:collapse;min-width:540px}
+.book-table th{background:#12315a;color:#fff;text-align:left}
+.book-table th,.book-table td{padding:13px 15px;border-bottom:1px solid #e2e8f0}
+.book-table tbody tr:nth-child(even){background:#f8fafc}
+.book-table tbody tr:hover{background:#eef5ff}
+.book-number{color:#64748b;font-variant-numeric:tabular-nums;width:58px}
+.book-author{font-weight:700;color:#172554}
+.book-count{font-size:.9rem;color:#64748b;margin:8px 0}
+.book-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.book-actions a,.book-actions button{display:inline-block;border:0;border-radius:10px;padding:11px 15px;background:#12315a;color:#fff;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
+.book-actions .light{background:#e8eef7;color:#12315a}
+.book-note{padding:13px 15px;border-left:4px solid #d69e2e;background:#fff9e9;border-radius:8px;color:#59451a;line-height:1.65}
+.book-footer{font-size:.88rem;color:#64748b;border-top:1px solid #e2e8f0;padding-top:14px;margin-top:18px}
+@media(max-width:620px){.book-tools{grid-template-columns:1fr}.book-table th,.book-table td{padding:11px 10px}}
+@media print{header,footer,.no-print,.book-actions{display:none!important}body{background:#fff!important;color:#111!important}.book-wrap{max-width:none;margin:0;padding:0}.book-hero,.book-panel{box-shadow:none;border:0;padding:8px;margin:0}.book-hero{border-bottom:2px solid #12315a}.book-table th{background:#e8eef7!important;color:#111!important}.book-table tr{break-inside:avoid}.book-table-wrap{overflow:visible;border:1px solid #aaa}.book-table{min-width:0}.book-footer{color:#333}}
+</style>
+</head>
+<body class="ukts-auth-pending">
+<header class="top">
+  <div class="brand"><span class="logo">UK</span><div><b>UK EDUCATION</b><small>Prepare • Practice • Succeed</small></div></div>
+  <nav aria-label="मुख्य नेविगेशन"><a href="index.html">होम</a><a href="notes.html">सभी नोट्स</a><a href="syllabus.html">Syllabus</a></nav>
+</header>
+<main class="book-wrap">
+  <section class="book-hero">
+    <span class="book-kicker">COMPETITIVE EXAM QUICK REVISION</span>
+    <h1>महत्वपूर्ण पुस्तकें एवं उनके लेखक</h1>
+    <p class="book-muted">UKPSC • UKSSSC • SSC • Railway • Police • अन्य प्रतियोगी परीक्षाएँ</p>
+    <p>पुस्तक और लेखक से जुड़े महत्वपूर्ण तथ्यों को एक साफ़, खोजने योग्य और प्रिंट-फ्रेंडली सूची में व्यवस्थित किया गया है।</p>
+    <div class="book-actions no-print"><button type="button" onclick="window.print()">PDF / प्रिंट सेव करें</button><a class="light" href="notes.html">अन्य अध्ययन नोट्स</a></div>
+  </section>
+  <section class="book-panel">
+    <h2>पुस्तक–लेखक सूची</h2>
+    <p class="book-muted">पुस्तक या लेखक का नाम लिखकर सूची खोजें।</p>
+    <div class="book-tools no-print">
+      <input id="bookSearch" type="search" placeholder="पुस्तक या लेखक खोजें…" aria-label="पुस्तक या लेखक खोजें">
+      <select id="bookFilter" aria-label="विषय के अनुसार छाँटें">
+        <option value="all">सभी श्रेणियाँ</option>
+        <option value="modern">आधुनिक साहित्य</option>
+        <option value="ancient">प्राचीन एवं शास्त्रीय ग्रंथ</option>
+        <option value="history">इतिहास एवं अन्य</option>
+      </select>
+    </div>
+    <p id="bookCount" class="book-count" aria-live="polite">सूची लोड हो रही है…</p>
+    <div class="book-table-wrap">
+      <table class="book-table">
+        <thead><tr><th>क्र.</th><th>पुस्तक</th><th>लेखक</th><th>श्रेणी</th></tr></thead>
+        <tbody id="bookRows">
+          <tr data-category="modern"><td class="book-number">1</td><td>सबद (कबीर के पद)</td><td class="book-author">कबीरदास</td><td>आधुनिक साहित्य</td></tr>
+          <tr data-category="history"><td class="book-number">2</td><td>किताब-उल-हिंद</td><td class="book-author">अलबरूनी</td><td>इतिहास एवं अन्य</td></tr>
+          <tr data-category="modern"><td class="book-number">3</td><td>कुली (Coolie)</td><td class="book-author">मुल्कराज आनंद</td><td>आधुनिक साहित्य</td></tr>
+          <tr data-category="modern"><td class="book-number">4</td><td>अनटचेबल (Untouchable)</td><td class="book-author">मुल्कराज आनंद</td><td>आधुनिक साहित्य</td></tr>
+          <tr data-category="modern"><td class="book-number">5</td><td>कन्फेशन ऑफ ए लवर (Confession of a Lover)</td><td class="book-author">मुल्कराज आनंद</td><td>आधुनिक साहित्य</td></tr>
+          <tr data-category="modern"><td class="book-number">6</td><td>द डेथ ऑफ ए हीरो (The Death of a Hero)</td><td class="book-author">मुल्कराज आनंद</td><td>आधुनिक साहित्य</td></tr>
+          <tr data-category="modern"><td class="book-number">7</td><td>हिंदुइज्म (Hinduism)</td><td class="book-author">नीरद चंद्र चौधरी</td><td>आधुनिक साहित्य</td></tr>
+          <tr data-category="modern"><td class="book-number">8</td><td>ए पैसेज टू इंग्लैंड (A Passage to England)</td><td class="book-author">नीरद चंद्र चौधरी</td><td>आधुनिक साहित्य</td></tr>
+          <tr data-category="modern"><td class="book-number">9</td><td>ऑटोबायोग्राफी ऑफ एन अननोन इंडियन</td><td class="book-author">नीरद चंद्र चौधरी</td><td>आधुनिक साहित्य</td></tr>
+          <tr data-category="modern"><td class="book-number">10</td><td>कल्चर इन द वैनिटी बैग</td><td class="book-author">नीरद चंद्र चौधरी</td><td>आधुनिक साहित्य</td></tr>
+          <tr data-category="ancient"><td class="book-number">11</td><td>मुद्राराक्षस</td><td class="book-author">विशाखदत्त</td><td>प्राचीन एवं शास्त्रीय ग्रंथ</td></tr>
+          <tr data-category="ancient"><td class="book-number">12</td><td>अष्टाध्यायी</td><td class="book-author">पाणिनि</td><td>प्राचीन एवं शास्त्रीय ग्रंथ</td></tr>
+          <tr data-category="ancient"><td class="book-number">13</td><td>भगवद्गीता</td><td class="book-author">वेदव्यास (परंपरागत श्रेय)</td><td>प्राचीन एवं शास्त्रीय ग्रंथ</td></tr>
+          <tr data-category="ancient"><td class="book-number">14</td><td>महाभारत</td><td class="book-author">वेदव्यास (परंपरागत श्रेय)</td><td>प्राचीन एवं शास्त्रीय ग्रंथ</td></tr>
+          <tr data-category="ancient"><td class="book-number">15</td><td>मिताक्षरा</td><td class="book-author">विज्ञानेश्वर</td><td>प्राचीन एवं शास्त्रीय ग्रंथ</td></tr>
+          <tr data-category="ancient"><td class="book-number">16</td><td>राजतरंगिणी</td><td class="book-author">कल्हण</td><td>प्राचीन एवं शास्त्रीय ग्रंथ</td></tr>
+          <tr data-category="ancient"><td class="book-number">17</td><td>अर्थशास्त्र</td><td class="book-author">कौटिल्य (चाणक्य)</td><td>प्राचीन एवं शास्त्रीय ग्रंथ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="noBooks" class="book-muted" hidden>इस खोज से कोई पुस्तक नहीं मिली। दूसरा शब्द लिखकर देखें।</p>
+    <p class="book-footer">UK EDUCATION • अध्ययन सामग्री • वेबसाइट: https://8859957323.github.io/Uk-test-series-/</p>
+  </section>
+  <p class="book-note"><b>परीक्षा नोट:</b> प्राचीन ग्रंथों के लेखक-निर्धारण में कई बार परंपरागत श्रेय दिया जाता है। परीक्षा की तैयारी में आधिकारिक पाठ्यक्रम और मानक संदर्भ पुस्तकों से मिलान करें। स्रोत चित्र की कुछ प्रविष्टियों में शीर्षक/लेखक स्पष्ट या संदिग्ध थे; उन्हें बिना जाँच इस सूची में शामिल नहीं किया गया है।</p>
+</main>
+<footer>© <span id="year"></span> UK EDUCATION. All rights reserved.</footer>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+(function(){
+ const search=document.getElementById("bookSearch"),filter=document.getElementById("bookFilter"),rows=[...document.querySelectorAll("#bookRows tr")],count=document.getElementById("bookCount"),empty=document.getElementById("noBooks");
+ function apply(){
+  const q=search.value.trim().toLocaleLowerCase("hi"),cat=filter.value;let visible=0;
+  rows.forEach(row=>{const matchText=row.innerText.toLocaleLowerCase("hi").includes(q),matchCat=cat==="all"||row.dataset.category===cat;row.hidden=!(matchText&&matchCat);if(!row.hidden)visible++;});
+  count.textContent=visible+" पुस्तकें दिखाई जा रही हैं।";empty.hidden=visible!==0;
+ }
+ search.addEventListener("input",apply);filter.addEventListener("change",apply);apply();
+})();
+</script>
+<script type="module" src="auth-guard.js?v=20261204-login-gate1"></script>
+</body>
+</html>
