@@ -44,7 +44,7 @@ body{background:var(--uk-bg);color:#172033}
 @page{size:A4;margin:14mm}
 @media print{body{background:#fff!important;color:#111!important;font-size:10.5pt}header,footer,.no-print{display:none!important}.uknotes{max-width:none;margin:0;padding:0}.ukhero,.ukpanel{box-shadow:none;border:0;padding:8px 0;margin:0 0 12px}.ukhero{border-bottom:2px solid var(--uk-ink)}.uktable{min-width:0;font-size:9.5pt}.uktable th{background:#e8eef7!important;color:#142b4b!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.uktable tr,.ukfact,details{break-inside:avoid}.ukjump{display:none}}
 </style>
-</head>
+<style>.ukphoto-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ukphoto-grid figure{margin:0;border:1px solid var(--uk-line);border-radius:12px;overflow:hidden}.ukphoto-grid img{width:100%;height:210px;object-fit:cover;display:block}.ukphoto-grid figcaption{padding:10px;font-size:.85rem;line-height:1.5;color:var(--uk-muted)}.uk-flow{padding:16px;background:#f2f6fc;border:1px solid var(--uk-line);border-radius:13px;text-align:center}.uk-node{display:inline-block;padding:12px 15px;background:#17365d;color:white;border-radius:10px;font-weight:750;max-width:100%}.uk-node small{font-weight:500}.uk-down{font-size:22px;color:#1d4ed8;font-weight:900}.uk-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.uk-branches .uk-node{background:#e5eefb;color:#17365d;border:1px solid #c7d8ee}.uk-node-end{background:#24634b}@media(max-width:600px){.ukphoto-grid,.uk-branches{grid-template-columns:1fr}.ukphoto-grid img{height:190px}}@media print{.ukphoto-grid img{height:120px}}</style></head>
 <body class="ukts-auth-pending">
 <style>body.ukts-auth-pending{visibility:hidden!important}</style>
 <header class="top">
@@ -65,7 +65,19 @@ body{background:var(--uk-bg);color:#172033}
   <div class="ukfact"><b>13 जिले</b><span>2 मंडल</span></div>
  </div>
  <div class="ukjump no-print"><a href="#history">01 इतिहास पढ़ें</a><a href="#geography">02 भूगोल पढ़ें</a><a href="#gk">03 सामान्य ज्ञान</a><button class="ukbtn" onclick="window.print()">PDF / प्रिंट सेव करें</button></div>
-</section>
+<section class="ukpanel" aria-label="चित्र एवं अध्ययन फ्लोचार्ट">
+ <h2>चित्रों से समझें — उत्तराखंड</h2>
+ <div class="ukphoto-grid">
+  <figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Baijnath%20Temple%2C%20Uttrakhand%2C%20India.jpg?width=1000" alt="बागेश्वर का बैजनाथ मंदिर"><figcaption><b>बैजनाथ मंदिर, बागेश्वर</b><br><small>कत्यूरी स्थापत्य से जुड़ा ऐतिहासिक स्थल। स्रोत: Wikimedia Commons, Dhruvap.17 (CC BY-SA).</small></figcaption></figure>
+  <figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Panorama%20of%20Himalayas%20from%20Ranikhet%2C%20Uttarakhand%2C%20India.jpg?width=1200" alt="रानीखेत से हिमालय का दृश्य"><figcaption><b>रानीखेत से हिमालय का दृश्य</b><br><small>कुमाऊँ हिमालय की पर्वत श्रेणियाँ। स्रोत: Wikimedia Commons.</small></figcaption></figure>
+ </div>
+ <h3>उत्तराखंड अध्ययन — विषय प्रवाह-चित्र</h3>
+ <div class="uk-flow" role="img" aria-label="उत्तराखंड अध्ययन का फ्लोचार्ट">
+  <div class="uk-node">उत्तराखंड सामान्य अध्ययन</div><div class="uk-down">↓</div>
+  <div class="uk-branches"><div class="uk-node">इतिहास<br><small>कत्यूरी • चन्द • पंवार • राज्य आंदोलन</small></div><div class="uk-node">भूगोल<br><small>पर्वत • नदियाँ • जिले • जलवायु</small></div><div class="uk-node">सामान्य ज्ञान<br><small>संस्कृति • वन्यजीव • पर्यटन • प्रशासन</small></div></div>
+  <div class="uk-down">↓</div><div class="uk-node uk-node-end">तथ्य-पुनरावृत्ति → MCQ अभ्यास → परीक्षा तैयारी</div>
+ </div>
+</section></section>
 
 <section class="ukpanel" id="history">
  <h2>अध्याय 01 — उत्तराखंड का इतिहास</h2>
