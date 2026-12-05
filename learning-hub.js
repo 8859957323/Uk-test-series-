@@ -145,7 +145,7 @@ function renderLeaderboard(data) {
     const note=document.createElement("p");note.className="hub-note";note.textContent="रैंक इसी परीक्षा के प्रकाशित परिणामों के आधार पर है। समान प्रतिशत पर समान रैंक दी गई है।";
     section.append(heading,note);
     let previousPercent=null,previousRank=0;
-    rows.slice(0,50).forEach((row,index)=>{
+    rows.slice(0,10).forEach((row,index)=>{
       const percent=Number(row.percent);
       const rank=previousPercent!==null && percent===previousPercent ? previousRank : index+1;
       previousPercent=percent;previousRank=rank;
@@ -189,6 +189,28 @@ async function setupAdmin(fb) {
     const admin=await fb.isAdmin();
     if(!admin)return;
     const panel=byId("admin-publisher");if(panel)panel.style.display="block";
+    const addRank=byId("addRankEntry");
+    if(addRank){
+      addRank.addEventListener("click",()=>{
+        const exam=byId("rankExamName").value.trim();
+        const displayName=byId("rankDisplayName").value.trim();
+        const percent=Number(byId("rankPercent").value);
+        const dateValue=byId("rankDate").value;
+        const status=byId("publisherStatus");
+        if(!exam||!displayName||byId("rankPercent").value===""||!Number.isFinite(percent)||percent<0||percent>100){
+          status.textContent="परीक्षा का नाम, प्रदर्शित नाम और 0–100 के बीच सही प्रतिशत भरें।";return;
+        }
+        const textarea=byId("leaderboardJson");
+        let rows=[];
+        try{rows=textarea.value.trim()?JSON.parse(textarea.value):[];}catch(e){status.textContent="पहले Rank List JSON की गलती ठीक करें।";return;}
+        if(!Array.isArray(rows)){status.textContent="Rank List JSON में सूची (array) जरूरी है।";return;}
+        const completedAt=dateValue?new Date(dateValue+"T12:00:00").getTime():Date.now();
+        rows.push({displayName,examName:exam,percent:Number(percent.toFixed(2)),completedAt});
+        textarea.value=JSON.stringify(rows,null,2);
+        byId("rankExamName").value="";byId("rankDisplayName").value="";byId("rankPercent").value="";
+        status.textContent="विद्यार्थी सूची में जुड़ गया है। Rank List प्रकाशित करने के लिए नीचे वाला बटन दबाएँ।";
+      });
+    }
     panel.querySelectorAll("[data-save-content]").forEach(button=>{
       button.addEventListener("click",async()=>{
         const path=button.dataset.saveContent;
