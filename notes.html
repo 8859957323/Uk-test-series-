@@ -2168,6 +2168,52 @@ function fallbackCopy(text){
  });
  reset.addEventListener("click",function(){form.reset();result.textContent="क्विज़ रीसेट हो गया। फिर से प्रयास करें।";});
 })();
+/* UK EDUCATION: chapter-wise mini quizzes */
+(function(){
+ const banks={
+  "hindi-notes":[{q:"हिंदी किस लिपि में लिखी जाती है?",o:["रोमन","देवनागरी","गुरुमुखी","फारसी"],a:1}],
+  "general-notes":[{q:"भारतीय संविधान कब लागू हुआ?",o:["15 अगस्त 1947","26 जनवरी 1950","26 नवम्बर 1949","2 अक्टूबर 1950"],a:1}],
+  "uk-notes":[{q:"उत्तराखंड राज्य का गठन कब हुआ?",o:["9 नवम्बर 2000","1 नवम्बर 2000","15 अगस्त 2001","26 जनवरी 2000"],a:0}],
+  "history-notes":[{q:"कत्यूरी वंश का प्रमुख ऐतिहासिक केंद्र किस क्षेत्र में था?",o:["बैजनाथ/कार्तिकेयपुर","हरिद्वार","रुड़की","काशीपुर"],a:0}],
+  "gorkha-british-notes":[{q:"1815 के बाद कुमाऊँ-गढ़वाल के बड़े हिस्से पर किसका शासन स्थापित हुआ?",o:["मराठा","ब्रिटिश","मुगल","पुर्तगाली"],a:1}],
+  "freedom-movement-notes":[{q:"कुली-बेगार आंदोलन का प्रमुख संबंध किस क्षेत्र से है?",o:["कुमाऊँ","मालवा","बुंदेलखंड","मराठवाड़ा"],a:0}],
+  "statehood-movement-notes":[{q:"उत्तराखंड राज्य का गठन किस वर्ष हुआ?",o:["1998","1999","2000","2001"],a:2}],
+  "freedom-fighters-profiles":[{q:"वीर चन्द्र सिंह गढ़वाली किस ऐतिहासिक घटना से विशेष रूप से जुड़े हैं?",o:["पेशावर कांड","काकोरी कांड","चंपारण आंदोलन","बारडोली सत्याग्रह"],a:0}],
+  "chipko-and-folk-heroes":[{q:"रेणी गांव की महिलाओं के साथ चिपको आंदोलन में प्रमुख भूमिका किसने निभाई?",o:["गौरा देवी","सरोजिनी नायडू","लक्ष्मी सहगल","कमला नेहरू"],a:0}],
+  "social-reformers":[{q:"मौलाराम किस कला परंपरा से जुड़े थे?",o:["गढ़वाल चित्रकला","मधुबनी चित्रकला","पट्टचित्र","वारली चित्रकला"],a:0}],
+  "uttarakhand-fairs-temples":[{q:"पंच प्रयाग किससे संबंधित हैं?",o:["पाँच पर्वतीय दर्रे","पाँच नदियों के संगम","पाँच झीलें","पाँच मंदिर"],a:1}],
+  "uk-nature-geography":[{q:"जिम कॉर्बेट राष्ट्रीय उद्यान मुख्यतः किस जिले में स्थित है?",o:["नैनीताल और पौड़ी क्षेत्र","पिथौरागढ़","चमोली","उत्तरकाशी"],a:0}],
+  "uk-peaks-passes-valleys":[{q:"नंदा देवी किस प्रकार की भौगोलिक विशेषता है?",o:["नदी","पर्वत चोटी","झील","दर्रा"],a:1}],
+  "uk-districts-administration":[{q:"उत्तराखंड में कुल कितने जिले हैं?",o:["11","12","13","14"],a:2}],
+  "uk-economy-agriculture-industry-tourism":[{q:"उत्तराखंड की अर्थव्यवस्था में पर्यटन किस प्रकार का क्षेत्र है?",o:["सेवा क्षेत्र","केवल प्राथमिक क्षेत्र","केवल खनन","केवल विनिर्माण"],a:0}],
+  "uk-education-health-census-tribes":[{q:"भारत की जनगणना 2011 उत्तराखंड की किस प्रकार की जानकारी का प्रमुख आधिकारिक स्रोत है?",o:["जनसंख्या संबंधी आँकड़े","दैनिक मौसम","वर्तमान बाजार भाव","वर्तमान परीक्षा परिणाम"],a:0}],
+  "uk-rivers-dams-irrigation-water":[{q:"देवप्रयाग में किन नदियों का संगम होता है?",o:["भागीरथी और अलकनंदा","यमुना और टोंस","मंदाकिनी और पिंडर","काली और गोरी"],a:0}],
+  "uk-climate-soils-vegetation-disasters":[{q:"हिमालयी क्षेत्रों में भूस्खलन का जोखिम किससे बढ़ सकता है?",o:["ढलानों में अस्थिरता और भारी वर्षा","समतल मैदान","कम ऊँचाई","स्थिर चट्टानी सतह"],a:0}]
+ };
+ Object.keys(banks).forEach((id,index)=>{
+  const section=document.getElementById(id);if(!section)return;
+  const box=document.createElement("div");box.className="chapter-quiz no-print";
+  box.style.cssText="margin-top:18px;padding:14px;border:1px solid #cbd5e1;border-radius:12px;background:rgba(148,163,184,.08)";
+  const heading=document.createElement("b");heading.textContent="📝 अध्याय क्विज़";
+  const question=banks[id][0],p=document.createElement("p");p.textContent=question.q;
+  const form=document.createElement("form");form.setAttribute("data-chapter-quiz",id);
+  question.o.forEach((option,i)=>{
+   const label=document.createElement("label");label.style.cssText="display:block;padding:5px 0";
+   const input=document.createElement("input");input.type="radio";input.name="answer";input.value=String(i);
+   label.append(input,document.createTextNode(" "+option));form.appendChild(label);
+  });
+  const submit=document.createElement("button");submit.type="submit";submit.textContent="उत्तर जाँचें";
+  const status=document.createElement("p");status.className="notes-meta";status.setAttribute("aria-live","polite");status.textContent="एक विकल्प चुनें और उत्तर जाँचें।";
+  form.append(submit,status);box.append(heading,p,form);section.appendChild(box);
+  form.addEventListener("submit",function(event){
+   event.preventDefault();const selected=form.querySelector('input[name="answer"]:checked');
+   if(!selected){status.textContent="पहले एक विकल्प चुनें।";return;}
+   const correct=Number(selected.value)===question.a;
+   status.textContent=correct?"✅ सही उत्तर!":"❌ सही उत्तर: "+question.o[question.a];
+   status.style.fontWeight="600";
+  });
+ });
+})(); 
 function downloadNotesPDF(){
  const title=document.title;
  document.title="UK EDUCATION - कनिष्ठ सहायक अध्ययन नोट्स";
