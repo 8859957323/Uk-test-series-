@@ -31,6 +31,12 @@ body.notes-dark{background:#111827!important;color:#e5e7eb!important}body.notes-
  .notes-community-links a:after{content:""}
 }
 
+
+/* UK EDUCATION: chapter read-aloud */
+.read-aloud-btn{display:inline-flex;align-items:center;gap:6px;margin:8px 8px 8px 0;padding:9px 13px;border:1px solid #b8c8dc;border-radius:10px;background:#eef4fb;color:#12315a;font:inherit;font-weight:700;cursor:pointer}
+.read-aloud-btn:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.read-aloud-btn[aria-pressed="true"]{background:#12315a;color:#fff}
+@media(prefers-reduced-motion:reduce){.read-aloud-btn{scroll-behavior:auto}}
 </style>
 </head>
 <body class="ukts-auth-pending">
@@ -1899,6 +1905,49 @@ function fallbackCopy(text){
 })();
 </script>
 <script>function printSubject(subject){document.body.classList.remove("print-hindi","print-gs","print-uk");document.body.classList.add("print-"+subject);window.print();setTimeout(function(){document.body.classList.remove("print-"+subject);},500);}</script>
+<script>
+/* UK EDUCATION: Hindi chapter read-aloud */
+(function(){
+ const synth=window.speechSynthesis;
+ if(!synth)return;
+ let currentButton=null,currentUtterance=null;
+ function stopReading(){
+  synth.cancel();
+  if(currentButton){currentButton.textContent="🔊 पढ़कर सुनें";currentButton.setAttribute("aria-pressed","false");}
+  currentButton=null;currentUtterance=null;
+ }
+ function makeButton(section){
+  const heading=section.querySelector("h2,h3");
+  if(!heading||section.querySelector(":scope > .read-aloud-btn"))return;
+  const btn=document.createElement("button");
+  btn.type="button";btn.className="read-aloud-btn";btn.textContent="🔊 पढ़कर सुनें";
+  btn.setAttribute("aria-pressed","false");
+  btn.addEventListener("click",function(){
+   if(currentButton===btn&&synth.speaking){
+    if(synth.paused){synth.resume();btn.textContent="⏸ रोकें";}
+    else{synth.pause();btn.textContent="▶ जारी रखें";}
+    return;
+   }
+   stopReading();
+   const clone=section.cloneNode(true);
+   clone.querySelectorAll("button,a,.no-print").forEach(el=>el.remove());
+   const text=(clone.innerText||clone.textContent||"").replace(/\s+/g," ").trim();
+   if(!text){btn.textContent="पढ़ने के लिए सामग्री नहीं";return;}
+   const utterance=new SpeechSynthesisUtterance(text);
+   utterance.lang="hi-IN";utterance.rate=0.9;
+   currentButton=btn;currentUtterance=utterance;
+   btn.textContent="⏸ रोकें";btn.setAttribute("aria-pressed","true");
+   utterance.onend=utterance.onerror=function(){
+    if(currentButton===btn){btn.textContent="🔊 पढ़कर सुनें";btn.setAttribute("aria-pressed","false");currentButton=null;currentUtterance=null;}
+   };
+   synth.speak(utterance);
+  });
+  heading.insertAdjacentElement("afterend",btn);
+ }
+ document.querySelectorAll(".notes-wrap > .notes-card:not(.notes-index),.history-topic").forEach(makeButton);
+ window.addEventListener("pagehide",()=>synth.cancel());
+})();
+</script>
 <script type="module" src="auth-guard.js?v=20261204-login-gate1"></script>
 </body>
 </html>
