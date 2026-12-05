@@ -130,13 +130,33 @@ function renderNotices(data) {
 }
 function renderLeaderboard(data) {
   const node=byId("leaderboardList"); if(!node)return; node.replaceChildren();
-  const rows=asArray(data).filter(r=>r && Number.isFinite(Number(r.percent))).sort((a,b)=>Number(b.percent)-Number(a.percent)).slice(0,50);
-  if(!rows.length){showEmpty("leaderboardList","अभी Admin ने सार्वजनिक रैंक सूची प्रकाशित नहीं की है।");return;}
-  rows.forEach((row,index)=>{
-    const item=document.createElement("article");item.className="hub-item";
-    const title=document.createElement("h3");title.textContent="#"+(index+1)+" "+(row.displayName||"विद्यार्थी");
-    const detail=document.createElement("p");detail.textContent=(row.examName||"मॉक टेस्ट")+" • "+Number(row.percent)+"%";
-    item.append(title,detail);node.appendChild(item);
+  const valid=asArray(data).filter(r=>r && typeof r==="object" && Number.isFinite(Number(r.percent)) && Number(r.percent)>=0 && Number(r.percent)<=100);
+  const groups=new Map();
+  valid.forEach(row=>{
+    const exam=String(row.examName||"मॉक टेस्ट").trim()||"मॉक टेस्ट";
+    if(!groups.has(exam))groups.set(exam,[]);
+    groups.get(exam).push(row);
+  });
+  if(!groups.size){showEmpty("leaderboardList","अभी Admin ने सार्वजनिक रैंक सूची प्रकाशित नहीं की है।");return;}
+  [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],"hi")).forEach(([exam,rows])=>{
+    rows.sort((a,b)=>Number(b.percent)-Number(a.percent)||Number(a.completedAt||0)-Number(b.completedAt||0));
+    const section=document.createElement("section");section.className="hub-item leaderboard-exam";
+    const heading=document.createElement("h3");heading.textContent=exam+" — मेरिट सूची";
+    const note=document.createElement("p");note.className="hub-note";note.textContent="रैंक इसी परीक्षा के प्रकाशित परिणामों के आधार पर है। समान प्रतिशत पर समान रैंक दी गई है।";
+    section.append(heading,note);
+    let previousPercent=null,previousRank=0;
+    rows.slice(0,50).forEach((row,index)=>{
+      const percent=Number(row.percent);
+      const rank=previousPercent!==null && percent===previousPercent ? previousRank : index+1;
+      previousPercent=percent;previousRank=rank;
+      const item=document.createElement("div");item.className="hub-rank-row";
+      const badge=document.createElement("strong");badge.className="hub-rank-number";badge.textContent="#"+rank;
+      const details=document.createElement("div");details.className="hub-rank-details";
+      const name=document.createElement("b");name.textContent=String(row.displayName||"विद्यार्थी").slice(0,60);
+      const score=document.createElement("small");score.textContent=percent.toFixed(2)+"%"+(row.completedAt?" • "+new Date(Number(row.completedAt)).toLocaleDateString("hi-IN"):"");
+      details.append(name,score);item.append(badge,details);section.appendChild(item);
+    });
+    node.appendChild(section);
   });
 }
 
