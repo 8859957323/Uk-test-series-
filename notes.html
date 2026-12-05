@@ -11,6 +11,7 @@
 .history-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.history-tools input{flex:1;min-width:220px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}.history-tools button{border:0;border-radius:10px;padding:12px 16px;background:#12315a;color:white;font-weight:700}.history-topic{border:1px solid #dbe3ee;border-radius:12px;padding:16px;margin:16px 0}.history-topic h3{color:#12315a;margin-top:0}.history-topic h4{margin:16px 0 6px;color:#334155}.history-topic ul{padding-left:22px}.history-topic li{margin:7px 0;line-height:1.65}
 @media print{header,footer,.notes-actions,.no-print{display:none!important}body.print-hindi #general-notes,body.print-hindi #uk-notes,body.print-gs #hindi-notes,body.print-gs #uk-notes,body.print-uk #hindi-notes,body.print-uk #general-notes{display:none!important}.notes-wrap{max-width:none;margin:0;padding:0}.notes-hero,.notes-card{break-inside:avoid;border:0;box-shadow:none;margin:0 0 12px;padding:12px}.notes-card{break-inside:auto}body{background:white;color:#111;font-size:11pt}h1,h2,h3{break-after:avoid}a{color:#111;text-decoration:none}}
 
+.progress-btn{border:1px solid #a7c5e8;border-radius:9px;padding:8px 11px;background:#eff6ff;color:#12315a;font-weight:700;cursor:pointer;margin:8px 6px 8px 0}.progress-btn.is-done{background:#dcfce7;border-color:#86efac;color:#166534}
 .bookmark-btn{border:1px solid #cbd5e1;border-radius:9px;padding:8px 11px;background:#fff;color:#12315a;font-weight:700;cursor:pointer;margin:8px 0}.bookmark-btn.is-saved{background:#fff7d6;border-color:#eab308;color:#854d0e}.bookmark-list{margin:10px 0;padding:12px;border:1px solid #dbe3ee;border-radius:10px;background:#f8fafc}.bookmark-list a{display:block;margin:7px 0;color:#12315a;font-weight:600}.bookmark-list button{border:0;background:transparent;color:#b91c1c;text-decoration:underline;cursor:pointer}.bookmark-btn,.bookmark-list{font-size:.92rem}@media print{.bookmark-btn,.bookmark-list{display:none!important}}
 .notes-community-links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px;padding:10px 12px;background:#f1f7ff;border:1px solid #d7e7fb;border-radius:10px}
 .notes-community-links a{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.92rem;background:#166534;color:#fff}
@@ -51,6 +52,13 @@
 <div class="history-tools no-print" role="search" aria-label="सभी नोट्स खोजें"><input id="notesSearch" type="search" placeholder="सभी नोट्स में खोजें: जैसे कत्यूरी, नदियाँ, संविधान…" aria-label="सभी नोट्स में खोजें"><button type="button" id="clearNotesSearch">खाली करें</button></div>
 <p class="notes-meta no-print" id="notesSearchStatus" aria-live="polite">किसी भी शब्द से सभी अध्यायों में खोजें।</p>
 <div class="bookmark-list no-print" id="ukNotesBookmarks"><b>⭐ मेरे सेव किए हुए अध्याय</b><p class="notes-meta" id="bookmarkEmpty">अभी कोई अध्याय सेव नहीं है। किसी अध्याय पर ⭐ सेव करें।</p><div id="bookmarkItems"></div><button type="button" id="clearBookmarks">सभी बुकमार्क हटाएँ</button></div>
+<div class="bookmark-list no-print" id="ukNotesProgress">
+ <b>📚 मेरी अध्ययन प्रगति</b>
+ <p class="notes-meta" id="progressSummary" aria-live="polite">0 अध्याय पूरे • 0% प्रगति</p>
+ <progress id="notesProgressBar" value="0" max="100" style="width:100%;height:14px"></progress>
+ <p class="notes-meta">अध्याय पढ़ने के बाद उस पर “पढ़ लिया” दबाएँ।</p>
+ <button type="button" id="resetProgress">प्रगति रीसेट करें</button>
+</div>
 <ul>
 <li><a href="#hindi-notes">भाग 1 – सामान्य हिंदी</a></li>
 <li><a href="#general-notes">भाग 2 – सामान्य ज्ञान एवं सामान्य अध्ययन</a></li>
@@ -1714,6 +1722,32 @@
   renderList();
  });
  renderList();
+})();
+(function(){
+ const key="ukEducationNotesProgressV1";
+ const sections=Array.from(document.querySelectorAll(".notes-wrap > .notes-card:not(.notes-index):not(#paid-notes), .history-topic"));
+ const summary=document.getElementById("progressSummary");
+ const bar=document.getElementById("notesProgressBar");
+ const reset=document.getElementById("resetProgress");
+ let completed={};
+ try{completed=JSON.parse(localStorage.getItem(key)||"{}")||{};}catch(e){completed={};}
+ const tracked=[];
+ sections.forEach(function(section,index){
+  const heading=section.querySelector(":scope > h2, :scope > h3");if(!heading)return;
+  if(!section.id)section.id="uk-education-bookmark-"+index;
+  const button=document.createElement("button");button.type="button";button.className="progress-btn no-print";
+  function paint(){const done=!!completed[section.id];button.classList.toggle("is-done",done);button.textContent=done?"✓ पढ़ लिया":"○ पढ़ लिया";button.setAttribute("aria-pressed",done?"true":"false");}
+  button.addEventListener("click",function(){if(completed[section.id])delete completed[section.id];else completed[section.id]=true;try{localStorage.setItem(key,JSON.stringify(completed));}catch(e){}paint();render();});
+  heading.insertAdjacentElement("afterend",button);tracked.push({section,button});paint();
+ });
+ function render(){
+  const total=tracked.length;const done=tracked.filter(item=>!!completed[item.section.id]).length;
+  const percent=total?Math.round(done/total*100):0;
+  if(summary)summary.textContent=done+" / "+total+" अध्याय पूरे • "+percent+"% प्रगति";
+  if(bar)bar.value=percent;
+ }
+ if(reset)reset.addEventListener("click",function(){completed={};try{localStorage.removeItem(key);}catch(e){}tracked.forEach(item=>{item.button.classList.remove("is-done");item.button.textContent="○ पढ़ लिया";item.button.setAttribute("aria-pressed","false");});render();});
+ render();
 })();
 (function(){
  const links=[
