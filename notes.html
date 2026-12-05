@@ -54,7 +54,7 @@ body.notes-dark{background:#111827!important;color:#e5e7eb!important}body.notes-
 /* Branded print/PDF layout */
 .pdf-brand{display:none;align-items:center;gap:14px;padding:12px 0 16px;border-bottom:2px solid #12315a;margin-bottom:18px}.pdf-logo{display:inline-flex;width:52px;height:52px;align-items:center;justify-content:center;border-radius:12px;background:#12315a;color:#fff;font-size:22px;font-weight:900}.pdf-brand b{display:block;color:#12315a;font-size:20px}.pdf-brand small{display:block;color:#475569;margin-top:3px}.pdf-brand a{color:#12315a!important}
 @media print{.pdf-brand{display:flex!important}.read-aloud-btn{display:none!important}.notes-community-links{break-inside:avoid}.notes-hero{break-inside:avoid}.notes-card{orphans:3;widows:3}a[href^="https://t.me/"],a[href^="https://chat.whatsapp.com/"],a[href^="https://whatsapp.com/"]{overflow-wrap:anywhere}}
-</style>
+@media print{body.print-chapter .notes-wrap > :not(.pdf-brand):not([data-print-target="yes"]){display:none!important}body.print-chapter .notes-wrap > [data-print-target="yes"]{display:block!important}.chapter-pdf-btn{display:none!important}}\n</style>
 </head>
 <body class="ukts-auth-pending">
 <style>body.ukts-auth-pending{visibility:hidden!important}</style>
@@ -2540,6 +2540,44 @@ function downloadNotesPDF(){
  window.print();
  setTimeout(restore,2500);
 }
+</script>
+<script>
+/* UK EDUCATION: chapter-wise PDF print */
+function printChapterPDF(chapterId){
+ const section=document.getElementById(chapterId);
+ if(!section)return;
+ const oldTitle=document.title,oldClass=document.body.className;
+ const oldTargets=[...document.querySelectorAll("[data-print-target]")].map(el=>[el,el.getAttribute("data-print-target")]);
+ document.querySelectorAll("[data-print-target]").forEach(el=>el.removeAttribute("data-print-target"));
+ section.setAttribute("data-print-target","yes");
+ const heading=section.querySelector("h2,h3,h1");
+ const name=(heading?heading.textContent:"अध्याय").replace(/\\s+/g," ").trim().slice(0,90);
+ document.title="UK EDUCATION - "+name;
+ document.body.classList.add("print-chapter");
+ let restored=false;
+ const restore=function(){
+  if(restored)return;restored=true;
+  document.title=oldTitle;document.body.className=oldClass;
+  section.removeAttribute("data-print-target");
+  oldTargets.forEach(([el,value])=>el.setAttribute("data-print-target",value));
+  window.removeEventListener("afterprint",restore);
+ };
+ window.addEventListener("afterprint",restore);
+ window.print();
+ setTimeout(restore,3000);
+}
+document.addEventListener("DOMContentLoaded",function(){
+ document.querySelectorAll(".notes-wrap > section[id]").forEach(function(section){
+  if(section.querySelector(":scope > .chapter-pdf-btn"))return;
+  const btn=document.createElement("button");
+  btn.type="button";btn.className="chapter-pdf-btn no-print";
+  btn.textContent="📄 इस अध्याय की PDF सेव करें";
+  btn.addEventListener("click",function(){printChapterPDF(section.id);});
+  let actions=section.querySelector(":scope > .notes-actions");
+  if(!actions){actions=document.createElement("div");actions.className="notes-actions no-print";section.insertBefore(actions,section.firstChild);}
+  actions.appendChild(btn);
+ });
+});
 </script>
 <script>function printSubject(subject){document.body.classList.remove("print-hindi","print-gs","print-uk");document.body.classList.add("print-"+subject);window.print();setTimeout(function(){document.body.classList.remove("print-"+subject);},500);}</script>
 <script>
