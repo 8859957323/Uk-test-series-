@@ -47,6 +47,8 @@
 <section class="notes-card notes-index" aria-label="नोट्स विषय सूची">
 <h2>विषय सूची – सीधे अध्याय पर जाएँ</h2>
 <p class="notes-meta">नीचे दिए गए विषय पर टैप करके संबंधित नोट्स खोलें।</p>
+<div class="history-tools no-print" role="search" aria-label="सभी नोट्स खोजें"><input id="notesSearch" type="search" placeholder="सभी नोट्स में खोजें: जैसे कत्यूरी, नदियाँ, संविधान…" aria-label="सभी नोट्स में खोजें"><button type="button" id="clearNotesSearch">खाली करें</button></div>
+<p class="notes-meta no-print" id="notesSearchStatus" aria-live="polite">किसी भी शब्द से सभी अध्यायों में खोजें।</p>
 <ul>
 <li><a href="#hindi-notes">भाग 1 – सामान्य हिंदी</a></li>
 <li><a href="#general-notes">भाग 2 – सामान्य ज्ञान एवं सामान्य अध्ययन</a></li>
@@ -1702,6 +1704,37 @@ function fallbackCopy(text){
  try{document.execCommand("copy");alert("नोट्स कॉपी हो गए।");}catch(e){alert("कॉपी नहीं हो पाया। कृपया टेक्स्ट चुनकर कॉपी करें।");}
  area.remove();
 }
+(function(){
+ const input=document.getElementById("notesSearch");
+ const clear=document.getElementById("clearNotesSearch");
+ const status=document.getElementById("notesSearchStatus");
+ if(!input)return;
+ const cards=Array.from(document.querySelectorAll(".notes-wrap > .notes-card")).filter(card=>!card.classList.contains("notes-index"));
+ const historyCard=document.getElementById("history-notes");
+ const topics=historyCard?Array.from(historyCard.querySelectorAll(".history-topic")):[];
+ function runSearch(){
+  const q=input.value.trim().toLocaleLowerCase("hi");
+  let count=0;
+  cards.forEach(card=>{
+   if(card===historyCard){
+    let matched=0;
+    topics.forEach(topic=>{
+     const hit=!q||(topic.innerText+" "+(topic.dataset.search||"")).toLocaleLowerCase("hi").includes(q);
+     topic.hidden=!hit;if(hit&&q)matched++;
+    });
+    const cardHit=!q||matched>0||(historyCard.innerText.toLocaleLowerCase("hi").includes(q)&&matched===0);
+    card.hidden=!cardHit;
+    if(cardHit&&q)count+=matched||1;
+   }else{
+    const hit=!q||card.innerText.toLocaleLowerCase("hi").includes(q);
+    card.hidden=!hit;if(hit&&q)count++;
+   }
+  });
+  if(status)status.textContent=!q?"किसी भी शब्द से सभी अध्यायों में खोजें।":count+" संबंधित अध्याय/खंड मिले।";
+ }
+ input.addEventListener("input",runSearch);
+ if(clear)clear.addEventListener("click",function(){input.value="";runSearch();input.focus();});
+})();
 (function(){
  const input=document.getElementById("historySearch");if(!input)return;
  input.addEventListener("input",function(){
