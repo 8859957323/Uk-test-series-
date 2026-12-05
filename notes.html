@@ -83,6 +83,17 @@ body.notes-dark{background:#111827!important;color:#e5e7eb!important}body.notes-
  <progress id="dailyGoalBar" value="0" max="3" style="width:100%;height:14px"></progress>
  <p class="notes-meta" id="dailyGoalStatus">आज का लक्ष्य पूरा करने की कोशिश करें।</p>
 </div>
+<div class="bookmark-list no-print" id="ukNotesDailyReminder">
+ <b>🔔 दैनिक रिवीजन रिमाइंडर</b>
+ <p class="notes-meta">रोज़ नोट्स दोहराने का समय चुनें। रिमाइंडर पाने के लिए इस पेज को उस समय खुला रखें।</p>
+ <div class="notes-actions" style="align-items:center">
+  <label for="dailyReminderTime">समय</label>
+  <input id="dailyReminderTime" type="time" value="19:00" style="padding:10px;border:1px solid #cbd5e1;border-radius:9px;font:inherit">
+  <button type="button" id="saveDailyReminder">रिमाइंडर चालू करें</button>
+  <button type="button" id="disableDailyReminder">बंद करें</button>
+ </div>
+ <p class="notes-meta" id="dailyReminderStatus" aria-live="polite">अभी रिमाइंडर बंद है।</p>
+</div>
 <div class="bookmark-list no-print" id="ukNotesThemeToggle">
  <b>🌙 पढ़ने की थीम</b>
  <div class="notes-actions"><button type="button" id="notesThemeButton" aria-pressed="false">डार्क मोड चालू करें</button></div>
@@ -1959,6 +1970,56 @@ function fallbackCopy(text){
   store();render();
  });
  render();
+})();
+</script>
+<script>
+/* UK EDUCATION: daily revision reminder; works while this page remains open */
+(function(){
+ const key="ukEducationDailyReminderV1";
+ const timeInput=document.getElementById("dailyReminderTime");
+ const enable=document.getElementById("saveDailyReminder");
+ const disable=document.getElementById("disableDailyReminder");
+ const status=document.getElementById("dailyReminderStatus");
+ if(!timeInput||!enable||!disable||!status)return;
+ let settings=null,lastSent="";
+ try{settings=JSON.parse(localStorage.getItem(key)||"null");}catch(e){}
+ if(settings&&settings.time)timeInput.value=settings.time;
+ function showState(){
+  status.textContent=settings&&settings.enabled
+   ?"रिमाइंडर चालू है: रोज़ "+settings.time+" बजे। पेज खुला होना ज़रूरी है।"
+   :"अभी रिमाइंडर बंद है।";
+ }
+ enable.addEventListener("click",async function(){
+  if(!timeInput.value){status.textContent="कृपया रिमाइंडर का समय चुनें।";return;}
+  if(!("Notification" in window)){status.textContent="इस ब्राउज़र में नोटिफिकेशन उपलब्ध नहीं हैं।";return;}
+  let permission=Notification.permission;
+  if(permission==="default"){
+   try{permission=await Notification.requestPermission();}catch(e){permission="denied";}
+  }
+  if(permission!=="granted"){status.textContent="नोटिफिकेशन अनुमति नहीं मिली। ब्राउज़र सेटिंग में अनुमति दें।";return;}
+  settings={enabled:true,time:timeInput.value};
+  try{localStorage.setItem(key,JSON.stringify(settings));}catch(e){}
+  showState();
+ });
+ disable.addEventListener("click",function(){
+  settings={enabled:false,time:timeInput.value};
+  try{localStorage.setItem(key,JSON.stringify(settings));}catch(e){}
+  showState();
+ });
+ function checkReminder(){
+  if(!settings||!settings.enabled)return;
+  const now=new Date();
+  const date=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  const time=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+  const stamp=date+" "+time;
+  if(time===settings.time&&lastSent!==stamp&&Notification.permission==="granted"){
+   lastSent=stamp;
+   try{new Notification("UK EDUCATION – रिवीजन का समय",{body:"आज के नोट्स दोहराएँ और अपनी पढ़ाई की प्रगति बढ़ाएँ।"});}catch(e){}
+  }
+ }
+ showState();
+ checkReminder();
+ window.setInterval(checkReminder,15000);
 })();
 </script>
 <script>
