@@ -145,7 +145,7 @@ function renderLeaderboard(data) {
     const note=document.createElement("p");note.className="hub-note";note.textContent="रैंक इसी परीक्षा के प्रकाशित परिणामों के आधार पर है। समान प्रतिशत पर समान रैंक दी गई है।";
     section.append(heading,note);
     let previousPercent=null,previousRank=0;
-    rows.slice(0,10).forEach((row,index)=>{
+    rows.forEach((row,index)=>{
       const percent=Number(row.percent);
       const rank=previousPercent!==null && percent===previousPercent ? previousRank : index+1;
       previousPercent=percent;previousRank=rank;
