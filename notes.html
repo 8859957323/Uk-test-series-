@@ -109,6 +109,13 @@ body.notes-dark{background:#111827!important;color:#e5e7eb!important}body.notes-
  <div class="notes-actions"><button type="button" id="saveWeeklyPlan">साप्ताहिक प्लान सेव करें</button><button type="button" id="clearWeeklyPlan">प्लान साफ़ करें</button></div>
  <p class="notes-meta" id="weeklyPlanStatus" aria-live="polite">अपना साप्ताहिक लक्ष्य भरकर सेव करें।</p>
 </div>
+<div class="bookmark-list no-print" id="ukEducationWeeklyReport">
+ <b>📊 मेरी साप्ताहिक पढ़ाई रिपोर्ट</b>
+ <p class="notes-meta">“पढ़ लिया” बटन से दर्ज अध्यायों के आधार पर इस सप्ताह की प्रगति।</p>
+ <p id="weeklyReportSummary" aria-live="polite">इस सप्ताह अभी कोई प्रगति दर्ज नहीं है।</p>
+ <div id="weeklyReportDays"></div>
+ <p class="notes-meta">रिपोर्ट इसी ब्राउज़र में सेव होती है। यह टेस्ट के अंक नहीं, नोट्स में पूरे किए गए अध्यायों की गिनती है।</p>
+</div>
 <div class="bookmark-list no-print" id="ukNotesThemeToggle">
  <b>🌙 पढ़ने की थीम</b>
  <div class="notes-actions"><button type="button" id="notesThemeButton" aria-pressed="false">डार्क मोड चालू करें</button></div>
@@ -2066,6 +2073,41 @@ function fallbackCopy(text){
   status.textContent="साप्ताहिक प्लान साफ़ कर दिया गया है।";
  });
  loadPlan();
+})();
+/* UK EDUCATION: weekly study report */
+(function(){
+ const key="ukEducationWeeklyStudyLogV1";
+ const summary=document.getElementById("weeklyReportSummary");
+ const daysBox=document.getElementById("weeklyReportDays");
+ if(!summary||!daysBox)return;
+ const dayNames=["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+ function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+ function read(){try{return JSON.parse(localStorage.getItem(key)||"{}")||{};}catch(e){return {};}}
+ function write(data){try{localStorage.setItem(key,JSON.stringify(data));}catch(e){}}
+ function weekDates(){
+  const today=new Date(),monday=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  monday.setDate(monday.getDate()+(monday.getDay()===0?-6:1-monday.getDay()));
+  return Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);return d;});
+ }
+ function render(){
+  const data=read(),dates=weekDates();let total=0,html="";
+  dates.forEach(d=>{
+   const k=dateKey(d),ids=Array.isArray(data[k])?data[k]:[];
+   total+=ids.length;
+   html+='<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-bottom:1px solid #dbe3ee"><span>'+dayNames[d.getDay()]+' ('+String(d.getDate()).padStart(2,"0")+'/'+String(d.getMonth()+1).padStart(2,"0")+')</span><b>'+ids.length+' अध्याय</b></div>';
+  });
+  summary.textContent="इस सप्ताह अब तक "+total+" अध्याय पूरे किए गए।";
+  daysBox.innerHTML=html;
+ }
+ document.addEventListener("click",function(event){
+  const button=event.target.closest(".progress-btn");if(!button)return;
+  const section=button.closest(".notes-card,.history-topic");if(!section||!section.id)return;
+  const data=read(),k=dateKey(new Date()),ids=Array.isArray(data[k])?data[k]:[];
+  if(button.getAttribute("aria-pressed")==="true"){if(!ids.includes(section.id))ids.push(section.id);}
+  else{const index=ids.indexOf(section.id);if(index!==-1)ids.splice(index,1);}
+  data[k]=ids;write(data);render();
+ });
+ render();
 })();
 function downloadNotesPDF(){
  const title=document.title;
