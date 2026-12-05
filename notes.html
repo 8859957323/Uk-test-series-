@@ -2389,6 +2389,17 @@ function fallbackCopy(text){
  ["आपदा तैयारी में क्या शामिल है?","पूर्व चेतावनी और निकासी योजना|अफवाह फैलाना|जोखिम संकेतों की अनदेखी|आपात संपर्क छिपाना",0]
  ])
  };
+ const wrongKey="ukEducationWrongAnswers";
+ const wrongPanel=document.createElement("section");wrongPanel.className="notes-card no-print";wrongPanel.id="wrong-answer-notebook";wrongPanel.style.cssText="margin:18px 0;padding:16px;border:1px solid #cbd5e1;border-radius:14px";
+ const wrongTitle=document.createElement("h2");wrongTitle.textContent="📒 मेरी गलत प्रश्नों की कॉपी";
+ const wrongIntro=document.createElement("p");wrongIntro.className="notes-meta";wrongIntro.textContent="क्विज़ में गलत हुए प्रश्न यहाँ अपने-आप सेव होंगे। यह रिकॉर्ड इसी ब्राउज़र में रहेगा।";
+ const wrongList=document.createElement("div");wrongList.id="wrong-answer-list";
+ const clearWrong=document.createElement("button");clearWrong.type="button";clearWrong.textContent="गलत प्रश्नों की कॉपी साफ़ करें";
+ clearWrong.addEventListener("click",function(){localStorage.removeItem(wrongKey);renderWrongAnswers();});
+ wrongPanel.append(wrongTitle,wrongIntro,wrongList,clearWrong);
+ (document.querySelector(".notes-wrap")||document.body).appendChild(wrongPanel);
+ function renderWrongAnswers(){let items=[];try{items=JSON.parse(localStorage.getItem(wrongKey)||"[]");}catch(e){}wrongList.textContent="";if(!items.length){const empty=document.createElement("p");empty.className="notes-meta";empty.textContent="अभी कोई गलत प्रश्न सेव नहीं है।";wrongList.appendChild(empty);return;}const count=document.createElement("p");count.style.fontWeight="700";count.textContent="कुल गलत प्रश्न: "+items.length;wrongList.appendChild(count);items.slice().reverse().forEach((item,index)=>{const card=document.createElement("div");card.style.cssText="padding:10px 0;border-top:1px solid #dbe3ee";const q=document.createElement("p");q.style.fontWeight="700";q.textContent=(items.length-index)+". "+item.question;const chapter=document.createElement("p");chapter.className="notes-meta";chapter.textContent="अध्याय: "+item.chapterName;const answer=document.createElement("p");answer.textContent="आपका उत्तर: "+item.selected+" | सही उत्तर: "+item.correct;card.append(q,chapter,answer);wrongList.appendChild(card);});}
+ renderWrongAnswers();
  Object.keys(banks).forEach(id=>{
   const section=document.getElementById(id);if(!section)return;
   const questions=banks[id],box=document.createElement("div");box.className="chapter-quiz no-print";
@@ -2439,11 +2450,11 @@ function fallbackCopy(text){
     const chosen=form.querySelector('input[name="q'+index+'"]:checked');
     if(!chosen){unanswered++;return;}
     const correct=Number(chosen.value)===question.a;
-    if(correct)score++;
+    if(correct)score++;else wrongItems.push({question:question.q,selected:question.o[Number(chosen.value)],correct:question.o[question.a],chapterName:(section.querySelector("h2,h3")?.textContent||id).replace(/🔊.*/,"").trim()});
     else wrongItems.push({q:question.q,chosen:question.o[Number(chosen.value)],correct:question.o[question.a]});
     review.push((index+1)+". "+(correct?"सही":"गलत — सही उत्तर: "+question.o[question.a]));
    });
-   if(unanswered){result.textContent="कृपया सभी 10 प्रश्नों के उत्तर दें। अभी "+unanswered+" प्रश्न बाकी हैं।";return;}
+   if(unanswered){result.textContent="कृपया सभी 10 प्रश्नों के उत्तर दें। अभी "+unanswered+" प्रश्न बाकी हैं।";return;}\n   if(wrongItems.length){let saved=[];try{saved=JSON.parse(localStorage.getItem(wrongKey)||"[]");}catch(e){}wrongItems.forEach(item=>{if(!saved.some(x=>x.question===item.question&&x.chapterName===item.chapterName))saved.push(item);});try{localStorage.setItem(wrongKey,JSON.stringify(saved));}catch(e){}renderWrongAnswers();}
    let saved={};try{saved=JSON.parse(localStorage.getItem("ukEducationWrongAnswersV1")||"{}")||{};}catch(e){saved={};}
    Object.keys(saved).filter(key=>key.startsWith(id+"-")).forEach(key=>delete saved[key]);
    wrongItems.forEach(item=>{const index=questions.findIndex(q=>q.q===item.q);saved[id+"-"+index]=item;});
