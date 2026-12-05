@@ -1639,6 +1639,27 @@
 </main>
 <footer>© UK Test Series</footer>
 <script>
+(function(){
+ const links=[
+  {label:"WhatsApp Group",url:"https://chat.whatsapp.com/HlvZuhw7pCWEqe6mfCuV7R?s=cl&p=a&iam=2",cls:""},
+  {label:"Telegram Channel",url:"https://t.me/Uttrakjandfoundationbatch",cls:"telegram"},
+  {label:"Telegram Group",url:"https://t.me/Uttrakhandfoundationgroup",cls:"telegram"}
+ ];
+ document.querySelectorAll(".notes-card, .history-topic").forEach(function(card){
+  if(card.querySelector(":scope > .notes-community-links")) return;
+  const heading=card.querySelector(":scope > h2, :scope > h3");
+  if(!heading) return;
+  const bar=document.createElement("div");
+  bar.className="notes-community-links no-print";
+  bar.setAttribute("aria-label","स्टडी कम्युनिटी लिंक");
+  links.forEach(function(item){
+   const a=document.createElement("a");
+   a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.className=item.cls;
+   a.textContent=item.label;bar.appendChild(a);
+  });
+  heading.insertAdjacentElement("afterend",bar);
+ });
+})();
 function copyHistory(id){
  const el=document.getElementById(id); if(!el)return;
  const text=el.innerText;
