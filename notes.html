@@ -2432,10 +2432,16 @@ function fallbackCopy(text){
   const form=document.createElement("form");form.setAttribute("data-chapter-quiz",id);
   const result=document.createElement("div");result.className="notes-meta";result.setAttribute("aria-live","polite");
   const progress=document.createElement("p");progress.className="notes-meta";progress.style.cssText="margin:10px 0;padding:8px;border-radius:8px;background:rgba(59,130,246,.08)";
+  const historyBox=document.createElement("div");historyBox.className="quiz-attempt-history";historyBox.style.cssText="margin:8px 0;font-size:.92em";
   function renderProgress(){
    let all={};try{all=JSON.parse(localStorage.getItem("ukEducationQuizProgressV1")||"{}")||{};}catch(e){all={};}
    const item=all[id];
    progress.textContent=item?"📊 आपकी प्रगति — प्रयास: "+item.attempts+" | पिछला स्कोर: "+item.last+"/10 | सर्वश्रेष्ठ: "+item.best+"/10":"📊 अभी तक यह क्विज़ नहीं दिया गया है।";
+   historyBox.textContent="";
+   if(item&&Array.isArray(item.history)&&item.history.length){
+    const label=document.createElement("b");label.textContent="पिछली 5 कोशिशें:";historyBox.appendChild(label);
+    item.history.slice().reverse().forEach((entry,index)=>{const line=document.createElement("p");line.style.margin="5px 0";line.textContent=(index+1)+". "+entry.score+"/10 — "+entry.date;historyBox.appendChild(line);});
+   }
   }
   renderProgress();
   questions.forEach((question,index)=>{
@@ -2451,7 +2457,7 @@ function fallbackCopy(text){
   const actions=document.createElement("div");actions.className="notes-actions";
   const submit=document.createElement("button");submit.type="submit";submit.textContent="क्विज़ जमा करें";
   const reset=document.createElement("button");reset.type="button";reset.textContent="दोबारा हल करें";
-  actions.append(submit,reset);form.appendChild(actions);box.append(heading,intro,form,result,progress);section.appendChild(box);
+  actions.append(submit,reset);form.appendChild(actions);box.append(heading,intro,form,result,progress,historyBox);section.appendChild(box);
   form.addEventListener("submit",function(event){
    event.preventDefault();let score=0,unanswered=0,review=[],wrongItems=[];
    questions.forEach((question,index)=>{
@@ -2470,8 +2476,10 @@ function fallbackCopy(text){
    }catch(e){}
    try{
     let all=JSON.parse(localStorage.getItem("ukEducationQuizProgressV1")||"{}")||{};
-    const previous=all[id]||{attempts:0,best:0,last:0};
-    all[id]={attempts:previous.attempts+1,best:Math.max(previous.best,score),last:score};
+    const previous=all[id]||{attempts:0,best:0,last:0,history:[]};
+    const history=Array.isArray(previous.history)?previous.history.slice():[];
+    history.push({score:score,date:new Date().toLocaleString("hi-IN")});
+    all[id]={attempts:(Number(previous.attempts)||0)+1,best:Math.max(Number(previous.best)||0,score),last:score,history:history.slice(-5)};
     localStorage.setItem("ukEducationQuizProgressV1",JSON.stringify(all));
    }catch(e){}
    renderProgress();renderOverallProgress();
