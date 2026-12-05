@@ -2397,6 +2397,28 @@ function fallbackCopy(text){
   const intro=document.createElement("p");intro.className="notes-meta";intro.textContent="सभी प्रश्न हल करें। अंत में स्कोर और सही उत्तरों की समीक्षा मिलेगी।";
   const form=document.createElement("form");form.setAttribute("data-chapter-quiz",id);
   const result=document.createElement("div");result.className="notes-meta";result.setAttribute("aria-live","polite");
+  const wrongPanel=document.createElement("div");wrongPanel.className="wrong-answer-revision";wrongPanel.style.cssText="margin-top:12px;padding:12px;border:1px dashed #d97706;border-radius:10px";
+  const wrongTitle=document.createElement("b");wrongTitle.textContent="📌 मेरी गलतियों की Revision List";
+  const wrongList=document.createElement("div");wrongList.setAttribute("aria-live","polite");
+  const clearWrong=document.createElement("button");clearWrong.type="button";clearWrong.textContent="इस अध्याय की गलतियाँ हटाएँ";
+  wrongPanel.append(wrongTitle,wrongList,clearWrong);
+  function renderWrong(){
+   let saved={};try{saved=JSON.parse(localStorage.getItem("ukEducationWrongAnswersV1")||"{}")||{};}catch(e){saved={};}
+   const items=Object.keys(saved).filter(key=>key.startsWith(id+"-")).map(key=>saved[key]);
+   wrongList.innerHTML="";
+   if(!items.length){const empty=document.createElement("p");empty.textContent="अभी इस अध्याय में कोई गलत उत्तर सेव नहीं है।";wrongList.appendChild(empty);return;}
+   items.forEach((item,index)=>{
+    const p=document.createElement("p");p.style.cssText="margin:8px 0";
+    p.textContent=(index+1)+". "+item.q+" | आपका उत्तर: "+item.chosen+" | सही उत्तर: "+item.correct;
+    wrongList.appendChild(p);
+   });
+  }
+  clearWrong.addEventListener("click",function(){
+   let saved={};try{saved=JSON.parse(localStorage.getItem("ukEducationWrongAnswersV1")||"{}")||{};}catch(e){saved={};}
+   Object.keys(saved).filter(key=>key.startsWith(id+"-")).forEach(key=>delete saved[key]);
+   localStorage.setItem("ukEducationWrongAnswersV1",JSON.stringify(saved));renderWrong();
+  });
+  renderWrong();
   questions.forEach((question,index)=>{
    const field=document.createElement("fieldset");field.style.cssText="border:0;padding:10px 0;border-bottom:1px solid #dbe3ee";
    const legend=document.createElement("legend");const strong=document.createElement("b");strong.textContent=(index+1)+". "+question.q;legend.appendChild(strong);field.appendChild(legend);
@@ -2410,17 +2432,22 @@ function fallbackCopy(text){
   const actions=document.createElement("div");actions.className="notes-actions";
   const submit=document.createElement("button");submit.type="submit";submit.textContent="क्विज़ जमा करें";
   const reset=document.createElement("button");reset.type="button";reset.textContent="दोबारा हल करें";
-  actions.append(submit,reset);form.appendChild(actions);box.append(heading,intro,form,result);section.appendChild(box);
+  actions.append(submit,reset);form.appendChild(actions);box.append(heading,intro,form,result,wrongPanel);section.appendChild(box);
   form.addEventListener("submit",function(event){
-   event.preventDefault();let score=0,unanswered=0,review=[];
+   event.preventDefault();let score=0,unanswered=0,review=[],wrongItems=[];
    questions.forEach((question,index)=>{
     const chosen=form.querySelector('input[name="q'+index+'"]:checked');
     if(!chosen){unanswered++;return;}
     const correct=Number(chosen.value)===question.a;
     if(correct)score++;
+    else wrongItems.push({q:question.q,chosen:question.o[Number(chosen.value)],correct:question.o[question.a]});
     review.push((index+1)+". "+(correct?"सही":"गलत — सही उत्तर: "+question.o[question.a]));
    });
    if(unanswered){result.textContent="कृपया सभी 10 प्रश्नों के उत्तर दें। अभी "+unanswered+" प्रश्न बाकी हैं।";return;}
+   let saved={};try{saved=JSON.parse(localStorage.getItem("ukEducationWrongAnswersV1")||"{}")||{};}catch(e){saved={};}
+   Object.keys(saved).filter(key=>key.startsWith(id+"-")).forEach(key=>delete saved[key]);
+   wrongItems.forEach(item=>{const index=questions.findIndex(q=>q.q===item.q);saved[id+"-"+index]=item;});
+   localStorage.setItem("ukEducationWrongAnswersV1",JSON.stringify(saved));renderWrong();
    result.innerHTML="";
    const summary=document.createElement("p");summary.style.fontWeight="700";summary.textContent="आपका स्कोर: "+score+" / 10 ("+(score*10)+"%)";
    const feedback=document.createElement("p");feedback.textContent=score>=8?"बहुत बढ़िया!":score>=5?"अच्छा प्रयास! गलत उत्तर दोहराएँ।":"अध्याय दोबारा पढ़ें और फिर प्रयास करें।";
