@@ -37,6 +37,10 @@ body.notes-dark{background:#111827!important;color:#e5e7eb!important}body.notes-
 .read-aloud-btn:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
 .read-aloud-btn[aria-pressed="true"]{background:#12315a;color:#fff}
 @media(prefers-reduced-motion:reduce){.read-aloud-btn{scroll-behavior:auto}}
+
+/* Branded print/PDF layout */
+.pdf-brand{display:none;align-items:center;gap:14px;padding:12px 0 16px;border-bottom:2px solid #12315a;margin-bottom:18px}.pdf-logo{display:inline-flex;width:52px;height:52px;align-items:center;justify-content:center;border-radius:12px;background:#12315a;color:#fff;font-size:22px;font-weight:900}.pdf-brand b{display:block;color:#12315a;font-size:20px}.pdf-brand small{display:block;color:#475569;margin-top:3px}.pdf-brand a{color:#12315a!important}
+@media print{.pdf-brand{display:flex!important}.read-aloud-btn{display:none!important}.notes-community-links{break-inside:avoid}.notes-hero{break-inside:avoid}.notes-card{orphans:3;widows:3}a[href^="https://t.me/"],a[href^="https://chat.whatsapp.com/"],a[href^="https://whatsapp.com/"]{overflow-wrap:anywhere}}
 </style>
 </head>
 <body class="ukts-auth-pending">
@@ -50,8 +54,8 @@ body.notes-dark{background:#111827!important;color:#e5e7eb!important}body.notes-
 <h1>कनिष्ठ सहायक – सिलेबस आधारित रिवीजन नोट्स</h1>
 <p class="notes-meta">UKSSSC कनिष्ठ सहायक / अन्य इंटरमीडिएट स्तरीय पद • अध्ययन-सार • संस्करण: 01 दिसम्बर 2026</p>
 <p>इन नोट्स को आधिकारिक पाठ्यक्रम के प्रमुख खंडों के अनुसार व्यवस्थित किया गया है। ये स्वयं तैयार किए गए अध्ययन-सहायक नोट्स हैं, आधिकारिक प्रश्नपत्र या आयोग द्वारा जारी अध्ययन सामग्री नहीं।</p>
-<div class="notes-actions no-print"><button type="button" onclick="window.print()">PDF बनाएं / प्रिंट करें</button><a class="secondary" href="syllabus.html">पूरा सिलेबस देखें</a></div>
-<p class="note-warning"><b>PDF सेव करने का तरीका:</b> ऊपर बटन दबाएँ। मोबाइल के Print विकल्प में “Save as PDF” चुनें। अभी यह प्रिंट-रेडी नोट्स पेज है; सीधे डाउनलोड होने वाली अलग PDF फ़ाइल बाद के सुरक्षित स्टोरेज चरण में जोड़ी जाएगी।</p>
+<div class="notes-actions no-print"><button type="button" onclick="downloadNotesPDF()">📄 PDF सेव करें</button><a class="secondary" href="syllabus.html">पूरा सिलेबस देखें</a></div>
+<p class="note-warning no-print"><b>PDF सेव करने का तरीका:</b> PDF सेव करें दबाएँ। Print विकल्प में “Save as PDF” चुनकर अपने मोबाइल में सेव करें।</p>
 </section>
 
 <section class="notes-card notes-index" aria-label="नोट्स विषय सूची">
@@ -1903,6 +1907,14 @@ function fallbackCopy(text){
   });
  });
 })();
+</script>
+<script>
+function downloadNotesPDF(){
+ const title=document.title;
+ document.title="UK EDUCATION - कनिष्ठ सहायक अध्ययन नोट्स";
+ window.print();
+ setTimeout(function(){document.title=title;},1200);
+}
 </script>
 <script>function printSubject(subject){document.body.classList.remove("print-hindi","print-gs","print-uk");document.body.classList.add("print-"+subject);window.print();setTimeout(function(){document.body.classList.remove("print-"+subject);},500);}</script>
 <script>
