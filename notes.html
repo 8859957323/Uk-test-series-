@@ -71,6 +71,18 @@ body.notes-dark{background:#111827!important;color:#e5e7eb!important}body.notes-
  <p class="notes-meta">अध्याय पढ़ने के बाद उस पर “पढ़ लिया” दबाएँ।</p>
  <button type="button" id="resetProgress">प्रगति रीसेट करें</button>
 </div>
+<div class="bookmark-list no-print" id="ukEducationDailyGoal">
+ <b>🎯 मेरा दैनिक अध्ययन लक्ष्य</b>
+ <p class="notes-meta">रोज़ कितने अध्याय पूरे करने हैं?</p>
+ <div class="notes-actions" style="align-items:center">
+  <label for="dailyGoalCount">दैनिक लक्ष्य</label>
+  <input id="dailyGoalCount" type="number" min="1" max="20" value="3" inputmode="numeric" style="width:82px;padding:10px;border:1px solid #cbd5e1;border-radius:9px;font:inherit">
+  <button type="button" id="saveDailyGoal">लक्ष्य सेव करें</button>
+ </div>
+ <p class="notes-meta" id="dailyGoalSummary" aria-live="polite">आज 0 / 3 अध्याय पूरे • लक्ष्य बाकी है।</p>
+ <progress id="dailyGoalBar" value="0" max="3" style="width:100%;height:14px"></progress>
+ <p class="notes-meta" id="dailyGoalStatus">आज का लक्ष्य पूरा करने की कोशिश करें।</p>
+</div>
 <div class="bookmark-list no-print" id="ukNotesThemeToggle">
  <b>🌙 पढ़ने की थीम</b>
  <div class="notes-actions"><button type="button" id="notesThemeButton" aria-pressed="false">डार्क मोड चालू करें</button></div>
@@ -1906,6 +1918,47 @@ function fallbackCopy(text){
    card.hidden=!!q&&!((card.innerText+" "+(card.dataset.search||"")).toLocaleLowerCase("hi").includes(q));
   });
  });
+})();
+</script>
+<script>
+/* UK EDUCATION: daily study goal */
+(function(){
+ const goalKey="ukEducationDailyGoalTargetV1";
+ const dailyKey="ukEducationDailyGoalLogV1";
+ const input=document.getElementById("dailyGoalCount");
+ const save=document.getElementById("saveDailyGoal");
+ const summary=document.getElementById("dailyGoalSummary");
+ const bar=document.getElementById("dailyGoalBar");
+ const status=document.getElementById("dailyGoalStatus");
+ if(!input||!save||!summary||!bar)return;
+ const today=new Date().toLocaleDateString("en-CA");
+ let goal=3,log={date:today,ids:[]};
+ try{goal=Math.min(20,Math.max(1,Number(localStorage.getItem(goalKey))||3));}catch(e){}
+ try{const saved=JSON.parse(localStorage.getItem(dailyKey)||"null");if(saved&&saved.date===today&&Array.isArray(saved.ids))log=saved;}catch(e){}
+ input.value=String(goal);
+ function store(){try{localStorage.setItem(dailyKey,JSON.stringify(log));}catch(e){}}
+ function render(){
+  const done=log.ids.length,percent=Math.min(100,Math.round(done/goal*100));
+  summary.textContent="आज "+done+" / "+goal+" अध्याय पूरे • "+(done>=goal?"दैनिक लक्ष्य पूरा!":"लक्ष्य बाकी: "+(goal-done)+" अध्याय");
+  bar.max=goal;bar.value=Math.min(done,goal);
+  status.textContent=done>=goal?"शानदार! आज का लक्ष्य पूरा हो गया।":"हर पूरा किया गया अध्याय आपकी आज की प्रगति में जुड़ेगा।";
+ }
+ save.addEventListener("click",function(){
+  const value=Math.min(20,Math.max(1,Math.round(Number(input.value)||3)));
+  goal=value;input.value=String(value);
+  try{localStorage.setItem(goalKey,String(goal));}catch(e){}
+  render();
+ });
+ document.addEventListener("click",function(event){
+  const button=event.target.closest(".progress-btn");if(!button)return;
+  const section=button.closest(".notes-card,.history-topic");if(!section||!section.id)return;
+  const index=log.ids.indexOf(section.id);
+  if(button.getAttribute("aria-pressed")==="true"){
+   if(index===-1)log.ids.push(section.id);
+  }else if(index!==-1){log.ids.splice(index,1);}
+  store();render();
+ });
+ render();
 })();
 </script>
 <script>
