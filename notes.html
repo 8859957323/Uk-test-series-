@@ -2400,6 +2400,29 @@ function fallbackCopy(text){
  (document.querySelector(".notes-wrap")||document.body).appendChild(wrongPanel);
  function renderWrongAnswers(){let items=[];try{items=JSON.parse(localStorage.getItem(wrongKey)||"[]");}catch(e){}wrongList.textContent="";if(!items.length){const empty=document.createElement("p");empty.className="notes-meta";empty.textContent="अभी कोई गलत प्रश्न सेव नहीं है।";wrongList.appendChild(empty);return;}const count=document.createElement("p");count.style.fontWeight="700";count.textContent="कुल गलत प्रश्न: "+items.length;wrongList.appendChild(count);items.slice().reverse().forEach((item,index)=>{const card=document.createElement("div");card.style.cssText="padding:10px 0;border-top:1px solid #dbe3ee";const q=document.createElement("p");q.style.fontWeight="700";q.textContent=(items.length-index)+". "+item.question;const chapter=document.createElement("p");chapter.className="notes-meta";chapter.textContent="अध्याय: "+item.chapterName;const answer=document.createElement("p");answer.textContent="आपका उत्तर: "+item.selected+" | सही उत्तर: "+item.correct;card.append(q,chapter,answer);wrongList.appendChild(card);});}
  renderWrongAnswers();
+ const overallPanel=document.createElement("section");overallPanel.className="notes-card no-print";overallPanel.id="quiz-overall-progress";overallPanel.style.cssText="margin:18px 0;padding:16px;border:1px solid #cbd5e1;border-radius:14px";
+ const overallTitle=document.createElement("h2");overallTitle.textContent="📊 आपकी पूरी Quiz Progress";
+ const overallStats=document.createElement("div");overallStats.setAttribute("aria-live","polite");
+ overallPanel.append(overallTitle,overallStats);
+ const notesWrap=document.querySelector(".notes-wrap")||document.body;
+ notesWrap.insertBefore(overallPanel,wrongPanel);
+ function renderOverallProgress(){
+  let all={};try{all=JSON.parse(localStorage.getItem("ukEducationQuizProgressV1")||"{}")||{};}catch(e){all={};}
+  const records=Object.keys(banks).map(id=>all[id]).filter(item=>item&&Number(item.attempts)>0);
+  const completed=records.length,total=Object.keys(banks).length;
+  const attempts=records.reduce((sum,item)=>sum+(Number(item.attempts)||0),0);
+  const best=records.length?Math.max(...records.map(item=>Number(item.best)||0)):0;
+  const average=records.length?Math.round(records.reduce((sum,item)=>sum+(Number(item.last)||0),0)/records.length*10)/10:0;
+  overallStats.textContent="";
+  const line=document.createElement("p");line.style.fontWeight="700";line.textContent="क्विज़ दिए गए अध्याय: "+completed+" / "+total+" | कुल प्रयास: "+attempts;
+  const score=document.createElement("p");score.textContent="सर्वश्रेष्ठ स्कोर: "+best+" / 10 | अध्यायों के पिछले स्कोर का औसत: "+average+" / 10";
+  const track=document.createElement("div");track.style.cssText="height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden";
+  const fill=document.createElement("div");fill.style.cssText="height:100%;width:"+(total?completed/total*100:0)+"%;background:#16a34a;border-radius:20px";
+  track.appendChild(fill);
+  const caption=document.createElement("p");caption.className="notes-meta";caption.textContent="अध्याय कवरेज: "+(total?Math.round(completed/total*100):0)+"%";
+  overallStats.append(line,score,track,caption);
+ }
+ renderOverallProgress();
  Object.keys(banks).forEach(id=>{
   const section=document.getElementById(id);if(!section)return;
   const questions=banks[id],box=document.createElement("div");box.className="chapter-quiz no-print";
@@ -2451,7 +2474,7 @@ function fallbackCopy(text){
     all[id]={attempts:previous.attempts+1,best:Math.max(previous.best,score),last:score};
     localStorage.setItem("ukEducationQuizProgressV1",JSON.stringify(all));
    }catch(e){}
-   renderProgress();
+   renderProgress();renderOverallProgress();
    result.innerHTML="";
    const summary=document.createElement("p");summary.style.fontWeight="700";summary.textContent="आपका स्कोर: "+score+" / 10 ("+(score*10)+"%)";
    const feedback=document.createElement("p");feedback.textContent=score>=8?"बहुत बढ़िया!":score>=5?"अच्छा प्रयास! गलत उत्तर दोहराएँ।":"अध्याय दोबारा पढ़ें और फिर प्रयास करें।";
