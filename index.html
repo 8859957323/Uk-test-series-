@@ -131,7 +131,7 @@ body.ukts-logged-in #loginBox{display:none!important}
 </section>
 <section id="contact" class="contact"><h2>UK Test Series से संपर्क करें</h2><p>Payment या course से जुड़ी जानकारी के लिए संपर्क करें।</p><a id="contactLink" class="btn light" href="#">WhatsApp पर संपर्क करें</a></section>
 </main>
-<footer>© <span id="year"></span> UK Education. All rights reserved. <a href="about.html" style="color:inherit;margin-left:10px">About Us</a><a href="terms.html" style="color:inherit;margin-left:10px">Terms & Conditions</a><a href="help.html" style="color:inherit;margin-left:10px">Help Centre & Feedback</a><a href="privacy.html" style="color:inherit;margin-left:10px">Privacy & Safety</a></footer>
+<footer>© <span id="year"></span> UK Education. All rights reserved. <a href="about.html" style="color:inherit;margin-left:10px">About Us</a><a href="terms.html" style="color:inherit;margin-left:10px">Terms & Conditions</a><a href="help.html" style="color:inherit;margin-left:10px">Help Centre & Feedback</a><a href="privacy.html" style="color:inherit;margin-left:10px">Privacy & Safety</a><a href="account-deletion.html" style="color:inherit;margin-left:10px">Delete Account</a></footer>
 <div id="modal" class="modal" aria-hidden="true"><div class="modal-box"><button class="close" onclick="closeTest()">✕</button><div id="testArea"></div></div></div>
   
 <script src="config.js?v=20261201-upi2"></script><script src="junior-assistant-questions.js?v=20261130-ukja100"></script>
@@ -183,6 +183,7 @@ body.ukts-logged-in #loginBox{display:none!important}
     <p class="achievement-note">एक दिन में कई टेस्ट देने पर भी स्ट्रीक में वह दिन एक ही बार गिना जाएगा। आज टेस्ट नहीं किया है तो कल तक की लगातार स्ट्रीक दिखाई जाएगी।</p>
   </section>
   <section class="dashboard-panel dashboard-profile"><h3>👤 मेरी प्रोफाइल</h3><div class="profile-grid"><div><small>पूरा नाम</small><b id="studentProfileName">—</b></div><div><small>Email</small><b id="studentProfileEmail">—</b></div><div><small>Student UID</small><b id="studentProfileUid">—</b></div></div></section>
+  <section class="dashboard-panel" aria-labelledby="account-privacy-title"><h3 id="account-privacy-title">🔒 Account & Privacy</h3><p>अपना UK Education अकाउंट और उससे जुड़ा डेटा हटाने का अनुरोध कभी भी भेज सकते हैं।</p><a class="btn" href="account-deletion.html">Delete Account / डेटा हटाने का अनुरोध</a></section>
   <details class="dashboard-manual"><summary>Test ID से टेस्ट खोलें</summary>
     <label for="firebaseTestId">Firebase Test ID</label>
     <input id="firebaseTestId" type="text" placeholder="जैसे uksssc_junior_asst_test_3">
